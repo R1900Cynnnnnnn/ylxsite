@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
 <title>杨乐鑫 · Lexin Yang</title>
 <meta name="description" content="杨乐鑫（Lexin Yang）— 上海科技大学电子信息工程本科生，聚焦具身智能、3DGS 与机器人系统。" />
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -115,6 +116,141 @@
     --orb-2: rgba(253, 230, 138, 0.32);
     --orb-3: rgba(254, 202, 202, 0.28);
   }
+
+  /* ==================== DARK MODE OVERRIDES (NATIVE, NO MUDDY AUTO-INVERT) ==================== */
+  html[data-mode="dark"] {
+    color-scheme: dark;
+  }
+  html[data-mode="light"] {
+    color-scheme: light;
+  }
+  html[data-mode="dark"][data-skin="winter"] {
+    --paper: #090f1c;
+    --surface: rgba(17, 25, 42, 0.78);
+    --lift: rgba(25, 37, 62, 0.92);
+    --ink: #f1f5f9;
+    --accent: #60a5fa;
+    --accent-2: #38bdf8;
+    --accent-soft: rgba(96, 165, 250, 0.14);
+    --muted: #94a3b8;
+    --rule: rgba(148, 163, 184, 0.20);
+    --border-strong: rgba(226, 232, 240, 0.28);
+    --footer-bg: #050912;
+    --orb-1: rgba(59, 130, 246, 0.22);
+    --orb-2: rgba(14, 165, 233, 0.18);
+    --orb-3: rgba(99, 102, 241, 0.18);
+  }
+  html[data-mode="dark"][data-skin="christmas"] {
+    --paper: #0a1410;
+    --surface: rgba(17, 32, 26, 0.78);
+    --lift: rgba(24, 46, 37, 0.92);
+    --ink: #f1f5f3;
+    --accent: #fb7185;
+    --accent-2: #34d399;
+    --accent-soft: rgba(251, 113, 133, 0.14);
+    --muted: #9db3a9;
+    --rule: rgba(157, 179, 169, 0.20);
+    --border-strong: rgba(209, 250, 229, 0.26);
+    --footer-bg: #060d0a;
+    --orb-1: rgba(244, 63, 94, 0.20);
+    --orb-2: rgba(16, 185, 129, 0.20);
+    --orb-3: rgba(245, 158, 11, 0.16);
+  }
+  html[data-mode="dark"][data-skin="cny"] {
+    --paper: #160c0a;
+    --surface: rgba(34, 18, 15, 0.78);
+    --lift: rgba(48, 25, 20, 0.92);
+    --ink: #fdf2ee;
+    --accent: #f87171;
+    --accent-2: #fbbf24;
+    --accent-soft: rgba(248, 113, 113, 0.15);
+    --muted: #c4a399;
+    --rule: rgba(196, 163, 153, 0.20);
+    --border-strong: rgba(254, 215, 170, 0.28);
+    --footer-bg: #0d0605;
+    --orb-1: rgba(239, 68, 68, 0.22);
+    --orb-2: rgba(245, 158, 11, 0.18);
+    --orb-3: rgba(249, 115, 22, 0.16);
+  }
+  html[data-mode="dark"][data-skin="spring"] {
+    --paper: #120d17;
+    --surface: rgba(28, 20, 36, 0.78);
+    --lift: rgba(40, 29, 52, 0.92);
+    --ink: #f6f1fa;
+    --accent: #f472b6;
+    --accent-2: #34d399;
+    --accent-soft: rgba(244, 114, 182, 0.15);
+    --muted: #b0a2be;
+    --rule: rgba(176, 162, 190, 0.20);
+    --border-strong: rgba(245, 208, 254, 0.26);
+    --footer-bg: #0a070d;
+    --orb-1: rgba(236, 72, 153, 0.20);
+    --orb-2: rgba(16, 185, 129, 0.16);
+    --orb-3: rgba(168, 85, 247, 0.18);
+  }
+  html[data-mode="dark"][data-skin="summer"] {
+    --paper: #08131d;
+    --surface: rgba(14, 29, 44, 0.78);
+    --lift: rgba(20, 42, 64, 0.92);
+    --ink: #eff8ff;
+    --accent: #38bdf8;
+    --accent-2: #2dd4bf;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --muted: #93b0c4;
+    --rule: rgba(147, 176, 196, 0.20);
+    --border-strong: rgba(186, 230, 253, 0.26);
+    --footer-bg: #040b12;
+    --orb-1: rgba(14, 165, 233, 0.22);
+    --orb-2: rgba(20, 184, 166, 0.18);
+    --orb-3: rgba(56, 189, 248, 0.16);
+  }
+  html[data-mode="dark"][data-skin="autumn"] {
+    --paper: #140e0a;
+    --surface: rgba(31, 21, 15, 0.78);
+    --lift: rgba(45, 31, 21, 0.92);
+    --ink: #faf3ec;
+    --accent: #fb923c;
+    --accent-2: #fbbf24;
+    --accent-soft: rgba(251, 146, 60, 0.15);
+    --muted: #bfa895;
+    --rule: rgba(191, 168, 149, 0.20);
+    --border-strong: rgba(254, 215, 170, 0.26);
+    --footer-bg: #0b0705;
+    --orb-1: rgba(234, 88, 12, 0.22);
+    --orb-2: rgba(245, 158, 11, 0.18);
+    --orb-3: rgba(220, 38, 38, 0.15);
+  }
+  html[data-mode="dark"] .dir-logo.mono {
+    filter: brightness(0) invert(1);
+    opacity: 0.92;
+  }
+  html[data-mode="dark"] .nav-link:hover {
+    background: var(--accent);
+    color: #0b0f17;
+  }
+  html[data-mode="dark"] .nav-link:hover .nav-num { color: #0b0f17; }
+  html[data-mode="dark"] .lang-btn {
+    background: var(--accent);
+    color: #0b0f17;
+  }
+  html[data-mode="dark"] .lang-btn:hover {
+    background: var(--accent-2);
+    color: #0b0f17;
+  }
+  html[data-mode="dark"] .tag-chip:hover,
+  html[data-mode="dark"] .filter-btn:hover,
+  html[data-mode="dark"] .filter-btn[aria-pressed="true"],
+  html[data-mode="dark"] .text-link:hover,
+  html[data-mode="dark"] a.skill-pill:hover {
+    color: #0b0f17;
+  }
+  html[data-mode="dark"] .text-link:hover::after,
+  html[data-mode="dark"] a.skill-pill:hover::after {
+    color: #0b0f17;
+  }
+  html[data-mode="dark"] .hero-geo { opacity: 0.12; }
+  html[data-mode="dark"] .robo-patrol svg rect[fill="var(--border-strong)"] { fill: #e2e8f0; }
+  html[data-mode="dark"] .robo-patrol svg path[stroke="var(--border-strong)"] { stroke: #e2e8f0; }
 
   :root {
     --shell-max: 1480px;
@@ -316,6 +452,23 @@
     transition: border-color 0.18s ease;
   }
   .skin-select:hover { border-color: var(--accent); }
+
+  .mode-btn {
+    appearance: none;
+    margin-left: 6px;
+    border: 1px solid var(--rule);
+    border-radius: 7px;
+    background: var(--lift);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 10px;
+    cursor: pointer;
+    line-height: 1.2;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .mode-btn:hover { border-color: var(--accent); }
 
   .lang-btn {
     appearance: none;
@@ -1087,6 +1240,7 @@
         <option value="autumn">🍁 秋日枫琥</option>
         <option value="winter">⛄ 冬日初雪</option>
       </select>
+      <button class="mode-btn" id="modeBtn" type="button" title="切换浅色 / 深色 / 跟随系统">◐</button>
       <button class="lang-btn" id="langBtn" type="button">EN</button>
     </nav>
   </div>
@@ -1641,8 +1795,33 @@ const DATA = {
 
 let lang = localStorage.getItem('ylx_lang') || 'zh';
 let skinMode = localStorage.getItem('ylx_skin') || 'auto';
+let colorModePref = localStorage.getItem('ylx_color_mode') || 'auto';
 let activeSkin = skinMode === 'auto' ? detectSeasonalSkin() : skinMode;
 let pressFilter = 'all';
+const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+
+function resolveColorMode() {
+  if (colorModePref === 'light' || colorModePref === 'dark') return colorModePref;
+  return darkMedia.matches ? 'dark' : 'light';
+}
+
+function applyColorMode() {
+  const resolved = resolveColorMode();
+  document.documentElement.setAttribute('data-mode', resolved);
+  const btn = document.getElementById('modeBtn');
+  if (btn) {
+    btn.textContent = colorModePref === 'auto' ? '◐' : (colorModePref === 'dark' ? '☾' : '☀');
+    btn.title = colorModePref === 'auto'
+      ? (lang === 'zh' ? '当前：跟随系统（点击切深色）' : 'Auto (click for Dark)')
+      : colorModePref === 'dark'
+        ? (lang === 'zh' ? '当前：深色模式（点击切浅色）' : 'Dark (click for Light)')
+        : (lang === 'zh' ? '当前：浅色模式（点击切跟随系统）' : 'Light (click for Auto)');
+  }
+}
+
+darkMedia.addEventListener('change', () => {
+  if (colorModePref === 'auto') applyColorMode();
+});
 
 function t(val) {
   if (val && typeof val === 'object' && ('zh' in val || 'en' in val)) {
@@ -1721,6 +1900,7 @@ window.addEventListener('resize', updateScrollRail);
 function applySkin() {
   activeSkin = skinMode === 'auto' ? detectSeasonalSkin() : skinMode;
   document.documentElement.setAttribute('data-skin', activeSkin);
+  applyColorMode();
   document.getElementById('skinSelect').value = skinMode;
   const meta = SKIN_META[activeSkin] || SKIN_META.winter;
   document.getElementById('seasonPill').textContent = t(meta.badge);
@@ -1872,6 +2052,11 @@ document.getElementById('skinSelect').addEventListener('change', (e) => {
   skinMode = e.target.value;
   localStorage.setItem('ylx_skin', skinMode);
   applySkin();
+});
+document.getElementById('modeBtn').addEventListener('click', () => {
+  colorModePref = colorModePref === 'auto' ? 'dark' : (colorModePref === 'dark' ? 'light' : 'auto');
+  localStorage.setItem('ylx_color_mode', colorModePref);
+  applyColorMode();
 });
 
 /* ==================== DYNAMIC CANVAS: SEASONAL PARTICLES + CURSOR SPARKLE TRAIL ==================== */
