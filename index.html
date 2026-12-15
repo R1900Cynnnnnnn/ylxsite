@@ -3,397 +3,2057 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>个人主页</title>
-<meta name="description" content="上海科技大学 电子信息工程 · 个人主页" />
+<title>杨乐鑫 · Lexin Yang</title>
+<meta name="description" content="杨乐鑫（Lexin Yang）— 上海科技大学电子信息工程本科生，聚焦具身智能、3DGS 与机器人系统。" />
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
 <style>
-  :root{
-    --bg:#0b0b12; --panel:#15151f; --line:#22222f; --line2:#26263a;
-    --text:#e7e7ee; --muted:#8a8a9e; --soft:#cfcfe0; --accent:#2dd4bf;
-    color-scheme:dark;
+  /* ==================== SEASONAL & HOLIDAY SKINS ==================== */
+  :root,
+  html[data-skin="winter"] {
+    --paper: #f4f7fb;
+    --surface: rgba(255, 255, 255, 0.76);
+    --lift: rgba(255, 255, 255, 0.94);
+    --ink: #0f172a;
+    --accent: #1d4ed8;
+    --accent-2: #0284c7;
+    --accent-soft: rgba(29, 78, 216, 0.08);
+    --muted: #526071;
+    --rule: rgba(15, 23, 42, 0.14);
+    --border-strong: #1e293b;
+    --footer-bg: #0f172a;
+    --orb-1: rgba(147, 197, 253, 0.34);
+    --orb-2: rgba(165, 243, 252, 0.30);
+    --orb-3: rgba(199, 210, 254, 0.28);
   }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;background:var(--bg);color:var(--text);
-    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
 
-  /* header */
-  header{
-    position:sticky;top:0;z-index:20;
-    backdrop-filter:blur(14px);background:rgba(11,11,18,.6);
-    border-bottom:1px solid var(--line);
+  /* 圣诞冬日限定 (Dec 12 – Dec 28) */
+  html[data-skin="christmas"] {
+    --paper: #f6f8fa;
+    --surface: rgba(255, 255, 255, 0.78);
+    --lift: rgba(255, 255, 255, 0.96);
+    --ink: #13221c;
+    --accent: #b91c3a;
+    --accent-2: #166534;
+    --accent-soft: rgba(185, 28, 58, 0.08);
+    --muted: #4b5d56;
+    --rule: rgba(19, 34, 28, 0.14);
+    --border-strong: #163329;
+    --footer-bg: #11261e;
+    --orb-1: rgba(254, 205, 211, 0.34);
+    --orb-2: rgba(187, 247, 208, 0.32);
+    --orb-3: rgba(253, 230, 138, 0.30);
   }
-  header .wrap{height:60px;display:flex;align-items:center;justify-content:space-between}
-  .brand{font-weight:600;letter-spacing:.2px}
-  nav{display:flex;align-items:center;gap:22px;font-size:14px}
-  nav a{color:var(--muted)}
-  nav a:hover{color:var(--text);text-decoration:none}
-  .langbtn{
-    border:1px solid var(--line2);background:transparent;color:var(--soft);
-    border-radius:8px;padding:5px 11px;font-size:13px;cursor:pointer;font-family:inherit;
-    transition:.2s;
-  }
-  .langbtn:hover{border-color:var(--accent);color:var(--accent)}
-  .ghbtn{
-    display:inline-flex;align-items:center;gap:6px;
-    border:1px solid var(--line2);background:transparent;color:var(--soft);
-    border-radius:8px;padding:5px 11px;font-size:13px;font-family:inherit;
-    transition:.2s;
-  }
-  .ghbtn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
-  .ghbtn svg{width:15px;height:15px;fill:currentColor}
-  @media(max-width:640px){nav .navlink{display:none}}
 
-  /* hero */
-  .hero{display:flex;gap:40px;align-items:center;padding:72px 0 56px;flex-wrap:wrap}
-  .avatar{
-    width:170px;height:170px;border-radius:22px;flex-shrink:0;
-    background:linear-gradient(135deg,#1d1d2b,#15151f);
-    border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;
-    font-size:54px;font-weight:700;color:var(--accent);box-shadow:0 18px 40px -20px #000;
-    object-fit:cover;
+  /* 新春限定 (Jan 20 – Feb 20) */
+  html[data-skin="cny"] {
+    --paper: #fdf8f4;
+    --surface: rgba(255, 255, 255, 0.78);
+    --lift: rgba(255, 255, 255, 0.95);
+    --ink: #231410;
+    --accent: #c81e1e;
+    --accent-2: #b45309;
+    --accent-soft: rgba(200, 30, 30, 0.08);
+    --muted: #6b534b;
+    --rule: rgba(35, 20, 16, 0.14);
+    --border-strong: #3b1c15;
+    --footer-bg: #26120e;
+    --orb-1: rgba(254, 202, 202, 0.36);
+    --orb-2: rgba(253, 230, 138, 0.34);
+    --orb-3: rgba(254, 215, 170, 0.30);
   }
-  .hero h1{font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.08;margin:0 0 16px;font-weight:700;letter-spacing:-.5px}
-  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-  .tag{font-size:13px;color:var(--soft);background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:4px 12px}
-  .intro{color:var(--soft);max-width:46ch;margin:0}
-  .hero-text{min-width:240px;flex:1}
 
-  /* sections */
-  section{padding:40px 0;border-top:1px solid var(--line)}
-  .sec-title{font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 22px;font-weight:600}
-
-  .item{
-    display:block;padding:18px 20px;margin-bottom:12px;border-radius:14px;
-    background:var(--panel);border:1px solid var(--line2);transition:.2s;
+  /* 春日樱雾 (Mar – May) */
+  html[data-skin="spring"] {
+    --paper: #fbf7fa;
+    --surface: rgba(255, 255, 255, 0.78);
+    --lift: rgba(255, 255, 255, 0.95);
+    --ink: #1e1b26;
+    --accent: #be185d;
+    --accent-2: #047857;
+    --accent-soft: rgba(190, 24, 93, 0.08);
+    --muted: #5c5468;
+    --rule: rgba(30, 27, 38, 0.14);
+    --border-strong: #2d2438;
+    --footer-bg: #1e1926;
+    --orb-1: rgba(251, 207, 232, 0.38);
+    --orb-2: rgba(167, 243, 208, 0.28);
+    --orb-3: rgba(221, 214, 254, 0.30);
   }
-  a.item:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-1px)}
-  .item-top{display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap}
-  .item-title{font-weight:600;font-size:1.04rem;color:var(--text)}
-  .item-date{font-size:13px;color:var(--muted);white-space:nowrap}
-  .item-meta{font-size:13.5px;color:var(--accent);margin-top:3px}
-  .item-desc{font-size:14.5px;color:var(--soft);margin-top:8px;line-height:1.65}
 
-  /* education 3-column grid */
-  .edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  @media(max-width:720px){.edu-grid{grid-template-columns:1fr}}
-  .edu-card{
-    display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:14px;
-    background:var(--panel);border:1px solid var(--line2);transition:.2s;
+  /* 夏日晴空 (Jun – Aug) */
+  html[data-skin="summer"] {
+    --paper: #f2f8fc;
+    --surface: rgba(255, 255, 255, 0.76);
+    --lift: rgba(255, 255, 255, 0.95);
+    --ink: #0f2030;
+    --accent: #0369a1;
+    --accent-2: #0d9488;
+    --accent-soft: rgba(3, 105, 161, 0.08);
+    --muted: #4b6578;
+    --rule: rgba(15, 32, 48, 0.14);
+    --border-strong: #13314a;
+    --footer-bg: #0c1d2c;
+    --orb-1: rgba(125, 211, 252, 0.34);
+    --orb-2: rgba(153, 246, 228, 0.32);
+    --orb-3: rgba(186, 230, 253, 0.30);
   }
-  a.edu-card:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-2px)}
-  .edu-logo{
-    width:46px;height:46px;border-radius:10px;object-fit:contain;background:#fff;
-    padding:5px;border:1px solid var(--line2);
+
+  /* 秋日枫琥 (Sep – Nov) */
+  html[data-skin="autumn"] {
+    --paper: #faf6f1;
+    --surface: rgba(255, 255, 255, 0.78);
+    --lift: rgba(255, 255, 255, 0.95);
+    --ink: #261b12;
+    --accent: #c2410c;
+    --accent-2: #a16207;
+    --accent-soft: rgba(194, 65, 12, 0.08);
+    --muted: #695647;
+    --rule: rgba(38, 27, 18, 0.14);
+    --border-strong: #3d2817;
+    --footer-bg: #23180f;
+    --orb-1: rgba(254, 215, 170, 0.38);
+    --orb-2: rgba(253, 230, 138, 0.32);
+    --orb-3: rgba(254, 202, 202, 0.28);
   }
-  .edu-date{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-  .edu-title{font-weight:600;font-size:1.02rem;color:var(--text);line-height:1.35}
-  .edu-meta{font-size:13px;color:var(--accent)}
-  .edu-desc{font-size:13.5px;color:var(--soft);line-height:1.6;margin-top:2px}
 
-  .chips{display:flex;flex-wrap:wrap;gap:9px}
-  .chip{font-size:13.5px;color:var(--soft);background:var(--panel);border:1px solid var(--line2);border-radius:9px;padding:7px 13px}
+  :root {
+    --shell-max: 1480px;
+    --shell-pad: clamp(18px, 3vw, 48px);
+  }
 
-  footer{padding:46px 0 64px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-  footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
-  .reveal{opacity:0;transform:translateY(14px);transition:.6s ease}
-  .reveal.in{opacity:1;transform:none}
+  * { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    background: var(--paper);
+    color: var(--ink);
+    transition: background-color 0.45s ease, color 0.35s ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Inter", "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  html:lang(zh-CN) body { letter-spacing: 0.015em; }
+  html:lang(zh-CN) h1, html:lang(zh-CN) h2, html:lang(zh-CN) h3 { letter-spacing: 0.02em; }
+
+  ::selection { background: var(--accent); color: #ffffff; }
+  :focus-visible { outline: 2.5px solid var(--accent); outline-offset: 3px; }
+  a { color: inherit; text-decoration: none; }
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  /* ==================== DYNAMIC LIGHT BACKGROUND ==================== */
+  .ambient-mesh {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.85;
+    will-change: transform;
+  }
+  .orb-1 {
+    width: 44vw; height: 44vw; max-width: 680px; max-height: 680px;
+    top: -12%; left: -8%;
+    background: radial-gradient(circle, var(--orb-1), transparent 70%);
+    animation: drift1 18s ease-in-out infinite alternate;
+  }
+  .orb-2 {
+    width: 40vw; height: 40vw; max-width: 620px; max-height: 620px;
+    top: 26%; right: -10%;
+    background: radial-gradient(circle, var(--orb-2), transparent 70%);
+    animation: drift2 22s ease-in-out infinite alternate;
+  }
+  .orb-3 {
+    width: 38vw; height: 38vw; max-width: 580px; max-height: 580px;
+    bottom: -10%; left: 28%;
+    background: radial-gradient(circle, var(--orb-3), transparent 70%);
+    animation: drift3 25s ease-in-out infinite alternate;
+  }
+  @keyframes drift1 {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(8vw, 6vh, 0) scale(1.12); }
+  }
+  @keyframes drift2 {
+    0%   { transform: translate3d(0, 0, 0) scale(1.05); }
+    100% { transform: translate3d(-9vw, 8vh, 0) scale(0.95); }
+  }
+  @keyframes drift3 {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(7vw, -7vh, 0) scale(1.1); }
+  }
+
+  #fxCanvas {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .site-header, main, .site-footer {
+    position: relative;
+    z-index: 2;
+  }
+
+  .site-shell {
+    width: min(100%, var(--shell-max));
+    margin: 0 auto;
+    padding: 0 var(--shell-pad);
+  }
+
+  /* ==================== HEADER ==================== */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 4px solid var(--accent);
+    border-bottom: 1.5px solid var(--border-strong);
+  }
+  .header-grid {
+    display: grid;
+    grid-template-columns: 3fr 9fr;
+    align-items: stretch;
+    min-height: 56px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 16px 10px 0;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  }
+  .season-pill {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 2px 9px;
+    white-space: nowrap;
+  }
+
+  .nav-wrap {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 6px 0;
+  }
+  .nav-wrap::-webkit-scrollbar { display: none; }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+  .nav-num {
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .nav-link:hover {
+    background: var(--ink);
+    color: #ffffff;
+  }
+  .nav-link:hover .nav-num { color: #ffffff; }
+
+  .skin-select {
+    appearance: none;
+    margin-left: 6px;
+    border: 1px solid var(--rule);
+    border-radius: 7px;
+    background: var(--lift);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 10px;
+    cursor: pointer;
+    transition: border-color 0.18s ease;
+  }
+  .skin-select:hover { border-color: var(--accent); }
+
+  .lang-btn {
+    appearance: none;
+    margin-left: 6px;
+    border: none;
+    border-radius: 7px;
+    background: var(--ink);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 7px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.18s ease;
+  }
+  .lang-btn:hover { background: var(--accent); }
+
+  /* ==================== HERO ==================== */
+  .hero-upper {
+    display: grid;
+    grid-template-columns: 8.6fr 3.4fr;
+  }
+  .hero-main {
+    padding: clamp(32px, 5vw, 62px) clamp(16px, 3vw, 40px) clamp(26px, 4vw, 44px) 0;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px;
+  }
+  .kicker-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .hero h1 {
+    margin: 0;
+    font-weight: 800;
+    line-height: 0.98;
+    font-size: clamp(54px, 9.8vw, 138px);
+    letter-spacing: -0.03em;
+  }
+  html:lang(en) .hero h1 {
+    font-size: clamp(44px, 7.6vw, 114px);
+    letter-spacing: -0.04em;
+  }
+  .hero-tagline {
+    margin: 18px 0 0;
+    font-size: clamp(16px, 1.75vw, 21px);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+
+  .hero-aside {
+    border-left: 1px solid var(--rule);
+    padding: clamp(24px, 3vw, 34px) 0 clamp(24px, 3vw, 34px) clamp(18px, 2.2vw, 28px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .stat-card {
+    background: var(--surface);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .stat-item {
+    border-top: 1px solid var(--rule);
+    padding-top: 10px;
+  }
+  .stat-item:first-child { border-top: none; padding-top: 0; }
+  .stat-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--muted);
+  }
+  .stat-value {
+    margin-top: 2px;
+    font-size: 13.8px;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-value.accent { color: var(--accent); }
+
+  .hero-lower {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    border-top: 1px solid var(--rule);
+  }
+  .hero-bio {
+    padding: 22px 32px 26px 0;
+  }
+  .hero-bio-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin-bottom: 8px;
+  }
+  .hero-bio p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.78;
+    max-width: 68ch;
+  }
+  .hero-tags {
+    border-left: 1px solid var(--rule);
+    padding: 22px 0 26px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 8px;
+  }
+  .tag-chip {
+    display: inline-block;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    background: var(--surface);
+    backdrop-filter: blur(6px);
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  }
+  .tag-chip:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  /* ==================== CONTACT BAND ==================== */
+  .contact-band {
+    display: grid;
+    grid-template-columns: 3fr 5.8fr 3.2fr;
+    border-bottom: 1.5px solid var(--border-strong);
+    scroll-margin-top: 86px;
+  }
+  .band-left {
+    padding: 22px 24px 22px 0;
+    border-right: 1px solid var(--rule);
+  }
+  .sec-kicker {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .sec-heading {
+    margin: 6px 0 0;
+    font-size: clamp(22px, 2.3vw, 29px);
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  .sec-count {
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .contact-mid {
+    padding: 22px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    align-items: baseline;
+  }
+  .contact-key {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    min-width: 64px;
+  }
+  .contact-right {
+    border-left: 1px solid var(--rule);
+    background: var(--surface);
+    backdrop-filter: blur(10px);
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+  }
+  .avail-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+  }
+  .avail-text {
+    font-size: 13px;
+    line-height: 1.62;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* ==================== DIRECTORY (EDUCATION) ==================== */
+  .directory-section {
+    display: grid;
+    grid-template-columns: 3fr 9fr;
+    border-bottom: 1.5px solid var(--border-strong);
+    scroll-margin-top: 86px;
+  }
+  .dir-head {
+    padding: 28px 24px 28px 0;
+    border-right: 1px solid var(--rule);
+  }
+  .dir-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .dir-row {
+    display: grid;
+    grid-template-columns: 44px 1.25fr 2fr 140px;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 18px;
+    border-bottom: 1px solid var(--rule);
+    transition: background 0.18s ease;
+  }
+  .dir-row:last-child { border-bottom: none; }
+  .dir-row:hover { background: var(--lift); }
+  .dir-num {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .dir-inst {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .dir-logo {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 5px;
+  }
+  .dir-logo.mono { filter: brightness(0); opacity: 0.85; }
+  .dir-title {
+    font-weight: 700;
+    font-size: 15px;
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 2px;
+    transition: background-size 0.22s ease;
+  }
+  .dir-row:hover .dir-title { background-size: 100% 2px; }
+  .dir-meta {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .dir-meta strong { color: var(--ink); font-weight: 600; }
+  .dir-date {
+    text-align: right;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* ==================== CONTENT SECTIONS ==================== */
+  .content-section {
+    display: grid;
+    grid-template-columns: 3fr 9fr;
+    padding: 36px 0 42px;
+    border-bottom: 1px solid var(--rule);
+    scroll-margin-top: 86px;
+  }
+  .content-head { padding-right: 28px; }
+  .content-body { border-top: 3px solid var(--border-strong); }
+
+  /* Filter Bar */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface);
+  }
+  .filter-btn {
+    appearance: none;
+    border: 1px solid var(--rule);
+    border-radius: 7px;
+    background: var(--lift);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  }
+  .filter-btn:hover,
+  .filter-btn[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .entry-row {
+    display: grid;
+    grid-template-columns: 2fr 7.2fr 1.8fr;
+    gap: 20px;
+    padding: 22px 16px;
+    border-bottom: 1px solid var(--rule);
+    border-radius: 6px;
+    transition: background 0.18s ease;
+  }
+  .entry-row:hover {
+    background: var(--lift);
+  }
+  .entry-date-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .entry-date {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .stage-badge {
+    display: inline-block;
+    width: fit-content;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    background: var(--accent-soft);
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+  .entry-title {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 800;
+    line-height: 1.38;
+    display: inline;
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 2px;
+    transition: background-size 0.22s ease;
+  }
+  .entry-row:hover .entry-title { background-size: 100% 2px; }
+  .entry-venue {
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .entry-desc {
+    margin: 8px 0 0;
+    font-size: 13.5px;
+    line-height: 1.72;
+    color: var(--muted);
+  }
+  .entry-desc strong { color: var(--ink); font-weight: 600; }
+
+  .entry-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+    font-weight: 700;
+    border-bottom: 1.5px solid var(--border-strong);
+    padding: 2px 4px;
+    white-space: nowrap;
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  }
+  .text-link::after {
+    content: "↗";
+    color: var(--accent);
+    font-weight: 800;
+  }
+  .text-link:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    border-radius: 4px;
+  }
+  .text-link:hover::after { color: #ffffff; }
+
+  /* ==================== SKILLS & COURSEWORK ==================== */
+  .skills-table { display: flex; flex-direction: column; }
+  .skill-row {
+    display: grid;
+    grid-template-columns: 185px 1fr;
+    gap: 16px;
+    padding: 16px 14px;
+    border-bottom: 1px solid var(--rule);
+    transition: background 0.16s ease;
+  }
+  .skill-row:hover { background: var(--lift); }
+  .skill-cat {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: 0.03em;
+  }
+  .skill-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .skill-pill {
+    border: 1px solid var(--rule);
+    border-radius: 7px;
+    padding: 4px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--surface);
+  }
+  .skill-pill.core {
+    border-color: var(--border-strong);
+    background: var(--lift);
+  }
+  a.skill-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-color: var(--border-strong);
+    background: var(--lift);
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+  }
+  a.skill-pill::after {
+    content: "↗";
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 11.5px;
+  }
+  a.skill-pill:hover {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  a.skill-pill:hover::after { color: #ffffff; }
+
+  /* ==================== EDGE ORNAMENTS & MICRO-ANIMATIONS ==================== */
+  .edge-rail-left {
+    position: fixed;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 15;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.72;
+  }
+  .rail-track {
+    width: 2px;
+    height: 150px;
+    background: var(--rule);
+    border-radius: 999px;
+    position: relative;
+    overflow: hidden;
+  }
+  .rail-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    border-radius: 999px;
+    transition: height 0.12s linear;
+  }
+  .rail-spin {
+    width: 16px;
+    height: 16px;
+    color: var(--accent);
+    animation: slowSpin 14s linear infinite;
+  }
+  .rail-pct {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+  @keyframes slowSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .edge-pendant-right {
+    position: fixed;
+    right: 14px;
+    top: 64px;
+    z-index: 15;
+    pointer-events: none;
+    transform-origin: top center;
+    animation: gentleSway 5.5s ease-in-out infinite alternate;
+    opacity: 0.85;
+  }
+  @keyframes gentleSway {
+    0%   { transform: rotate(-3.5deg); }
+    100% { transform: rotate(3.5deg); }
+  }
+  .twinkle {
+    animation: twinklePulse 2.6s ease-in-out infinite alternate;
+  }
+  .twinkle-delay {
+    animation: twinklePulse 3.2s ease-in-out 0.9s infinite alternate;
+  }
+  @keyframes twinklePulse {
+    0%   { opacity: 0.35; transform: scale(0.88); }
+    100% { opacity: 1; transform: scale(1.12); }
+  }
+
+  /* Subtle rotating LiDAR / 3DGS geometric watermark inside Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1.5px solid var(--border-strong);
+  }
+  .hero-geo {
+    position: absolute;
+    right: 26%;
+    top: -40px;
+    width: 300px;
+    height: 300px;
+    pointer-events: none;
+    color: var(--accent);
+    opacity: 0.075;
+    animation: slowSpin 60s linear infinite;
+  }
+
+  /* Animated Seasonal Skyline + Mini Quadruped Patrol above Footer */
+  .footer-scene {
+    position: relative;
+    z-index: 2;
+    margin-top: 30px;
+    height: 76px;
+    overflow: hidden;
+    pointer-events: auto;
+  }
+  .footer-scene svg.skyline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 76px;
+    display: block;
+  }
+  .robo-patrol {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    width: 58px;
+    height: 36px;
+    animation: patrolWalk 22s linear infinite;
+    cursor: pointer;
+    z-index: 3;
+  }
+  .robo-patrol:hover {
+    animation-play-state: paused;
+  }
+  .robo-patrol svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .robo-leg-a {
+    transform-origin: center top;
+    animation: legSwingA 0.45s ease-in-out infinite alternate;
+  }
+  .robo-leg-b {
+    transform-origin: center top;
+    animation: legSwingB 0.45s ease-in-out infinite alternate;
+  }
+  .robo-ping {
+    transform-origin: 42px 8px;
+    animation: radarPing 2.2s ease-out infinite;
+  }
+  @keyframes patrolWalk {
+    0%   { transform: translateX(-70px) scaleX(1); }
+    46%  { transform: translateX(calc(100vw - 40px)) scaleX(1); }
+    50%  { transform: translateX(calc(100vw - 40px)) scaleX(-1); }
+    96%  { transform: translateX(-70px) scaleX(-1); }
+    100% { transform: translateX(-70px) scaleX(1); }
+  }
+  @keyframes legSwingA {
+    0%   { transform: rotate(-16deg); }
+    100% { transform: rotate(16deg); }
+  }
+  @keyframes legSwingB {
+    0%   { transform: rotate(16deg); }
+    100% { transform: rotate(-16deg); }
+  }
+  @keyframes radarPing {
+    0%   { opacity: 0.85; transform: scale(0.4); }
+    100% { opacity: 0; transform: scale(2.3); }
+  }
+
+  @media (max-width: 1320px) {
+    .edge-rail-left, .edge-pendant-right { display: none; }
+  }
+
+  /* ==================== FOOTER ==================== */
+  .site-footer {
+    background: var(--footer-bg);
+    color: #ffffff;
+    margin-top: 0;
+    transition: background-color 0.45s ease;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 6fr 3fr 3fr;
+    padding: 44px 0 52px;
+  }
+  .footer-name {
+    font-size: clamp(32px, 4.2vw, 52px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .footer-sub {
+    margin-top: 10px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.68);
+  }
+  .footer-col {
+    border-left: 1px solid rgba(255, 255, 255, 0.18);
+    padding-left: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    width: fit-content;
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    padding-bottom: 1px;
+    font-weight: 600;
+  }
+  .footer-link::after { content: "↗"; opacity: 0.85; }
+  .footer-link:hover { border-color: #ffffff; opacity: 0.9; }
+  .icp-link { color: rgba(255, 255, 255, 0.65); font-size: 12px; }
+  .icp-link:hover { color: #ffffff; }
+
+  /* ==================== RESPONSIVE ==================== */
+  @media (max-width: 1024px) {
+    .entry-row { grid-template-columns: 1fr; gap: 10px; }
+    .entry-actions { flex-direction: row; align-items: flex-start; flex-wrap: wrap; margin-top: 4px; }
+    .dir-row { grid-template-columns: 36px 1fr; gap: 8px 12px; }
+    .dir-meta, .dir-date { grid-column: 2; text-align: left; }
+  }
+  @media (max-width: 760px) {
+    .header-grid, .hero-upper, .hero-lower, .contact-band,
+    .directory-section, .content-section, .footer-grid {
+      grid-template-columns: 1fr;
+    }
+    .nav-wrap { justify-content: flex-start; border-top: 1px solid var(--rule); }
+    .hero-aside, .hero-tags, .band-left, .contact-right, .dir-head, .footer-col {
+      border-left: none; border-right: none; padding-left: 0; padding-right: 0;
+    }
+    .hero-aside, .hero-tags, .contact-right { border-top: 1px solid var(--rule); }
+    .contact-mid { padding: 18px 0; }
+    .content-head { padding: 0 0 16px; }
+    .skill-row { grid-template-columns: 1fr; gap: 8px; }
+    .footer-col { border-top: 1px solid rgba(255, 255, 255, 0.18); padding-top: 18px; margin-top: 18px; }
+  }
 </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <a class="brand" href="#top" data-i18n="brand">个人主页</a>
-      <nav>
-        <a class="navlink" href="#education" data-i18n="nav.education">教育</a>
-        <a class="navlink" href="#engineering" data-i18n="nav.engineering">工程实践</a>
-        <a class="navlink" href="#courses" data-i18n="nav.courses">课程</a>
-        <a class="navlink" href="#skills" data-i18n="nav.skills">技能</a>
-        <a class="navlink" href="justforfun/" data-i18n="nav.fun">好玩</a>
-        <a class="ghbtn" href="https://github.com/R1900Cynnnnnnn" target="_blank" rel="noopener noreferrer" title="GitHub">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-          GitHub
-        </a>
-        <button class="langbtn" id="langBtn">EN</button>
-      </nav>
-    </div>
-  </header>
 
-  <main class="wrap" id="top">
-    <!-- Hero -->
-    <section class="hero" style="border-top:none">
-      <div class="avatar reveal" id="avatar"></div>
-      <div class="hero-text">
-        <h1 class="reveal" data-i18n="name">你的名字</h1>
-        <div class="tags reveal" id="tags"></div>
-        <p class="intro reveal" data-i18n="intro"></p>
+<!-- 动态浅色极光背景层 -->
+<div class="ambient-mesh" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+<!-- 时令粒子 + 鼠标闪烁拖影 Canvas -->
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+<!-- 左侧精密阅读刻度标尺（宽屏显示） -->
+<div class="edge-rail-left" aria-hidden="true">
+  <svg class="rail-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+    <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/>
+    <circle cx="12" cy="12" r="3" fill="var(--paper)"/>
+  </svg>
+  <div class="rail-track"><div class="rail-fill" id="railFill"></div></div>
+  <span class="rail-pct" id="railPct">00%</span>
+</div>
+
+<!-- 右侧时令微风悬垂挂件（宽屏显示，随时令皮肤自动切换图案） -->
+<div class="edge-pendant-right" id="edgePendant" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="site-shell header-grid">
+    <a class="brand" href="#top">
+      <span class="brand-mark">Y</span>
+      <span id="brandName">杨乐鑫</span>
+      <span class="season-pill" id="seasonPill"></span>
+    </a>
+    <nav class="nav-wrap" aria-label="Main navigation">
+      <a class="nav-link" href="#education"><span class="nav-num">01</span><span data-i18n="nav.edu">教育</span></a>
+      <a class="nav-link" href="#research"><span class="nav-num">02</span><span data-i18n="nav.res">科研</span></a>
+      <a class="nav-link" href="#projects"><span class="nav-num">03</span><span data-i18n="nav.proj">项目</span></a>
+      <a class="nav-link" href="#press"><span class="nav-num">04</span><span data-i18n="nav.press">报道</span></a>
+      <a class="nav-link" href="#skills"><span class="nav-num">05</span><span data-i18n="nav.skills">技能</span></a>
+      <a class="nav-link" href="justforfun/"><span class="nav-num">↗</span><span data-i18n="nav.fun">角落</span></a>
+      <select class="skin-select" id="skinSelect" aria-label="Seasonal skin">
+        <option value="auto">✦ 自动时令</option>
+        <option value="christmas">❄ 圣诞冬日</option>
+        <option value="cny">🏮 新春限定</option>
+        <option value="spring">🌸 春日樱雾</option>
+        <option value="summer">🌊 夏日晴空</option>
+        <option value="autumn">🍁 秋日枫琥</option>
+        <option value="winter">⛄ 冬日初雪</option>
+      </select>
+      <button class="lang-btn" id="langBtn" type="button">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <svg class="hero-geo" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.9" aria-hidden="true">
+      <circle cx="100" cy="100" r="88" stroke-dasharray="4 6"/>
+      <circle cx="100" cy="100" r="62"/>
+      <circle cx="100" cy="100" r="34" stroke-dasharray="2 4"/>
+      <path d="M100 6v188M6 100h188M33 33l134 134M167 33L33 167"/>
+    </svg>
+    <div class="site-shell">
+      <div class="hero-upper">
+        <div class="hero-main">
+          <p class="kicker"><span class="kicker-dot"></span><span id="heroKicker"></span></p>
+          <h1 id="heroName"></h1>
+          <p class="hero-tagline" id="heroTagline"></p>
+        </div>
+        <aside class="hero-aside" id="heroStats"></aside>
       </div>
-    </section>
-
-    <!-- Education -->
-    <section id="education">
-      <h2 class="sec-title reveal" data-i18n="sec.education">教育经历</h2>
-      <div id="education-list"></div>
-    </section>
-
-    <!-- Engineering -->
-    <section id="engineering">
-      <h2 class="sec-title reveal" data-i18n="sec.engineering">工程实践</h2>
-      <div id="engineering-list"></div>
-    </section>
-
-    <!-- Courses -->
-    <section id="courses">
-      <h2 class="sec-title reveal" data-i18n="sec.courses">课程基础</h2>
-      <div class="chips reveal" id="courses-list"></div>
-    </section>
-
-    <!-- Skills -->
-    <section id="skills">
-      <h2 class="sec-title reveal" data-i18n="sec.skills">工具与技能</h2>
-      <div id="skills-list"></div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap row">
-      <span id="copyright"></span>
-      <span data-i18n="footer.note"></span>
+      <div class="hero-lower">
+        <div class="hero-bio">
+          <div class="hero-bio-label" data-i18n="hero.bioLabel">简介</div>
+          <p id="heroBio"></p>
+        </div>
+        <div class="hero-tags" id="heroTags"></div>
+      </div>
     </div>
-    <div class="wrap" style="margin-top:10px;display:flex;gap:12px;flex-wrap:wrap">
-      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">蜀ICP备2026033475号</a>
-      <a href="https://beian.mps.gov.cn/#/query/webSearch?code=31011502406819" target="_blank" rel="noopener noreferrer">沪公网安备31011502406819号</a>
+  </section>
+
+  <!-- 00 CONTACT -->
+  <section class="site-shell" id="contact">
+    <div class="contact-band">
+      <div class="band-left">
+        <div class="sec-kicker">00 / CONTACT</div>
+        <h2 class="sec-heading" data-i18n="sec.contact">联系方式</h2>
+      </div>
+      <div class="contact-mid">
+        <div class="contact-row">
+          <span class="contact-key" data-i18n="contact.email">邮箱</span>
+          <a class="text-link" href="mailto:yanglx2024@shanghaitech.edu.cn">yanglx2024@shanghaitech.edu.cn</a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-key">GitHub</span>
+          <a class="text-link" href="https://github.com/R1900Cynnnnnnn" target="_blank" rel="noopener noreferrer">github.com/R1900Cynnnnnnn</a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-key" data-i18n="contact.loc">坐标</span>
+          <span id="contactLoc"></span>
+        </div>
+      </div>
+      <div class="contact-right">
+        <div class="avail-title" data-i18n="contact.availTitle">实习状态 · OPEN TO INTERN</div>
+        <div class="avail-text" id="contactAvail"></div>
+      </div>
     </div>
-  </footer>
+  </section>
+
+  <!-- 01 EDUCATION -->
+  <section class="site-shell" id="education">
+    <div class="directory-section">
+      <div class="dir-head">
+        <div class="sec-kicker">01 / EDUCATION</div>
+        <h2 class="sec-heading" data-i18n="sec.edu">教育经历</h2>
+        <div class="sec-count" id="eduCount"></div>
+      </div>
+      <div class="dir-list" id="eduList"></div>
+    </div>
+  </section>
+
+  <!-- 02 RESEARCH & INTERNSHIP -->
+  <section class="site-shell" id="research">
+    <div class="content-section">
+      <div class="content-head">
+        <div class="sec-kicker">02 / RESEARCH &amp; INTERNSHIP</div>
+        <h2 class="sec-heading" data-i18n="sec.res">科研与实习</h2>
+        <div class="sec-count" id="resCount"></div>
+      </div>
+      <div class="content-body" id="resList"></div>
+    </div>
+  </section>
+
+  <!-- 03 PROJECTS & COMPETITIONS -->
+  <section class="site-shell" id="projects">
+    <div class="content-section">
+      <div class="content-head">
+        <div class="sec-kicker">03 / PROJECTS &amp; COMPETITIONS</div>
+        <h2 class="sec-heading" data-i18n="sec.proj">工程与竞赛</h2>
+        <div class="sec-count" id="projCount"></div>
+      </div>
+      <div class="content-body" id="projList"></div>
+    </div>
+  </section>
+
+  <!-- 04 PRESS & HONORS -->
+  <section class="site-shell" id="press">
+    <div class="content-section">
+      <div class="content-head">
+        <div class="sec-kicker">04 / PRESS &amp; HONORS</div>
+        <h2 class="sec-heading" data-i18n="sec.press">报道与荣誉</h2>
+        <div class="sec-count" id="pressCount"></div>
+      </div>
+      <div class="content-body">
+        <div class="filter-bar" id="pressFilterBar" role="group" aria-label="Filter press items"></div>
+        <div id="pressList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 SKILLS & COURSEWORK -->
+  <section class="site-shell" id="skills">
+    <div class="content-section" style="border-bottom: none;">
+      <div class="content-head">
+        <div class="sec-kicker">05 / SKILLS &amp; COURSEWORK</div>
+        <h2 class="sec-heading" data-i18n="sec.skills">技能与课程</h2>
+      </div>
+      <div class="content-body">
+        <div class="skills-table" id="skillsTable"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 页脚上方：动态时令剪影天际线 + 迷你四足机器狗巡逻动画 -->
+<div class="footer-scene" aria-hidden="true">
+  <div class="robo-patrol" title="Quadruped Bot Patrolling">
+    <svg viewBox="0 0 60 36" fill="none">
+      <!-- LiDAR ping pulse -->
+      <circle class="robo-ping" cx="42" cy="8" r="5" stroke="var(--accent)" stroke-width="1.4"/>
+      <!-- LiDAR dome -->
+      <rect x="38" y="6" width="8" height="4" rx="1.5" fill="var(--accent)"/>
+      <!-- Quadruped body -->
+      <rect x="14" y="10" width="32" height="10" rx="3.5" fill="var(--border-strong)"/>
+      <rect x="20" y="13" width="14" height="3.5" rx="1.5" fill="var(--accent-2)" opacity="0.85"/>
+      <!-- Eye LED -->
+      <circle cx="42.5" cy="15" r="1.6" fill="#ffffff" class="twinkle"/>
+      <!-- Legs -->
+      <g class="robo-leg-a">
+        <path d="M19 19 L16 27 L19 33" stroke="var(--border-strong)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M40 19 L43 27 L40 33" stroke="var(--border-strong)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g class="robo-leg-b">
+        <path d="M24 19 L27 27 L24 33" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M35 19 L32 27 L35 33" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>
+  </div>
+  <svg class="skyline" viewBox="0 0 1440 76" preserveAspectRatio="none">
+    <!-- Soft rear hill -->
+    <path d="M0 76 L0 54 Q180 34 360 48 T720 44 T1080 50 T1440 40 L1440 76 Z" fill="var(--accent-2)" opacity="0.16"/>
+    <!-- Minimal seasonal pines & twinkling fairy lights -->
+    <g fill="var(--footer-bg)" opacity="0.22">
+      <polygon points="88,62 98,28 108,62"/>
+      <polygon points="116,64 129,20 142,64"/>
+      <polygon points="150,64 159,36 168,64"/>
+      <polygon points="1240,64 1252,24 1264,64"/>
+      <polygon points="1272,62 1286,16 1300,62"/>
+      <polygon points="1310,64 1320,34 1330,64"/>
+    </g>
+    <!-- Twinkling stars / holiday lights along skyline -->
+    <circle cx="129" cy="18" r="2.6" fill="var(--accent)" class="twinkle"/>
+    <circle cx="1286" cy="14" r="2.8" fill="var(--accent)" class="twinkle-delay"/>
+    <circle cx="420" cy="24" r="2" fill="var(--accent)" class="twinkle"/>
+    <circle cx="960" cy="20" r="2.2" fill="var(--accent-2)" class="twinkle-delay"/>
+    <!-- Foreground ground wave merging cleanly into footer -->
+    <path d="M0 76 L0 60 Q240 50 480 58 T960 56 T1440 60 L1440 76 Z" fill="var(--footer-bg)"/>
+  </svg>
+</div>
+
+<footer class="site-footer">
+  <div class="site-shell footer-grid">
+    <div>
+      <div class="footer-name" id="footerName">杨乐鑫</div>
+      <div class="footer-sub" id="footerSub"></div>
+    </div>
+    <div class="footer-col">
+      <div id="footerCopy"></div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a class="footer-link" href="justforfun/" id="footerFun">Just For Fun</a>
+        <a class="footer-link" href="https://github.com/R1900Cynnnnnnn" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button id="footerLangBtn" type="button" style="background:none;border:none;padding:0;font:inherit;cursor:pointer;" class="footer-link">EN</button>
+      </div>
+    </div>
+    <div class="footer-col">
+      <a class="icp-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">蜀ICP备2026033475号</a>
+      <a class="icp-link" href="https://beian.mps.gov.cn/#/query/webSearch?code=31011502406819" target="_blank" rel="noopener noreferrer">沪公网安备31011502406819号</a>
+    </div>
+  </div>
+</footer>
 
 <script>
-/* ============================================================
-   所有内容集中在这里 —— 修改文字只需改这个 DATA 对象
-   每个字段都是 { zh: '中文', en: 'English' }
-   ============================================================ */
+const SKIN_META = {
+  christmas: {
+    badge: { zh: '❄ 圣诞冬日', en: '❄ HOLIDAY' },
+    ambientType: 'snow',
+    ambientColors: ['rgba(185,28,58,0.22)', 'rgba(22,101,52,0.20)', 'rgba(217,119,6,0.26)', 'rgba(148,163,184,0.34)'],
+    trailColors: ['#c81e3a', '#d97706', '#15803d', '#f59e0b'],
+    ribbonColor: 'rgba(217, 119, 6, 0.28)'
+  },
+  cny: {
+    badge: { zh: '🏮 新春限定', en: '🏮 LUNAR NEW YEAR' },
+    ambientType: 'ember',
+    ambientColors: ['rgba(200,30,30,0.22)', 'rgba(217,119,6,0.28)', 'rgba(245,158,11,0.26)'],
+    trailColors: ['#dc2626', '#f59e0b', '#fbbf24'],
+    ribbonColor: 'rgba(220, 38, 38, 0.24)'
+  },
+  spring: {
+    badge: { zh: '🌸 春日樱雾', en: '🌸 SPRING' },
+    ambientType: 'petal',
+    ambientColors: ['rgba(244,114,182,0.28)', 'rgba(251,182,206,0.35)', 'rgba(52,211,153,0.22)'],
+    trailColors: ['#db2777', '#f472b6', '#10b981'],
+    ribbonColor: 'rgba(219, 39, 119, 0.22)'
+  },
+  summer: {
+    badge: { zh: '🌊 夏日晴空', en: '🌊 SUMMER' },
+    ambientType: 'bubble',
+    ambientColors: ['rgba(14,165,233,0.22)', 'rgba(20,184,166,0.22)', 'rgba(56,189,248,0.24)'],
+    trailColors: ['#0284c7', '#0d9488', '#38bdf8'],
+    ribbonColor: 'rgba(2, 132, 199, 0.24)'
+  },
+  autumn: {
+    badge: { zh: '🍁 秋日枫琥', en: '🍁 AUTUMN' },
+    ambientType: 'leaf',
+    ambientColors: ['rgba(194,65,12,0.24)', 'rgba(217,119,6,0.26)', 'rgba(180,83,9,0.22)'],
+    trailColors: ['#c2410c', '#d97706', '#f59e0b'],
+    ribbonColor: 'rgba(194, 65, 12, 0.22)'
+  },
+  winter: {
+    badge: { zh: '⛄ 冬日初雪', en: '⛄ WINTER' },
+    ambientType: 'snow',
+    ambientColors: ['rgba(29,78,216,0.20)', 'rgba(14,165,233,0.24)', 'rgba(148,163,184,0.32)'],
+    trailColors: ['#1d4ed8', '#0284c7', '#38bdf8'],
+    ribbonColor: 'rgba(29, 78, 216, 0.22)'
+  }
+};
+
+function detectSeasonalSkin(date = new Date()) {
+  const m = date.getMonth() + 1;
+  const d = date.getDate();
+  if (m === 12 && d >= 12 && d <= 28) return 'christmas';
+  if ((m === 1 && d >= 20) || (m === 2 && d <= 20)) return 'cny';
+  if (m >= 3 && m <= 5) return 'spring';
+  if (m >= 6 && m <= 8) return 'summer';
+  if (m >= 9 && m <= 11) return 'autumn';
+  return 'winter';
+}
+
 const DATA = {
   meta: {
-    initial: '杨',                       // 头像里显示的字（可改成英文缩写）
-    name:    { zh: '杨乐鑫', en: 'Yang Lexin' },
-    title:   { zh: '个人主页', en: 'Home' },
-    intro: {
-      zh: '上海科技大学电子信息工程本科生，热衷于机械、电控与视觉的跨学科工程实践，曾在 RoboMaster 团队从结构设计做到跨模块联调。',
-      en: 'Undergraduate in Electronic & Information Engineering at ShanghaiTech University. Passionate about cross-disciplinary engineering across mechanics, electronics, and vision — from structural design to cross-module integration in RoboMaster.'
+    brand: { zh: '杨乐鑫', en: 'LEXIN YANG' },
+    name: { zh: '杨乐鑫', en: 'Lexin Yang' },
+    kicker: { zh: '机器人系统 · 3DGS · 具身智能', en: 'ROBOTICS · 3DGS · EMBODIED AI' },
+    tagline: {
+      zh: '上海科技大学电子信息工程本科生 · 具身智能、3DGS 与机器人系统',
+      en: 'EE Undergraduate at ShanghaiTech · Embodied AI, 3DGS & Robotics Systems'
+    },
+    bio: {
+      zh: '上海科技大学信息科学与技术学院 2024 级电子信息工程本科生（GPA 3.48 / 4.0，连续四学期升至 3.70）。聚焦具身智能仿真与 3D Gaussian Splatting 三维重建、足式与轮足移动机器人自主导航、绳驱连续体柔性机械臂结构与控制，具备从机械结构、嵌入式电路到 ROS 2 / VLA 真机部署的跨学科全栈落地能力。',
+      en: 'Junior undergraduate in Electronic & Information Engineering at ShanghaiTech University (GPA 3.48 / 4.0, rising across 4 terms to 3.70). My work spans Embodied AI simulation & 3D Gaussian Splatting, legged/wheeled-legged robot navigation & mobile manipulation, and tendon-driven continuum soft manipulators — bridging mechanical design, electronics, and real-world ROS 2 / VLA deployment.'
     },
     tags: {
-      zh: ['#电子信息工程', '#RoboMaster', '#机械设计', '#电控', '#视觉'],
-      en: ['#EE', '#RoboMaster', '#Mechanical', '#Electronics', '#Vision']
+      zh: ['具身智能 Embodied AI', '3D Gaussian Splatting', '足式机器人与导航', 'ROS 2 / VLN', '柔性连续体机械臂', 'RoboMaster'],
+      en: ['Embodied AI', '3D Gaussian Splatting', 'Legged Robotics & Nav', 'ROS 2 / VLN', 'Continuum Soft Arms', 'RoboMaster']
     },
+    stats: [
+      { label: { zh: '学术成果', en: 'PUBLICATION' }, value: { zh: 'SIGGRAPH Asia 2026 Poster（二作）', en: 'SIGGRAPH Asia 2026 Poster (2nd Author)' }, accent: true },
+      { label: { zh: '国际竞赛', en: 'COMPETITION' }, value: { zh: 'IROS 2026 LRC 第 2 名（亚军）', en: 'IROS 2026 LRC 2nd Place (Runner-Up)' }, accent: true },
+      { label: { zh: '当前学业', en: 'ACADEMICS' }, value: { zh: '上科大 EE 大三 · GPA 3.48 → 3.70', en: 'ShanghaiTech EE · GPA 3.48 → 3.70' } },
+      { label: { zh: '所在课题组', en: 'LABS' }, value: { zh: 'MARS Lab & RIMLAB · Sparsee Tech', en: 'MARS Lab & RIMLAB · Sparsee Tech' } }
+    ],
+    contactLoc: { zh: '上海市浦东新区张江科学城 · 上海科技大学', en: 'Zhangjiang Science City, Pudong, Shanghai' },
+    contactAvail: {
+      zh: '2027 年 1 月（寒假）起可全职到岗；春季学期常驻张江，稳定线下出勤 3–4 天/周，可连续实习 4–6 个月。',
+      en: 'Available full-time from Jan 2027, and 3–4 days/week on-site in Shanghai during Spring 2027 (4–6 months).'
+    },
+    footerSub: {
+      zh: '上海科技大学 · 电子信息工程 · 具身智能与机器人系统',
+      en: 'ShanghaiTech University · Electronic & Information Engineering · Robotics & 3DGS'
+    }
   },
 
-  sections: {
-    education: { zh: '教育经历', en: 'Education' },
-    engineering: { zh: '工程实践', en: 'Engineering' },
-    courses: { zh: '课程基础', en: 'Coursework' },
-    skills: { zh: '工具与技能', en: 'Tools & Skills' },
-  },
-
-  nav: {
-    education: { zh: '教育', en: 'Education' },
-    engineering: { zh: '工程实践', en: 'Engineering' },
-    courses: { zh: '课程', en: 'Courses' },
-    skills: { zh: '技能', en: 'Skills' },
-    fun: { zh: '角落', en: 'Corner' },
+  i18n: {
+    'nav.edu': { zh: '教育', en: 'Education' },
+    'nav.res': { zh: '科研', en: 'Research' },
+    'nav.proj': { zh: '项目', en: 'Projects' },
+    'nav.press': { zh: '报道', en: 'Press' },
+    'nav.skills': { zh: '技能', en: 'Skills' },
+    'nav.fun': { zh: '角落', en: 'Corner' },
+    'hero.bioLabel': { zh: '简介', en: 'BIO' },
+    'sec.contact': { zh: '联系方式', en: 'Contact' },
+    'sec.edu': { zh: '教育经历', en: 'Education' },
+    'sec.res': { zh: '科研与实习', en: 'Research & Internship' },
+    'sec.proj': { zh: '工程与竞赛', en: 'Projects & Competitions' },
+    'sec.press': { zh: '报道与荣誉', en: 'Press & Honors' },
+    'sec.skills': { zh: '技能与课程', en: 'Skills & Coursework' },
+    'contact.email': { zh: '邮箱', en: 'EMAIL' },
+    'contact.loc': { zh: '坐标', en: 'BASE' },
+    'contact.availTitle': { zh: '实习状态 · OPEN TO INTERN', en: 'AVAILABILITY · OPEN TO INTERN' }
   },
 
   education: [
     {
+      num: '01',
       title: { zh: '上海科技大学', en: 'ShanghaiTech University' },
-      meta:  { zh: '电子信息工程 · 本科在读（大二下）', en: 'B.Eng. in Electronic & Information Engineering · Sophomore' },
-      date:  { zh: '大学', en: 'University' },
-      desc:  {
-        zh: 'GPA 3.41（截至大二上）；前三学期分别为 3.14 / 3.41 / 3.64，呈持续上升趋势。',
-        en: 'GPA 3.41 (through 3rd semester); term GPAs of 3.14 / 3.41 / 3.64 — a steady upward trend.'
+      logo: 'assets/logos/shanghaitech.svg',
+      mono: true,
+      meta: {
+        zh: '<strong>信息科学与技术学院 · 电子信息工程（本科）</strong><br>GPA 3.48 / 4.0（四学期持续上升：3.14 → 3.41 → 3.64 → 3.70）',
+        en: '<strong>SIST · B.Eng. in Electronic & Information Engineering</strong><br>GPA 3.48 / 4.0 (upward trend: 3.14 → 3.41 → 3.64 → 3.70)'
       },
-      href: 'https://www.shanghaitech.edu.cn/',
-      logo:  'assets/logos/shanghaitech.svg',
+      date: '2024/09 – 2028/06',
+      href: 'https://www.shanghaitech.edu.cn/'
     },
     {
+      num: '02',
       title: { zh: '成都市树德外国语中学', en: 'Chengdu Shude Foreign Languages School' },
-      meta:  { zh: '高中', en: 'High School' },
-      date:  { zh: '高中', en: 'High School' },
-      logo:  'assets/logos/shude.jpg',
+      logo: 'assets/logos/shude.jpg',
+      mono: false,
+      meta: { zh: '高中部 · 四川成都', en: 'High School · Chengdu, China' },
+      date: '2021/09 – 2024/06',
+      href: null
     },
     {
+      num: '03',
       title: { zh: '成都市第四十九中学', en: 'Chengdu No.49 Middle School' },
-      meta:  { zh: '初中', en: 'Middle School' },
-      date:  { zh: '初中', en: 'Middle School' },
-      logo:  'assets/logos/no49.jpg',
-    },
+      logo: 'assets/logos/no49.jpg',
+      mono: false,
+      meta: { zh: '初中部 · 四川成都', en: 'Middle School · Chengdu, China' },
+      date: '2018/09 – 2021/06',
+      href: null
+    }
   ],
 
-  engineering: [
+  research: [
     {
-      title: { zh: 'RoboMaster 机器人竞赛', en: 'RoboMaster Robotics Competition' },
-      meta:  { zh: '机械方向为主 · 兼顾视觉与电控', en: 'Mechanical lead · with Vision & Electronics' },
-      date:  { zh: '约 2 年', en: '~2 years' },
-      desc:  {
-        zh: '队内主要负责机械方向，并接手部分视觉与电控相关工作。参与结构设计、装配、调试，以及跨模块联调与基础 PCB 设计。',
-        en: 'Primarily responsible for mechanical design, also taking on vision and electronics work. Involved in structural design, assembly, debugging, cross-module integration, and basic PCB design.'
+      date: '2026/06 – Present',
+      stage: { zh: '顶会 POSTER · 实习', en: 'POSTER · INTERNSHIP' },
+      title: {
+        zh: 'GodSplat：面向 3D Gaussian Splatting 的参数化体积光生成与多视角采集系统',
+        en: 'GodSplat: Parametric Volumetric Light Generation for 3D Gaussian Splatting'
       },
+      venue: {
+        zh: 'ACM SIGGRAPH Asia 2026 Posters · 第二作者 · Sparsee Tech 研发实习生',
+        en: 'ACM SIGGRAPH Asia 2026 Posters · 2nd Author · R&D Intern at Sparsee Tech'
+      },
+      desc: {
+        zh: '合作研发参数化体积光前馈生成方法 <strong>BeamMix</strong>（256 分量各向异性高斯混合 + FiLM 解码 + 槽位蒸馏），实现 <strong>0.42 ms/束</strong>实时生成（较逐束优化加速 <strong>~24,000×</strong>），Interp/OOD PSNR 达 <strong>42.38 / 41.25 dB</strong>，输出标准 <code>.ply</code> 无缝兼容原生 3DGS 管线；实习期间同时负责多视角 3DGS 采集球结构装配、设备控制 UI 编写及手持扫描仪（Q9000 / Osmo 360）+ 无人机空地协同校园数据采集与 COLMAP 重建评测。现正推进体积光正向/逆向渲染研究（目标 <strong>SIGGRAPH 2027</strong>）。',
+        en: 'Co-developed <strong>BeamMix</strong>, a feed-forward parametric volumetric god-ray generator (256 anisotropic Gaussians + FiLM slot decoding + λ-annealed distillation) achieving <strong>0.42 ms/beam</strong> (~<strong>24,000×</strong> faster than per-beam optimization) with <strong>42.38 / 41.25 dB</strong> Interp/OOD PSNR, seamlessly compatible with vanilla 3DGS pipelines. At Sparsee Tech, also designed/assembled a multi-view capture rig, wrote its control UI, and conducted handheld (Q9000/Osmo 360) + UAV air-ground 3DGS captures and COLMAP benchmarks. Currently extending forward/inverse volumetric lighting toward <strong>SIGGRAPH 2027</strong>.'
+      },
+      links: [
+        { label: { zh: '项目主页', en: 'Project Page' }, href: 'https://r1900cynnnnnnn.github.io/godsplat-web/' },
+        { label: { zh: 'SIGGRAPH 官方', en: 'SA26 Schedule' }, href: 'https://sa2026.conference-schedule.org/presentation/?id=pos_280&sess=sess170' }
+      ]
     },
+    {
+      date: '2026/09 – Present',
+      stage: { zh: '校内科研', en: 'LAB RESEARCH' },
+      title: {
+        zh: '医院场景轮足移动机器人自主导航与 VLA 探索',
+        en: 'Autonomous Hospital Navigation & VLA Exploration on Wheeled-Legged Robots'
+      },
+      venue: {
+        zh: '上海科技大学 MARS Lab（师泽仁 Sören Schwertfeger 教授组）· 本科科研助理',
+        en: 'MARS Lab, ShanghaiTech University · Undergraduate Research Assistant'
+      },
+      desc: {
+        zh: '基于<strong>本末科技 D1</strong> 模块化轮足复合机器人平台，集成 <strong>Odin1</strong> 与 <strong>Intel RealSense D435i</strong> 传感器，参与医院场景自主导航与医生跟随系统研发；负责真实环境数据采集、导航参数与定位位姿优化、多导航算法仿真对比评测及端到端 VLA 导航方向验证。',
+        en: 'Integrated <strong>Odin1</strong> and <strong>Intel RealSense D435i</strong> on the modular <strong>Direct Drive Tech D1</strong> wheeled-legged robot for hospital autonomous navigation and doctor-following. Responsible for field data collection, navigation & localization tuning, multi-algorithm simulation benchmarks, and end-to-end VLA navigation experiments.'
+      },
+      links: []
+    },
+    {
+      date: '2026/10 – Present',
+      stage: { zh: '校内科研', en: 'LAB RESEARCH' },
+      title: {
+        zh: '绳驱连续体柔性机械臂关节参数化结构优化与动捕闭环控制',
+        en: 'Parametric Joint Optimization & Motion-Capture Control for Tendon-Driven Continuum Arms'
+      },
+      venue: {
+        zh: '上海科技大学 RIMLAB · 本科科研助理',
+        en: 'RIMLAB, ShanghaiTech University · Undergraduate Research Assistant'
+      },
+      desc: {
+        zh: '建立 PLA/TPU 双材料柔性关节参数化设计与三维各向异性有限元（FEA）优化流程，在严控弯曲刚度增幅（<strong>Δkb +8.7%</strong>）与零旋转中心偏移（<strong>0.000 mm</strong>）前提下，抗扭刚度提升 <strong>+101.8%</strong>、轴压刚度达基准 <strong>132.2%</strong>，并攻克双喷头无支撑 FDM 中心孔零堵塞制造约束；参与 9 × Dynamixel XM430 驱动控制与 <strong>OptiTrack</strong> 红外动捕位姿标定闭环实验。',
+        en: 'Built a parametric PLA/TPU dual-material continuum joint design and 3D orthotropic FEA pipeline, boosting torsional stiffness by <strong>+101.8%</strong> and axial stiffness to <strong>132.2%</strong> while keeping bending stiffness within <strong>+8.7%</strong> and pivot shift at <strong>0.000 mm</strong>, alongside zero-clog support-free dual-extruder FDM fabrication. Contributed to 9× Dynamixel XM430 actuation and <strong>OptiTrack</strong> closed-loop pose calibration.'
+      },
+      links: []
+    }
   ],
 
-  courses: {
-    zh: ['模拟电路', '数字电路', '电磁学', '信号与系统', '计算机编程', '控制原理', '医学影像'],
-    en: ['Analog Circuits', 'Digital Circuits', 'Electromagnetics', 'Signals & Systems', 'Programming', 'Control Theory', 'Medical Imaging'],
-  },
+  projects: [
+    {
+      date: '2026/06 – 2026/10',
+      stage: { zh: '国际竞赛 · 亚军', en: 'COMPETITION · 2ND PLACE' },
+      title: {
+        zh: 'IROS 2026 足式机器人挑战赛 (LRC) — 全自主四足导航与移动操作',
+        en: 'IROS 2026 Legged Robot Challenges (LRC) — Autonomous Navigation & Mobile Manipulation'
+      },
+      venue: {
+        zh: 'H2ROBOTIC 战队 · 智身科技 铜锤 M1 + AgileX Piper 机械臂',
+        en: 'Team H2ROBOTIC · Genisom Tongchui M1 + AgileX Piper Arm'
+      },
+      desc: {
+        zh: '作为上科大 H2ROBOTIC 战队成员（穆昊炎、杨乐鑫、黄翊康、曹瑞翔，指导教师：师泽仁教授）斩获 <strong>IROS 2026 LRC 全球第 2 名（二等奖）</strong>。基于<strong>智身科技 铜锤 M1</strong> 完成强化学习步态仿真训练与复杂赛场自主导航工程落地，并自主设计加工 <strong>AgileX Piper 机械臂</strong>转接结构，完成供电与通信电路拓扑集成、调试及遥操作功能。',
+        en: 'As a member of Team H2ROBOTIC (ShanghaiTech), won <strong>2nd Place (Second Prize) at IROS 2026 LRC</strong>. Conducted RL locomotion policy training and real-world autonomous navigation on the <strong>Genisom Tongchui M1</strong> quadruped, and engineered the mechanical mount, power/communication electrical topology, calibration, and teleoperation of an onboard <strong>AgileX Piper</strong> manipulator.'
+      },
+      links: [
+        { label: { zh: '上科大中文报道', en: 'ShanghaiTech CN' }, href: 'https://www.shanghaitech.edu.cn/2026/1029/c1001a1128656/page.htm' },
+        { label: { zh: '英文官网报道', en: 'ShanghaiTech EN' }, href: 'https://www.shanghaitech.edu.cn/en/2026/1105/c1260a1129573/page.htm' }
+      ]
+    },
+    {
+      date: '2026/10 – Present',
+      stage: { zh: '开源真机项目', en: 'OPEN-SOURCE ROBOT' },
+      title: {
+        zh: 'robot-vln：基于 ROS 2 与 InternVLA-N1 的真机视觉-语言导航平台',
+        en: 'robot-vln: Real-World Vision-Language Navigation Platform with ROS 2 & InternVLA-N1'
+      },
+      venue: {
+        zh: '独立开发者 · ROS 2 Humble · Livox Mid-360 · InternVLA-N1',
+        en: 'Solo Developer · ROS 2 Humble · Livox Mid-360 · InternVLA-N1'
+      },
+      desc: {
+        zh: '独立搭建 <strong>RoboMaster S1 底盘 + Livox Mid-360 激光雷达 + G60 GNSS + USB 相机 + Ubuntu 22.04 车载机</strong>真机系统，采用车载端感知控制 + GPU 推理服务器 HTTP 架构复现 <strong>InternVLA-N1</strong>，实现雷达点云深度投影、近障安全急停与自然语言指令端到端执行，基础场景实测成功率约 <strong>80%</strong>。',
+        en: 'Built a real-world ROS 2 Humble VLN robot combining a <strong>RoboMaster S1</strong> chassis, <strong>Livox Mid-360 LiDAR</strong>, G60 GNSS, USB camera, and onboard Ubuntu 22.04 PC with a remote GPU HTTP inference server running <strong>InternVLA-N1</strong>. Implemented LiDAR-to-depth projection and safety stop, reaching ~<strong>80%</strong> task success on basic natural-language navigation.'
+      },
+      links: [
+        { label: { zh: 'GitHub 仓库', en: 'GitHub Repo' }, href: 'https://github.com/R1900Cynnnnnnn/robot-vln' }
+      ]
+    },
+    {
+      date: '2024/09 – 2026/08',
+      stage: { zh: '机器人竞赛 · 2 年', en: 'ROBOTICS · 2 YEARS' },
+      title: {
+        zh: 'RoboMaster 机甲大师高校对抗赛（2025 & 2026 两届）',
+        en: 'RoboMaster University Championship (2025 & 2026 Seasons)'
+      },
+      venue: {
+        zh: '上科大 Magician 战队 · 步兵结构主力（兼涉英雄 / 视觉与电控联调）',
+        en: 'ShanghaiTech Magician Team · Infantry Mechanical Lead (with Vision & Electronics)'
+      },
+      desc: {
+        zh: '使用 <strong>SolidWorks</strong> 主导步兵（兼涉英雄）舵轮底盘、侧板及发射机构三维设计、加工跟进与整机装配，深入研究迭代发射机构显著提升小弹丸弹道散布精度；同时参与装甲板视觉识别与自瞄部署调试（C++ / OpenCV / TensorRT-ONNX / 串口通信），并使用<strong>嘉立创 EDA</strong> 完成基础 PCB 绘制与跨模块联调。',
+        en: 'Designed and assembled swerve-drive chassis, structural plates, and launching mechanisms for Infantry (and Hero) robots in <strong>SolidWorks</strong>, significantly tightening projectile dispersion. Also contributed to armor auto-aim vision integration (C++ / OpenCV / TensorRT-ONNX / serial) and basic PCB design in <strong>EasyEDA</strong>.'
+      },
+      links: [
+        { label: { zh: '自瞄代码库', en: 'Auto-Aim Repo' }, href: 'https://github.com/R1900Cynnnnnnn/SHtech_auto_aim_ylx' }
+      ]
+    }
+  ],
+
+  press: [
+    {
+      date: '2026/11/05',
+      category: 'competition',
+      badge: { zh: '竞赛报道', en: 'COMPETITION' },
+      title: {
+        zh: 'ShanghaiTech Team H2ROBOTIC Wins 2nd Place at IROS 2026 Legged Robot Challenges',
+        en: 'ShanghaiTech Team H2ROBOTIC Wins 2nd Place at IROS 2026 Legged Robot Challenges'
+      },
+      venue: { zh: '上海科技大学英文官方网站 · Official News', en: 'ShanghaiTech University Official English News' },
+      desc: {
+        zh: '上海科技大学英文官网专题报道信息学院学生团队 H2ROBOTIC 在 IROS 2026 足式机器人挑战赛中斩获二等奖（亚军）。',
+        en: 'Official English university feature covering Team H2ROBOTIC winning 2nd Place at the IROS 2026 Legged Robot Challenges.'
+      },
+      links: [
+        { label: { zh: '查看原文', en: 'Read Article' }, href: 'https://www.shanghaitech.edu.cn/en/2026/1105/c1260a1129573/page.htm' }
+      ]
+    },
+    {
+      date: '2026/10/29',
+      category: 'competition',
+      badge: { zh: '竞赛报道', en: 'COMPETITION' },
+      title: {
+        zh: '上科大信息学院学生团队荣获 IROS 2026 足式机器人挑战赛亚军',
+        en: 'ShanghaiTech SIST Student Team Wins Runner-Up at IROS 2026 LRC (Chinese)'
+      },
+      venue: { zh: '上海科技大学官方网站 · 校园新闻', en: 'ShanghaiTech University Official News (CN)' },
+      desc: {
+        zh: '报道由穆昊炎、杨乐鑫、黄翊康、曹瑞翔组成的 H2ROBOTIC 团队（师泽仁教授指导）基于“铜锤 M1”在 NIST 标准化严苛科目中脱颖而出。',
+        en: 'Official campus news highlighting Team H2ROBOTIC (advised by Prof. Sören Schwertfeger) competing with Tongchui M1 across NIST-standard legged robot benchmarks.'
+      },
+      links: [
+        { label: { zh: '查看推文', en: 'Read News' }, href: 'https://www.shanghaitech.edu.cn/2026/1029/c1001a1128656/page.htm' }
+      ]
+    },
+    {
+      date: '2026/12',
+      category: 'academic',
+      badge: { zh: '学术成果', en: 'ACADEMIC' },
+      title: {
+        zh: 'GodSplat: Parametric Volumetric Light Generation for 3D Gaussian Splatting (pos_280)',
+        en: 'GodSplat: Parametric Volumetric Light Generation for 3D Gaussian Splatting (pos_280)'
+      },
+      venue: { zh: 'ACM SIGGRAPH Asia 2026 Posters · Official Program', en: 'ACM SIGGRAPH Asia 2026 Posters · Official Program' },
+      desc: {
+        zh: 'SIGGRAPH Asia 2026 官方议程收录页面（Ruixiang Cao, Lexin Yang），展示面向原生 3DGS 管线的毫秒级参数化体积光生成技术。',
+        en: 'Official SIGGRAPH Asia 2026 Poster session listing (Ruixiang Cao, Lexin Yang) presenting millisecond-speed parametric volumetric lighting for standard 3DGS.'
+      },
+      links: [
+        { label: { zh: '会议议程', en: 'Official Schedule' }, href: 'https://sa2026.conference-schedule.org/presentation/?id=pos_280&sess=sess170' },
+        { label: { zh: '项目主页', en: 'Project Page' }, href: 'https://r1900cynnnnnnn.github.io/godsplat-web/' }
+      ]
+    }
+  ],
 
   skills: [
     {
-      title: { zh: '编程与数据处理', en: 'Programming & Data' },
-      items: { zh: ['Python', 'C / C++', 'Git', 'Linux', 'MATLAB'], en: ['Python', 'C / C++', 'Git', 'Linux', 'MATLAB'] },
+      cat: { zh: '编程与系统', en: 'Code & Systems' },
+      items: [
+        { text: 'Python', core: true }, { text: 'C / C++', core: true }, { text: 'ROS / ROS 2', core: true },
+        { text: 'Linux', core: true }, { text: 'Git', core: false }, { text: 'CMake', core: false },
+        { text: 'PyTorch', core: true }, { text: 'OpenCV', core: false }, { text: 'MATLAB', core: false }, { text: 'Verilog', core: false }
+      ]
     },
     {
-      title: { zh: '硬件与工程实现', en: 'Hardware & Engineering' },
-      items: { zh: ['嘉立创 EDA', 'Verilog', 'SolidWorks', 'Bambu Studio'], en: ['JLC EDA', 'Verilog', 'SolidWorks', 'Bambu Studio'] },
+      cat: { zh: '三维与仿真', en: '3D & Simulation' },
+      items: [
+        { text: '3D Gaussian Splatting', core: true }, { text: 'COLMAP', core: true },
+        { text: 'Isaac Sim', core: true }, { text: 'MuJoCo', core: true },
+        { text: '3D Orthotropic FEA', core: false }, { text: 'InternVLA-N1 / VLN', core: true }
+      ]
     },
-  ],
-
-  footer: {
-    note: { zh: '', en: '' },
-    rights: { zh: '保留所有权利', en: 'All rights reserved' },
-  },
+    {
+      cat: { zh: '硬件与机电', en: 'Hardware & Mechatronics' },
+      items: [
+        { text: 'SolidWorks', core: true }, { text: 'Bambu Studio (Multi-Material FDM)', core: false },
+        { text: 'EasyEDA / 嘉立创 EDA', core: false }, { text: 'STM32', core: false },
+        { text: 'CAN / SPI / I2C', core: false }, { text: 'Dynamixel XM430', core: false },
+        { text: 'OptiTrack', core: false }, { text: 'Livox Mid-360 / D435i', core: true }
+      ]
+    },
+    {
+      cat: { zh: '核心课程（开源仓库）', en: 'Coursework (Open Repo)' },
+      items: [
+        { text: { zh: '控制原理', en: 'Control Theory' }, href: 'https://github.com/R1900Cynnnnnnn/ShanghaiTech-EE-Courses/tree/main/EE160-Control-Theory' },
+        { text: { zh: '信号与系统', en: 'Signals & Systems' }, href: 'https://github.com/R1900Cynnnnnnn/ShanghaiTech-EE-Courses/tree/main/EE150-Signals-and-Systems' },
+        { text: { zh: '模拟电路', en: 'Analog Circuits' }, href: 'https://github.com/R1900Cynnnnnnn/ShanghaiTech-EE-Courses/tree/main/EE115A-Analog-Circuits' },
+        { text: { zh: '数字电路', en: 'Digital Circuits' }, href: 'https://github.com/R1900Cynnnnnnn/ShanghaiTech-EE-Courses/tree/main/EE115B-Digital-Circuits' },
+        { text: { zh: '通信原理', en: 'Communication Principles' }, href: 'https://github.com/R1900Cynnnnnnn/ShanghaiTech-EE-Courses/tree/main/EE140-Communication-Principles' },
+        { text: { zh: '概率论与数理统计', en: 'Probability & Statistics' }, href: 'https://github.com/R1900Cynnnnnnn/ShanghaiTech-EE-Courses/tree/main/SI140-Probability-and-Statistics' },
+        { text: { zh: '数字集成电路', en: 'Digital IC' }, href: 'https://github.com/R1900Cynnnnnnn/ShanghaiTech-EE-Courses/tree/main/EE113-Digital-IC' },
+        { text: { zh: '电磁学', en: 'Electromagnetics' }, href: 'https://github.com/R1900Cynnnnnnn/ShanghaiTech-EE-Courses/tree/main/EE130-Electromagnetics' },
+        { text: { zh: '医学影像', en: 'Medical Imaging' }, core: false }
+      ]
+    }
+  ]
 };
 
-/* ============================================================
-   渲染逻辑（一般无需修改）
-   ============================================================ */
-let lang = localStorage.getItem('lang') || 'zh';
+let lang = localStorage.getItem('ylx_lang') || 'zh';
+let skinMode = localStorage.getItem('ylx_skin') || 'auto';
+let activeSkin = skinMode === 'auto' ? detectSeasonalSkin() : skinMode;
+let pressFilter = 'all';
 
-function t(obj){ return obj ? (obj[lang] ?? obj.zh) : ''; }
-
-function el(tag, cls, html){
-  const e = document.createElement(tag);
-  if(cls) e.className = cls;
-  if(html != null) e.innerHTML = html;
-  return e;
-}
-
-function itemCard(it){
-  const tag = it.href ? 'a' : 'div';
-  const node = el(tag, 'item reveal');
-  if(it.href){ node.href = it.href; node.target = '_blank'; node.rel = 'noopener noreferrer'; }
-  const top = el('div', 'item-top');
-  top.appendChild(el('span', 'item-title', t(it.title)));
-  if(it.date) top.appendChild(el('span', 'item-date', t(it.date)));
-  node.appendChild(top);
-  if(it.meta) node.appendChild(el('div', 'item-meta', t(it.meta)));
-  if(it.desc) node.appendChild(el('div', 'item-desc', t(it.desc)));
-  return node;
-}
-
-function eduCard(it){
-  const tag = it.href ? 'a' : 'div';
-  const node = el(tag, 'edu-card reveal');
-  if(it.href){ node.href = it.href; node.target = '_blank'; node.rel = 'noopener noreferrer'; }
-  if(it.logo){
-    const img = el('img', 'edu-logo');
-    img.src = it.logo; img.alt = t(it.title); img.loading = 'lazy';
-    node.appendChild(img);
+function t(val) {
+  if (val && typeof val === 'object' && ('zh' in val || 'en' in val)) {
+    return val[lang] ?? val.zh ?? '';
   }
-  if(it.date) node.appendChild(el('div', 'edu-date', t(it.date)));
-  node.appendChild(el('div', 'edu-title', t(it.title)));
-  if(it.meta) node.appendChild(el('div', 'edu-meta', t(it.meta)));
-  if(it.desc) node.appendChild(el('div', 'edu-desc', t(it.desc)));
-  return node;
+  return val ?? '';
 }
 
-function render(){
+function renderEdgePendant(skin) {
+  const host = document.getElementById('edgePendant');
+  if (!host) return;
+  const svgs = {
+    christmas: `<svg width="34" height="122" viewBox="0 0 34 122" fill="none">
+      <line x1="17" y1="0" x2="17" y2="48" stroke="var(--rule)" stroke-width="1.2"/>
+      <path d="M17 44 L19.5 52 L27 54.5 L19.5 57 L17 65 L14.5 57 L7 54.5 L14.5 52 Z" fill="var(--accent)" class="twinkle"/>
+      <line x1="17" y1="65" x2="17" y2="86" stroke="var(--rule)" stroke-width="1"/>
+      <circle cx="17" cy="96" r="10" stroke="var(--accent-2)" stroke-width="1.4" fill="var(--surface)"/>
+      <path d="M17 89v14M10 96h14M12 91l10 10M22 91L12 101" stroke="var(--accent)" stroke-width="1.1"/>
+      <circle cx="17" cy="114" r="2.2" fill="var(--accent-2)" class="twinkle-delay"/>
+    </svg>`,
+    cny: `<svg width="34" height="118" viewBox="0 0 34 118" fill="none">
+      <line x1="17" y1="0" x2="17" y2="44" stroke="var(--rule)" stroke-width="1.2"/>
+      <rect x="8" y="44" width="18" height="24" rx="9" fill="var(--accent)" opacity="0.88"/>
+      <line x1="12" y1="44" x2="12" y2="68" stroke="#fde68a" stroke-width="0.9"/>
+      <line x1="22" y1="44" x2="22" y2="68" stroke="#fde68a" stroke-width="0.9"/>
+      <rect x="13" y="41" width="8" height="3" fill="var(--accent-2)"/>
+      <rect x="13" y="68" width="8" height="3" fill="var(--accent-2)"/>
+      <line x1="17" y1="71" x2="17" y2="98" stroke="var(--accent)" stroke-width="1.4"/>
+      <circle cx="17" cy="102" r="2.5" fill="var(--accent-2)" class="twinkle"/>
+    </svg>`,
+    spring: `<svg width="34" height="110" viewBox="0 0 34 110" fill="none">
+      <line x1="17" y1="0" x2="17" y2="50" stroke="var(--rule)" stroke-width="1.1"/>
+      <circle cx="17" cy="54" r="4" fill="var(--accent)" opacity="0.8"/>
+      <ellipse cx="17" cy="45" rx="3.2" ry="5.5" fill="var(--accent)" opacity="0.35"/>
+      <ellipse cx="25" cy="54" rx="5.5" ry="3.2" fill="var(--accent)" opacity="0.35"/>
+      <ellipse cx="17" cy="63" rx="3.2" ry="5.5" fill="var(--accent)" opacity="0.35"/>
+      <ellipse cx="9" cy="54" rx="5.5" ry="3.2" fill="var(--accent)" opacity="0.35"/>
+      <line x1="17" y1="68" x2="17" y2="94" stroke="var(--rule)" stroke-width="1"/>
+      <circle cx="17" cy="98" r="2.4" fill="var(--accent-2)" class="twinkle"/>
+    </svg>`,
+    summer: `<svg width="34" height="110" viewBox="0 0 34 110" fill="none">
+      <line x1="17" y1="0" x2="17" y2="48" stroke="var(--rule)" stroke-width="1.1"/>
+      <circle cx="17" cy="58" r="9" stroke="var(--accent)" stroke-width="1.4" fill="var(--surface)"/>
+      <path d="M10 58 Q13.5 54 17 58 T24 58" stroke="var(--accent-2)" stroke-width="1.4"/>
+      <line x1="17" y1="67" x2="17" y2="92" stroke="var(--rule)" stroke-width="1"/>
+      <circle cx="17" cy="96" r="2.4" fill="var(--accent)" class="twinkle"/>
+    </svg>`,
+    autumn: `<svg width="34" height="110" viewBox="0 0 34 110" fill="none">
+      <line x1="17" y1="0" x2="17" y2="48" stroke="var(--rule)" stroke-width="1.1"/>
+      <path d="M17 44 L25 56 L17 68 L9 56 Z" fill="var(--accent)" opacity="0.82"/>
+      <line x1="17" y1="48" x2="17" y2="92" stroke="var(--accent-2)" stroke-width="1.1"/>
+      <circle cx="17" cy="96" r="2.4" fill="var(--accent)" class="twinkle"/>
+    </svg>`,
+    winter: `<svg width="34" height="112" viewBox="0 0 34 112" fill="none">
+      <line x1="17" y1="0" x2="17" y2="48" stroke="var(--rule)" stroke-width="1.1"/>
+      <path d="M17 48v20M7 58h20M10 51l14 14M24 51L10 65" stroke="var(--accent)" stroke-width="1.4" class="twinkle"/>
+      <line x1="17" y1="68" x2="17" y2="94" stroke="var(--rule)" stroke-width="1"/>
+      <circle cx="17" cy="98" r="2.4" fill="var(--accent-2)" class="twinkle-delay"/>
+    </svg>`
+  };
+  host.innerHTML = svgs[skin] || svgs.winter;
+}
+
+function updateScrollRail() {
+  const fill = document.getElementById('railFill');
+  const pctEl = document.getElementById('railPct');
+  if (!fill || !pctEl) return;
+  const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const pct = Math.min(100, Math.max(0, Math.round((window.scrollY / max) * 100)));
+  fill.style.height = pct + '%';
+  pctEl.textContent = String(pct).padStart(2, '0') + '%';
+}
+window.addEventListener('scroll', updateScrollRail, { passive: true });
+window.addEventListener('resize', updateScrollRail);
+
+function applySkin() {
+  activeSkin = skinMode === 'auto' ? detectSeasonalSkin() : skinMode;
+  document.documentElement.setAttribute('data-skin', activeSkin);
+  document.getElementById('skinSelect').value = skinMode;
+  const meta = SKIN_META[activeSkin] || SKIN_META.winter;
+  document.getElementById('seasonPill').textContent = t(meta.badge);
+  renderEdgePendant(activeSkin);
+  updateScrollRail();
+  if (window._resetAmbient) window._resetAmbient();
+}
+
+function renderEntryList(container, items) {
+  container.innerHTML = items.map(item => `
+    <article class="entry-row">
+      <div class="entry-date-col">
+        <span class="entry-date tabular">${item.date}</span>
+        ${item.stage ? `<span class="stage-badge">${t(item.stage)}</span>` : ''}
+        ${item.badge ? `<span class="stage-badge">${t(item.badge)}</span>` : ''}
+      </div>
+      <div>
+        <h3 class="entry-title">${t(item.title)}</h3>
+        <div class="entry-venue">${t(item.venue)}</div>
+        <p class="entry-desc">${t(item.desc)}</p>
+      </div>
+      <div class="entry-actions">
+        ${(item.links || []).map(l => `<a class="text-link" href="${l.href}" target="_blank" rel="noopener noreferrer">${t(l.label)}</a>`).join('')}
+      </div>
+    </article>
+  `).join('');
+}
+
+function renderPress() {
+  const all = DATA.press;
+  const counts = {
+    all: all.length,
+    competition: all.filter(x => x.category === 'competition').length,
+    academic: all.filter(x => x.category === 'academic').length
+  };
+  const labels = {
+    all: { zh: `全部 ${counts.all}`, en: `All ${counts.all}` },
+    competition: { zh: `竞赛报道 ${counts.competition}`, en: `Competition ${counts.competition}` },
+    academic: { zh: `学术成果 ${counts.academic}`, en: `Academic ${counts.academic}` }
+  };
+  const bar = document.getElementById('pressFilterBar');
+  bar.innerHTML = ['all', 'competition', 'academic'].map(key => `
+    <button class="filter-btn" type="button" data-filter="${key}" aria-pressed="${pressFilter === key}">${t(labels[key])}</button>
+  `).join('');
+  bar.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      pressFilter = btn.dataset.filter;
+      renderPress();
+    });
+  });
+
+  const filtered = pressFilter === 'all' ? all : all.filter(x => x.category === pressFilter);
+  renderEntryList(document.getElementById('pressList'), filtered);
+}
+
+function render() {
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-  document.title = t(DATA.meta.name) + (lang === 'zh' ? ' · 个人主页' : ' · Home');
+  document.title = lang === 'zh' ? '杨乐鑫 · Lexin Yang' : 'Lexin Yang · 杨乐鑫';
 
-  // i18n simple text nodes
-  document.querySelector('.brand').textContent = t(DATA.meta.title);
-  document.querySelector('[data-i18n="name"]').textContent = t(DATA.meta.name);
-  document.querySelector('.intro').textContent = t(DATA.meta.intro);
+  document.getElementById('brandName').textContent = t(DATA.meta.brand);
+  document.getElementById('heroKicker').textContent = t(DATA.meta.kicker);
+  document.getElementById('heroName').textContent = t(DATA.meta.name);
+  document.getElementById('heroTagline').textContent = t(DATA.meta.tagline);
+  document.getElementById('heroBio').textContent = t(DATA.meta.bio);
+  document.getElementById('contactLoc').textContent = t(DATA.meta.contactLoc);
+  document.getElementById('contactAvail').textContent = t(DATA.meta.contactAvail);
 
-  // nav
-  document.querySelectorAll('.navlink').forEach(a=>{
-    const key = a.getAttribute('href').slice(1);
-    const map = {education:'education',engineering:'engineering',courses:'courses',skills:'skills','justforfun/':'fun'};
-    if(DATA.nav[map[key]]) a.textContent = t(DATA.nav[map[key]]);
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (DATA.i18n[k]) el.textContent = t(DATA.i18n[k]);
   });
 
-  // section titles
-  const titles = {education:'education',engineering:'engineering',courses:'courses',skills:'skills'};
-  document.querySelector('#education .sec-title').textContent = t(DATA.sections.education);
-  document.querySelector('#engineering .sec-title').textContent = t(DATA.sections.engineering);
-  document.querySelector('#courses .sec-title').textContent = t(DATA.sections.courses);
-  document.querySelector('#skills .sec-title').textContent = t(DATA.sections.skills);
+  document.getElementById('heroStats').innerHTML = `
+    <div class="stat-card">
+      ${DATA.meta.stats.map(s => `
+        <div class="stat-item">
+          <div class="stat-label">${t(s.label)}</div>
+          <div class="stat-value ${s.accent ? 'accent' : ''}">${t(s.value)}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
 
-  // avatar
-  document.getElementById('avatar').textContent = DATA.meta.initial;
+  document.getElementById('heroTags').innerHTML = t(DATA.meta.tags)
+    .map(tag => `<span class="tag-chip">${tag}</span>`).join('');
 
-  // tags
-  const tagWrap = document.getElementById('tags');
-  tagWrap.innerHTML = '';
-  t(DATA.meta.tags).forEach(tx => tagWrap.appendChild(el('span','tag',tx)));
+  const unit = lang === 'zh' ? ' 项' : ' entries';
+  document.getElementById('eduCount').textContent = DATA.education.length + unit;
+  document.getElementById('resCount').textContent = DATA.research.length + unit;
+  document.getElementById('projCount').textContent = DATA.projects.length + unit;
+  document.getElementById('pressCount').textContent = DATA.press.length + unit;
 
-  // education
-  const eduWrap = document.getElementById('education-list');
-  eduWrap.innerHTML = '';
-  const eduGrid = el('div','edu-grid');
-  DATA.education.forEach(it => eduGrid.appendChild(eduCard(it)));
-  eduWrap.appendChild(eduGrid);
+  document.getElementById('eduList').innerHTML = DATA.education.map(ed => {
+    const tag = ed.href ? 'a' : 'div';
+    const attrs = ed.href ? `href="${ed.href}" target="_blank" rel="noopener noreferrer"` : '';
+    return `
+      <${tag} class="dir-row" ${attrs}>
+        <span class="dir-num">${ed.num}</span>
+        <div class="dir-inst">
+          ${ed.logo ? `<img class="dir-logo ${ed.mono ? 'mono' : ''}" src="${ed.logo}" alt="${t(ed.title)}" loading="lazy" />` : ''}
+          <span class="dir-title">${t(ed.title)}</span>
+        </div>
+        <div class="dir-meta">${t(ed.meta)}</div>
+        <div class="dir-date">${ed.date}</div>
+      </${tag}>
+    `;
+  }).join('');
 
-  // engineering
-  const engWrap = document.getElementById('engineering-list');
-  engWrap.innerHTML = '';
-  DATA.engineering.forEach(it => engWrap.appendChild(itemCard(it)));
+  renderEntryList(document.getElementById('resList'), DATA.research);
+  renderEntryList(document.getElementById('projList'), DATA.projects);
+  renderPress();
 
-  // courses
-  const cWrap = document.getElementById('courses-list');
-  cWrap.innerHTML = '';
-  t(DATA.courses).forEach(c => cWrap.appendChild(el('span','chip',c)));
+  document.getElementById('skillsTable').innerHTML = DATA.skills.map(group => `
+    <div class="skill-row">
+      <div class="skill-cat">${t(group.cat)}</div>
+      <div class="skill-items">
+        ${group.items.map(it => it.href
+          ? `<a class="skill-pill" href="${it.href}" target="_blank" rel="noopener noreferrer">${t(it.text)}</a>`
+          : `<span class="skill-pill ${it.core ? 'core' : ''}">${t(it.text)}</span>`
+        ).join('')}
+      </div>
+    </div>
+  `).join('');
 
-  // skills
-  const sWrap = document.getElementById('skills-list');
-  sWrap.innerHTML = '';
-  DATA.skills.forEach(group => {
-    const card = el('div','item reveal');
-    card.appendChild(el('div','item-meta', t(group.title)));
-    const chips = el('div','chips'); chips.style.marginTop = '10px';
-    t(group.items).forEach(x => chips.appendChild(el('span','chip',x)));
-    card.appendChild(chips);
-    sWrap.appendChild(card);
-  });
-
-  // footer
+  document.getElementById('footerName').textContent = t(DATA.meta.name);
+  document.getElementById('footerSub').textContent = t(DATA.meta.footerSub);
   const year = new Date().getFullYear();
-  document.getElementById('copyright').textContent = `© ${year} ${t(DATA.meta.name)} · ${t(DATA.footer.rights)}`;
-  document.querySelector('[data-i18n="footer.note"]').textContent = t(DATA.footer.note);
+  document.getElementById('footerCopy').textContent = lang === 'zh'
+    ? `© ${year} 杨乐鑫 · 保留所有权利`
+    : `© ${year} Lexin Yang · All rights reserved`;
+  document.getElementById('footerFun').textContent = lang === 'zh' ? '好玩角落' : 'Just For Fun';
 
-  // lang button shows the OTHER language
-  document.getElementById('langBtn').textContent = lang === 'zh' ? 'EN' : '中文';
+  const otherLang = lang === 'zh' ? 'EN' : '中文';
+  document.getElementById('langBtn').textContent = otherLang;
+  document.getElementById('footerLangBtn').textContent = otherLang;
 
-  observeReveal();
+  applySkin();
 }
 
-function observeReveal(){
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, {threshold:.08});
-  document.querySelectorAll('.reveal:not(.in)').forEach(n=>io.observe(n));
-}
-
-document.getElementById('langBtn').addEventListener('click', ()=>{
+function toggleLang() {
   lang = lang === 'zh' ? 'en' : 'zh';
-  localStorage.setItem('lang', lang);
+  localStorage.setItem('ylx_lang', lang);
   render();
+}
+
+document.getElementById('langBtn').addEventListener('click', toggleLang);
+document.getElementById('footerLangBtn').addEventListener('click', toggleLang);
+document.getElementById('skinSelect').addEventListener('change', (e) => {
+  skinMode = e.target.value;
+  localStorage.setItem('ylx_skin', skinMode);
+  applySkin();
 });
+
+/* ==================== DYNAMIC CANVAS: SEASONAL PARTICLES + CURSOR SPARKLE TRAIL ==================== */
+(function initCanvasFX() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const canvas = document.getElementById('fxCanvas');
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.floor(W * dpr);
+    canvas.height = Math.floor(H * dpr);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const ambient = [];
+  const trail = [];
+  const sparkles = [];
+  let lastMouse = null;
+
+  function makeAmbientParticle(randomY) {
+    const meta = SKIN_META[activeSkin] || SKIN_META.winter;
+    const isUp = meta.ambientType === 'bubble' || meta.ambientType === 'ember';
+    return {
+      x: Math.random() * W,
+      y: randomY ? Math.random() * H : (isUp ? H + 12 : -12),
+      r: 1.8 + Math.random() * 3.2,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: isUp ? -(0.35 + Math.random() * 0.65) : (0.35 + Math.random() * 0.75),
+      phase: Math.random() * Math.PI * 2,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.025,
+      color: meta.ambientColors[Math.floor(Math.random() * meta.ambientColors.length)]
+    };
+  }
+
+  function resetAmbient() {
+    ambient.length = 0;
+    const count = Math.min(42, Math.max(20, Math.floor(W / 38)));
+    for (let i = 0; i < count; i++) ambient.push(makeAmbientParticle(true));
+  }
+  window._resetAmbient = resetAmbient;
+  resetAmbient();
+
+  window.addEventListener('mousemove', (e) => {
+    const x = e.clientX, y = e.clientY;
+    const meta = SKIN_META[activeSkin] || SKIN_META.winter;
+    trail.push({ x, y, life: 1 });
+    if (trail.length > 22) trail.shift();
+
+    const dist = lastMouse ? Math.hypot(x - lastMouse.x, y - lastMouse.y) : 99;
+    if (dist > 6) {
+      const burst = dist > 26 ? 2 : 1;
+      for (let i = 0; i < burst; i++) {
+        sparkles.push({
+          x: x + (Math.random() - 0.5) * 10,
+          y: y + (Math.random() - 0.5) * 10,
+          vx: (Math.random() - 0.5) * 1.1,
+          vy: (Math.random() - 0.5) * 1.1 - 0.25,
+          size: 2.2 + Math.random() * 3.4,
+          life: 1,
+          decay: 0.024 + Math.random() * 0.022,
+          color: meta.trailColors[Math.floor(Math.random() * meta.trailColors.length)],
+          rot: Math.random() * Math.PI
+        });
+      }
+      lastMouse = { x, y };
+    }
+  }, { passive: true });
+
+  function drawStar(cx, cy, r, rot, color, alpha) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rot);
+    ctx.globalAlpha = Math.max(0, alpha);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for (let i = 0; i < 4; i++) {
+      const a = (i * Math.PI) / 2;
+      ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      const b = a + Math.PI / 4;
+      ctx.lineTo(Math.cos(b) * (r * 0.28), Math.sin(b) * (r * 0.28));
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    const meta = SKIN_META[activeSkin] || SKIN_META.winter;
+
+    // 1. Seasonal ambient particles
+    for (let i = 0; i < ambient.length; i++) {
+      const p = ambient[i];
+      p.phase += 0.018;
+      p.x += p.vx + Math.sin(p.phase) * 0.35;
+      p.y += p.vy;
+      p.rot += p.vrot;
+
+      if (p.y > H + 16 || p.y < -16 || p.x < -20 || p.x > W + 20) {
+        ambient[i] = makeAmbientParticle(false);
+        continue;
+      }
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      if (meta.ambientType === 'snow') {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        if (p.r > 3.6) {
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(-p.r * 1.4, 0); ctx.lineTo(p.r * 1.4, 0);
+          ctx.moveTo(0, -p.r * 1.4); ctx.lineTo(0, p.r * 1.4);
+          ctx.stroke();
+        }
+      } else if (meta.ambientType === 'petal' || meta.ambientType === 'leaf') {
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r * 1.6, p.r * 0.85, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (meta.ambientType === 'bubble') {
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.arc(0, 0, p.r * 1.35, 0, Math.PI * 2);
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.r * 1.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 2. Smooth cursor ribbon trail
+    if (trail.length > 1) {
+      for (let i = 1; i < trail.length; i++) {
+        const prev = trail[i - 1];
+        const curr = trail[i];
+        curr.life -= 0.045;
+        if (curr.life <= 0) continue;
+        const ratio = i / trail.length;
+        ctx.beginPath();
+        ctx.moveTo(prev.x, prev.y);
+        ctx.lineTo(curr.x, curr.y);
+        ctx.strokeStyle = meta.ribbonColor;
+        ctx.lineWidth = Math.max(0.8, ratio * 4.5 * curr.life);
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      }
+      while (trail.length && trail[0].life <= 0) trail.shift();
+    }
+
+    // 3. Twinkling cursor sparkles
+    for (let i = sparkles.length - 1; i >= 0; i--) {
+      const s = sparkles[i];
+      s.x += s.vx;
+      s.y += s.vy;
+      s.rot += 0.05;
+      s.life -= s.decay;
+      if (s.life <= 0) {
+        sparkles.splice(i, 1);
+        continue;
+      }
+      drawStar(s.x, s.y, s.size * s.life, s.rot, s.color, s.life * 0.88);
+    }
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
 
 render();
 </script>
