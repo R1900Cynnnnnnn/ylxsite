@@ -565,6 +565,28 @@
     border-color: var(--ink);
     background: var(--lift);
   }
+  a.skill-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-color: var(--ink);
+    background: var(--lift);
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  }
+  a.skill-pill::after {
+    content: "↗";
+    color: var(--red);
+    font-weight: 800;
+    font-size: 11.5px;
+  }
+  a.skill-pill:hover {
+    background: var(--ink);
+    color: #ffffff;
+    border-color: var(--ink);
+  }
+  a.skill-pill:hover::after {
+    color: var(--red);
+  }
 
   /* ==================== FOOTER ==================== */
   .site-footer {
@@ -856,7 +878,7 @@ const DATA = {
     },
     stats: [
       { label: { zh: '学术成果', en: 'PUBLICATION' }, value: { zh: 'SIGGRAPH Asia 2026 Poster（二作）', en: 'SIGGRAPH Asia 2026 Poster (2nd Author)' }, accent: true },
-      { label: { zh: '国际竞赛', en: 'COMPETITION' }, value: { zh: 'IROS 2026 LRC 第 2 名（Team Leader）', en: 'IROS 2026 LRC 2nd Place (Team Leader)' }, accent: true },
+      { label: { zh: '国际竞赛', en: 'COMPETITION' }, value: { zh: 'IROS 2026 LRC 第 2 名（亚军）', en: 'IROS 2026 LRC 2nd Place (Runner-Up)' }, accent: true },
       { label: { zh: '当前学业', en: 'ACADEMICS' }, value: { zh: '上科大 EE 大三 · GPA 3.48 → 3.70', en: 'ShanghaiTech EE · GPA 3.48 → 3.70' } },
       { label: { zh: '所在课题组', en: 'LABS' }, value: { zh: 'MARS Lab & RIMLAB · Sparsee Tech', en: 'MARS Lab & RIMLAB · Sparsee Tech' } }
     ],
@@ -989,12 +1011,12 @@ const DATA = {
         en: 'IROS 2026 Legged Robot Challenges (LRC) — Autonomous Navigation & Mobile Manipulation'
       },
       venue: {
-        zh: 'H2ROBOTIC 战队（Team Leader）· 智身科技 铜锤 M1 + AgileX Piper 机械臂',
-        en: 'Team H2ROBOTIC (Team Leader) · Genisom Tongchui M1 + AgileX Piper Arm'
+        zh: 'H2ROBOTIC 战队 · 智身科技 铜锤 M1 + AgileX Piper 机械臂',
+        en: 'Team H2ROBOTIC · Genisom Tongchui M1 + AgileX Piper Arm'
       },
       desc: {
-        zh: '带领上科大 H2ROBOTIC 战队（穆昊炎、杨乐鑫、黄翊康、曹瑞翔，指导教师：师泽仁教授）斩获 <strong>IROS 2026 LRC 全球第 2 名（二等奖）</strong>。基于<strong>智身科技 铜锤 M1</strong> 完成强化学习步态仿真训练与复杂赛场自主导航工程落地，并自主设计加工 <strong>AgileX Piper 机械臂</strong>转接结构，完成供电与通信电路拓扑集成、调试及遥操作功能。',
-        en: 'Led Team H2ROBOTIC (ShanghaiTech) to <strong>2nd Place (Second Prize) at IROS 2026 LRC</strong>. Conducted RL locomotion policy training and real-world autonomous navigation on the <strong>Genisom Tongchui M1</strong> quadruped, and engineered the mechanical mount, power/communication electrical topology, calibration, and teleoperation of an onboard <strong>AgileX Piper</strong> manipulator.'
+        zh: '作为上科大 H2ROBOTIC 战队成员（穆昊炎、杨乐鑫、黄翊康、曹瑞翔，指导教师：师泽仁教授）斩获 <strong>IROS 2026 LRC 全球第 2 名（二等奖）</strong>。基于<strong>智身科技 铜锤 M1</strong> 完成强化学习步态仿真训练与复杂赛场自主导航工程落地，并自主设计加工 <strong>AgileX Piper 机械臂</strong>转接结构，完成供电与通信电路拓扑集成、调试及遥操作功能。',
+        en: 'As a member of Team H2ROBOTIC (ShanghaiTech), won <strong>2nd Place (Second Prize) at IROS 2026 LRC</strong>. Conducted RL locomotion policy training and real-world autonomous navigation on the <strong>Genisom Tongchui M1</strong> quadruped, and engineered the mechanical mount, power/communication electrical topology, calibration, and teleoperation of an onboard <strong>AgileX Piper</strong> manipulator.'
       },
       links: [
         { label: { zh: '上科大中文报道', en: 'ShanghaiTech CN' }, href: 'https://www.shanghaitech.edu.cn/2026/1029/c1001a1128656/page.htm' },
@@ -1123,15 +1145,16 @@ const DATA = {
       ]
     },
     {
-      cat: { zh: '核心课程', en: 'Coursework' },
+      cat: { zh: '核心课程（开源仓库）', en: 'Coursework (Open Repo)' },
       items: [
-        { text: { zh: '控制原理', en: 'Control Theory' }, core: false },
-        { text: { zh: '信号与系统', en: 'Signals & Systems' }, core: false },
-        { text: { zh: '模拟电路', en: 'Analog Circuits' }, core: false },
-        { text: { zh: '数字电路', en: 'Digital Circuits' }, core: false },
-        { text: { zh: '通信原理', en: 'Communication Principles' }, core: false },
-        { text: { zh: '概率论与数理统计', en: 'Probability & Statistics' }, core: false },
-        { text: { zh: '电磁学', en: 'Electromagnetics' }, core: false },
+        { text: { zh: '控制原理', en: 'Control Theory' }, href: 'https://github.com/R1900Cynnnnnnn/ShanghaiTech-EE-Courses/tree/main/EE160-Control-Theory' },
+        { text: { zh: '信号与系统', en: 'Signals & Systems' }, href: 'https://github.com/R1900Cynnnnnnn/ShanghaiTech-EE-Courses/tree/main/EE150-Signals-and-Systems' },
+        { text: { zh: '模拟电路', en: 'Analog Circuits' }, href: 'https://github.com/R1900Cynnnnnnn/ShanghaiTech-EE-Courses/tree/main/EE115A-Analog-Circuits' },
+        { text: { zh: '数字电路', en: 'Digital Circuits' }, href: 'https://github.com/R1900Cynnnnnnn/ShanghaiTech-EE-Courses/tree/main/EE115B-Digital-Circuits' },
+        { text: { zh: '通信原理', en: 'Communication Principles' }, href: 'https://github.com/R1900Cynnnnnnn/ShanghaiTech-EE-Courses/tree/main/EE140-Communication-Principles' },
+        { text: { zh: '概率论与数理统计', en: 'Probability & Statistics' }, href: 'https://github.com/R1900Cynnnnnnn/ShanghaiTech-EE-Courses/tree/main/SI140-Probability-and-Statistics' },
+        { text: { zh: '数字集成电路', en: 'Digital IC' }, href: 'https://github.com/R1900Cynnnnnnn/ShanghaiTech-EE-Courses/tree/main/EE113-Digital-IC' },
+        { text: { zh: '电磁学', en: 'Electromagnetics' }, href: 'https://github.com/R1900Cynnnnnnn/ShanghaiTech-EE-Courses/tree/main/EE130-Electromagnetics' },
         { text: { zh: '医学影像', en: 'Medical Imaging' }, core: false }
       ]
     }
@@ -1256,7 +1279,10 @@ function render() {
     <div class="skill-row">
       <div class="skill-cat">${t(group.cat)}</div>
       <div class="skill-items">
-        ${group.items.map(it => `<span class="skill-pill ${it.core ? 'core' : ''}">${t(it.text)}</span>`).join('')}
+        ${group.items.map(it => it.href
+          ? `<a class="skill-pill" href="${it.href}" target="_blank" rel="noopener noreferrer">${t(it.text)}</a>`
+          : `<span class="skill-pill ${it.core ? 'core' : ''}">${t(it.text)}</span>`
+        ).join('')}
       </div>
     </div>
   `).join('');
