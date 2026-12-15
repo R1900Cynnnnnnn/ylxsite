@@ -336,9 +336,6 @@
   .lang-btn:hover { background: var(--accent); }
 
   /* ==================== HERO ==================== */
-  .hero {
-    border-bottom: 1.5px solid var(--border-strong);
-  }
   .hero-upper {
     display: grid;
     grid-template-columns: 8.6fr 3.4fr;
@@ -807,11 +804,175 @@
   }
   a.skill-pill:hover::after { color: #ffffff; }
 
+  /* ==================== EDGE ORNAMENTS & MICRO-ANIMATIONS ==================== */
+  .edge-rail-left {
+    position: fixed;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 15;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.72;
+  }
+  .rail-track {
+    width: 2px;
+    height: 150px;
+    background: var(--rule);
+    border-radius: 999px;
+    position: relative;
+    overflow: hidden;
+  }
+  .rail-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    border-radius: 999px;
+    transition: height 0.12s linear;
+  }
+  .rail-spin {
+    width: 16px;
+    height: 16px;
+    color: var(--accent);
+    animation: slowSpin 14s linear infinite;
+  }
+  .rail-pct {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+  @keyframes slowSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .edge-pendant-right {
+    position: fixed;
+    right: 14px;
+    top: 64px;
+    z-index: 15;
+    pointer-events: none;
+    transform-origin: top center;
+    animation: gentleSway 5.5s ease-in-out infinite alternate;
+    opacity: 0.85;
+  }
+  @keyframes gentleSway {
+    0%   { transform: rotate(-3.5deg); }
+    100% { transform: rotate(3.5deg); }
+  }
+  .twinkle {
+    animation: twinklePulse 2.6s ease-in-out infinite alternate;
+  }
+  .twinkle-delay {
+    animation: twinklePulse 3.2s ease-in-out 0.9s infinite alternate;
+  }
+  @keyframes twinklePulse {
+    0%   { opacity: 0.35; transform: scale(0.88); }
+    100% { opacity: 1; transform: scale(1.12); }
+  }
+
+  /* Subtle rotating LiDAR / 3DGS geometric watermark inside Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1.5px solid var(--border-strong);
+  }
+  .hero-geo {
+    position: absolute;
+    right: 26%;
+    top: -40px;
+    width: 300px;
+    height: 300px;
+    pointer-events: none;
+    color: var(--accent);
+    opacity: 0.075;
+    animation: slowSpin 60s linear infinite;
+  }
+
+  /* Animated Seasonal Skyline + Mini Quadruped Patrol above Footer */
+  .footer-scene {
+    position: relative;
+    z-index: 2;
+    margin-top: 30px;
+    height: 76px;
+    overflow: hidden;
+    pointer-events: auto;
+  }
+  .footer-scene svg.skyline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 76px;
+    display: block;
+  }
+  .robo-patrol {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    width: 58px;
+    height: 36px;
+    animation: patrolWalk 22s linear infinite;
+    cursor: pointer;
+    z-index: 3;
+  }
+  .robo-patrol:hover {
+    animation-play-state: paused;
+  }
+  .robo-patrol svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .robo-leg-a {
+    transform-origin: center top;
+    animation: legSwingA 0.45s ease-in-out infinite alternate;
+  }
+  .robo-leg-b {
+    transform-origin: center top;
+    animation: legSwingB 0.45s ease-in-out infinite alternate;
+  }
+  .robo-ping {
+    transform-origin: 42px 8px;
+    animation: radarPing 2.2s ease-out infinite;
+  }
+  @keyframes patrolWalk {
+    0%   { transform: translateX(-70px) scaleX(1); }
+    46%  { transform: translateX(calc(100vw - 40px)) scaleX(1); }
+    50%  { transform: translateX(calc(100vw - 40px)) scaleX(-1); }
+    96%  { transform: translateX(-70px) scaleX(-1); }
+    100% { transform: translateX(-70px) scaleX(1); }
+  }
+  @keyframes legSwingA {
+    0%   { transform: rotate(-16deg); }
+    100% { transform: rotate(16deg); }
+  }
+  @keyframes legSwingB {
+    0%   { transform: rotate(16deg); }
+    100% { transform: rotate(-16deg); }
+  }
+  @keyframes radarPing {
+    0%   { opacity: 0.85; transform: scale(0.4); }
+    100% { opacity: 0; transform: scale(2.3); }
+  }
+
+  @media (max-width: 1320px) {
+    .edge-rail-left, .edge-pendant-right { display: none; }
+  }
+
   /* ==================== FOOTER ==================== */
   .site-footer {
     background: var(--footer-bg);
     color: #ffffff;
-    margin-top: 24px;
+    margin-top: 0;
     transition: background-color 0.45s ease;
   }
   .footer-grid {
@@ -890,6 +1051,19 @@
 <!-- 时令粒子 + 鼠标闪烁拖影 Canvas -->
 <canvas id="fxCanvas" aria-hidden="true"></canvas>
 
+<!-- 左侧精密阅读刻度标尺（宽屏显示） -->
+<div class="edge-rail-left" aria-hidden="true">
+  <svg class="rail-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+    <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/>
+    <circle cx="12" cy="12" r="3" fill="var(--paper)"/>
+  </svg>
+  <div class="rail-track"><div class="rail-fill" id="railFill"></div></div>
+  <span class="rail-pct" id="railPct">00%</span>
+</div>
+
+<!-- 右侧时令微风悬垂挂件（宽屏显示，随时令皮肤自动切换图案） -->
+<div class="edge-pendant-right" id="edgePendant" aria-hidden="true"></div>
+
 <header class="site-header">
   <div class="site-shell header-grid">
     <a class="brand" href="#top">
@@ -921,6 +1095,12 @@
 <main id="top">
   <!-- HERO -->
   <section class="hero">
+    <svg class="hero-geo" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.9" aria-hidden="true">
+      <circle cx="100" cy="100" r="88" stroke-dasharray="4 6"/>
+      <circle cx="100" cy="100" r="62"/>
+      <circle cx="100" cy="100" r="34" stroke-dasharray="2 4"/>
+      <path d="M100 6v188M6 100h188M33 33l134 134M167 33L33 167"/>
+    </svg>
     <div class="site-shell">
       <div class="hero-upper">
         <div class="hero-main">
@@ -1032,6 +1212,52 @@
     </div>
   </section>
 </main>
+
+<!-- 页脚上方：动态时令剪影天际线 + 迷你四足机器狗巡逻动画 -->
+<div class="footer-scene" aria-hidden="true">
+  <div class="robo-patrol" title="Quadruped Bot Patrolling">
+    <svg viewBox="0 0 60 36" fill="none">
+      <!-- LiDAR ping pulse -->
+      <circle class="robo-ping" cx="42" cy="8" r="5" stroke="var(--accent)" stroke-width="1.4"/>
+      <!-- LiDAR dome -->
+      <rect x="38" y="6" width="8" height="4" rx="1.5" fill="var(--accent)"/>
+      <!-- Quadruped body -->
+      <rect x="14" y="10" width="32" height="10" rx="3.5" fill="var(--border-strong)"/>
+      <rect x="20" y="13" width="14" height="3.5" rx="1.5" fill="var(--accent-2)" opacity="0.85"/>
+      <!-- Eye LED -->
+      <circle cx="42.5" cy="15" r="1.6" fill="#ffffff" class="twinkle"/>
+      <!-- Legs -->
+      <g class="robo-leg-a">
+        <path d="M19 19 L16 27 L19 33" stroke="var(--border-strong)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M40 19 L43 27 L40 33" stroke="var(--border-strong)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g class="robo-leg-b">
+        <path d="M24 19 L27 27 L24 33" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M35 19 L32 27 L35 33" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>
+  </div>
+  <svg class="skyline" viewBox="0 0 1440 76" preserveAspectRatio="none">
+    <!-- Soft rear hill -->
+    <path d="M0 76 L0 54 Q180 34 360 48 T720 44 T1080 50 T1440 40 L1440 76 Z" fill="var(--accent-2)" opacity="0.16"/>
+    <!-- Minimal seasonal pines & twinkling fairy lights -->
+    <g fill="var(--footer-bg)" opacity="0.22">
+      <polygon points="88,62 98,28 108,62"/>
+      <polygon points="116,64 129,20 142,64"/>
+      <polygon points="150,64 159,36 168,64"/>
+      <polygon points="1240,64 1252,24 1264,64"/>
+      <polygon points="1272,62 1286,16 1300,62"/>
+      <polygon points="1310,64 1320,34 1330,64"/>
+    </g>
+    <!-- Twinkling stars / holiday lights along skyline -->
+    <circle cx="129" cy="18" r="2.6" fill="var(--accent)" class="twinkle"/>
+    <circle cx="1286" cy="14" r="2.8" fill="var(--accent)" class="twinkle-delay"/>
+    <circle cx="420" cy="24" r="2" fill="var(--accent)" class="twinkle"/>
+    <circle cx="960" cy="20" r="2.2" fill="var(--accent-2)" class="twinkle-delay"/>
+    <!-- Foreground ground wave merging cleanly into footer -->
+    <path d="M0 76 L0 60 Q240 50 480 58 T960 56 T1440 60 L1440 76 Z" fill="var(--footer-bg)"/>
+  </svg>
+</div>
 
 <footer class="site-footer">
   <div class="site-shell footer-grid">
@@ -1425,12 +1651,81 @@ function t(val) {
   return val ?? '';
 }
 
+function renderEdgePendant(skin) {
+  const host = document.getElementById('edgePendant');
+  if (!host) return;
+  const svgs = {
+    christmas: `<svg width="34" height="122" viewBox="0 0 34 122" fill="none">
+      <line x1="17" y1="0" x2="17" y2="48" stroke="var(--rule)" stroke-width="1.2"/>
+      <path d="M17 44 L19.5 52 L27 54.5 L19.5 57 L17 65 L14.5 57 L7 54.5 L14.5 52 Z" fill="var(--accent)" class="twinkle"/>
+      <line x1="17" y1="65" x2="17" y2="86" stroke="var(--rule)" stroke-width="1"/>
+      <circle cx="17" cy="96" r="10" stroke="var(--accent-2)" stroke-width="1.4" fill="var(--surface)"/>
+      <path d="M17 89v14M10 96h14M12 91l10 10M22 91L12 101" stroke="var(--accent)" stroke-width="1.1"/>
+      <circle cx="17" cy="114" r="2.2" fill="var(--accent-2)" class="twinkle-delay"/>
+    </svg>`,
+    cny: `<svg width="34" height="118" viewBox="0 0 34 118" fill="none">
+      <line x1="17" y1="0" x2="17" y2="44" stroke="var(--rule)" stroke-width="1.2"/>
+      <rect x="8" y="44" width="18" height="24" rx="9" fill="var(--accent)" opacity="0.88"/>
+      <line x1="12" y1="44" x2="12" y2="68" stroke="#fde68a" stroke-width="0.9"/>
+      <line x1="22" y1="44" x2="22" y2="68" stroke="#fde68a" stroke-width="0.9"/>
+      <rect x="13" y="41" width="8" height="3" fill="var(--accent-2)"/>
+      <rect x="13" y="68" width="8" height="3" fill="var(--accent-2)"/>
+      <line x1="17" y1="71" x2="17" y2="98" stroke="var(--accent)" stroke-width="1.4"/>
+      <circle cx="17" cy="102" r="2.5" fill="var(--accent-2)" class="twinkle"/>
+    </svg>`,
+    spring: `<svg width="34" height="110" viewBox="0 0 34 110" fill="none">
+      <line x1="17" y1="0" x2="17" y2="50" stroke="var(--rule)" stroke-width="1.1"/>
+      <circle cx="17" cy="54" r="4" fill="var(--accent)" opacity="0.8"/>
+      <ellipse cx="17" cy="45" rx="3.2" ry="5.5" fill="var(--accent)" opacity="0.35"/>
+      <ellipse cx="25" cy="54" rx="5.5" ry="3.2" fill="var(--accent)" opacity="0.35"/>
+      <ellipse cx="17" cy="63" rx="3.2" ry="5.5" fill="var(--accent)" opacity="0.35"/>
+      <ellipse cx="9" cy="54" rx="5.5" ry="3.2" fill="var(--accent)" opacity="0.35"/>
+      <line x1="17" y1="68" x2="17" y2="94" stroke="var(--rule)" stroke-width="1"/>
+      <circle cx="17" cy="98" r="2.4" fill="var(--accent-2)" class="twinkle"/>
+    </svg>`,
+    summer: `<svg width="34" height="110" viewBox="0 0 34 110" fill="none">
+      <line x1="17" y1="0" x2="17" y2="48" stroke="var(--rule)" stroke-width="1.1"/>
+      <circle cx="17" cy="58" r="9" stroke="var(--accent)" stroke-width="1.4" fill="var(--surface)"/>
+      <path d="M10 58 Q13.5 54 17 58 T24 58" stroke="var(--accent-2)" stroke-width="1.4"/>
+      <line x1="17" y1="67" x2="17" y2="92" stroke="var(--rule)" stroke-width="1"/>
+      <circle cx="17" cy="96" r="2.4" fill="var(--accent)" class="twinkle"/>
+    </svg>`,
+    autumn: `<svg width="34" height="110" viewBox="0 0 34 110" fill="none">
+      <line x1="17" y1="0" x2="17" y2="48" stroke="var(--rule)" stroke-width="1.1"/>
+      <path d="M17 44 L25 56 L17 68 L9 56 Z" fill="var(--accent)" opacity="0.82"/>
+      <line x1="17" y1="48" x2="17" y2="92" stroke="var(--accent-2)" stroke-width="1.1"/>
+      <circle cx="17" cy="96" r="2.4" fill="var(--accent)" class="twinkle"/>
+    </svg>`,
+    winter: `<svg width="34" height="112" viewBox="0 0 34 112" fill="none">
+      <line x1="17" y1="0" x2="17" y2="48" stroke="var(--rule)" stroke-width="1.1"/>
+      <path d="M17 48v20M7 58h20M10 51l14 14M24 51L10 65" stroke="var(--accent)" stroke-width="1.4" class="twinkle"/>
+      <line x1="17" y1="68" x2="17" y2="94" stroke="var(--rule)" stroke-width="1"/>
+      <circle cx="17" cy="98" r="2.4" fill="var(--accent-2)" class="twinkle-delay"/>
+    </svg>`
+  };
+  host.innerHTML = svgs[skin] || svgs.winter;
+}
+
+function updateScrollRail() {
+  const fill = document.getElementById('railFill');
+  const pctEl = document.getElementById('railPct');
+  if (!fill || !pctEl) return;
+  const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const pct = Math.min(100, Math.max(0, Math.round((window.scrollY / max) * 100)));
+  fill.style.height = pct + '%';
+  pctEl.textContent = String(pct).padStart(2, '0') + '%';
+}
+window.addEventListener('scroll', updateScrollRail, { passive: true });
+window.addEventListener('resize', updateScrollRail);
+
 function applySkin() {
   activeSkin = skinMode === 'auto' ? detectSeasonalSkin() : skinMode;
   document.documentElement.setAttribute('data-skin', activeSkin);
   document.getElementById('skinSelect').value = skinMode;
   const meta = SKIN_META[activeSkin] || SKIN_META.winter;
   document.getElementById('seasonPill').textContent = t(meta.badge);
+  renderEdgePendant(activeSkin);
+  updateScrollRail();
   if (window._resetAmbient) window._resetAmbient();
 }
 
