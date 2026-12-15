@@ -1284,7 +1284,7 @@
       <div class="contact-mid">
         <div class="contact-row">
           <span class="contact-key" data-i18n="contact.email">邮箱</span>
-          <a class="text-link" href="mailto:yanglx2024@shanghaitech.edu.cn">yanglx2024@shanghaitech.edu.cn</a>
+          <span>yanglx2024@shanghaitech.edu.cn</span>
         </div>
         <div class="contact-row">
           <span class="contact-key">GitHub</span>
@@ -1590,8 +1590,8 @@ const DATA = {
         en: 'ACM SIGGRAPH Asia 2026 Posters · 2nd Author · R&D Intern at Sparsee Tech'
       },
       desc: {
-        zh: '合作研发参数化体积光前馈生成方法 <strong>BeamMix</strong>（256 分量各向异性高斯混合 + FiLM 解码 + 槽位蒸馏），实现 <strong>0.42 ms/束</strong>实时生成（较逐束优化加速 <strong>~24,000×</strong>），Interp/OOD PSNR 达 <strong>42.38 / 41.25 dB</strong>，输出标准 <code>.ply</code> 无缝兼容原生 3DGS 管线；实习期间同时负责多视角 3DGS 采集球结构装配、设备控制 UI 编写及手持扫描仪（Q9000 / Osmo 360）+ 无人机空地协同校园数据采集与 COLMAP 重建评测。现正推进体积光正向/逆向渲染研究（目标 <strong>SIGGRAPH 2027</strong>）。',
-        en: 'Co-developed <strong>BeamMix</strong>, a feed-forward parametric volumetric god-ray generator (256 anisotropic Gaussians + FiLM slot decoding + λ-annealed distillation) achieving <strong>0.42 ms/beam</strong> (~<strong>24,000×</strong> faster than per-beam optimization) with <strong>42.38 / 41.25 dB</strong> Interp/OOD PSNR, seamlessly compatible with vanilla 3DGS pipelines. At Sparsee Tech, also designed/assembled a multi-view capture rig, wrote its control UI, and conducted handheld (Q9000/Osmo 360) + UAV air-ground 3DGS captures and COLMAP benchmarks. Currently extending forward/inverse volumetric lighting toward <strong>SIGGRAPH 2027</strong>.'
+        zh: '合作研发面向 3DGS 的参数化体积光前馈生成方法（<strong>GodSplat</strong>），实现毫秒级生成并兼容原生 3DGS 渲染管线；实习期间负责多视角 3DGS 采集设备结构装配、控制 UI 开发及空地协同场景采集评测，目前正推进体积光正向/逆向渲染研究（目标 <strong>SIGGRAPH 2027</strong>）。',
+        en: 'Co-developed <strong>GodSplat</strong>, a millisecond feed-forward parametric volumetric lighting method compatible with vanilla 3DGS pipelines. At Sparsee Tech, worked on multi-view capture rig assembly, control UI, and air-ground 3DGS scene capture; currently extending forward/inverse volumetric lighting toward <strong>SIGGRAPH 2027</strong>.'
       },
       links: [
         { label: { zh: '项目主页', en: 'Project Page' }, href: 'https://r1900cynnnnnnn.github.io/godsplat-web/' },
@@ -1610,8 +1610,8 @@ const DATA = {
         en: 'MARS Lab, ShanghaiTech University · Undergraduate Research Assistant'
       },
       desc: {
-        zh: '基于<strong>本末科技 D1</strong> 模块化轮足复合机器人平台，集成 <strong>Odin1</strong> 与 <strong>Intel RealSense D435i</strong> 传感器，参与医院场景自主导航与医生跟随系统研发；负责真实环境数据采集、导航参数与定位位姿优化、多导航算法仿真对比评测及端到端 VLA 导航方向验证。',
-        en: 'Integrated <strong>Odin1</strong> and <strong>Intel RealSense D435i</strong> on the modular <strong>Direct Drive Tech D1</strong> wheeled-legged robot for hospital autonomous navigation and doctor-following. Responsible for field data collection, navigation & localization tuning, multi-algorithm simulation benchmarks, and end-to-end VLA navigation experiments.'
+        zh: '基于轮足复合机器人平台开展医院场景自主导航与医生跟随研发，负责现场数据采集、导航定位调优、多算法仿真对比评测及端到端 VLA 导航探索。',
+        en: 'Worked on autonomous hospital navigation and doctor-following on a wheeled-legged robot platform, covering field data collection, navigation tuning, simulation benchmarks, and VLA navigation exploration.'
       },
       links: []
     },
@@ -1627,8 +1627,8 @@ const DATA = {
         en: 'RIMLAB, ShanghaiTech University · Undergraduate Research Assistant'
       },
       desc: {
-        zh: '建立 PLA/TPU 双材料柔性关节参数化设计与三维各向异性有限元（FEA）优化流程，在严控弯曲刚度增幅（<strong>Δkb +8.7%</strong>）与零旋转中心偏移（<strong>0.000 mm</strong>）前提下，抗扭刚度提升 <strong>+101.8%</strong>、轴压刚度达基准 <strong>132.2%</strong>，并攻克双喷头无支撑 FDM 中心孔零堵塞制造约束；参与 9 × Dynamixel XM430 驱动控制与 <strong>OptiTrack</strong> 红外动捕位姿标定闭环实验。',
-        en: 'Built a parametric PLA/TPU dual-material continuum joint design and 3D orthotropic FEA pipeline, boosting torsional stiffness by <strong>+101.8%</strong> and axial stiffness to <strong>132.2%</strong> while keeping bending stiffness within <strong>+8.7%</strong> and pivot shift at <strong>0.000 mm</strong>, alongside zero-clog support-free dual-extruder FDM fabrication. Contributed to 9× Dynamixel XM430 actuation and <strong>OptiTrack</strong> closed-loop pose calibration.'
+        zh: '开展绳驱连续体柔性机械臂关节的参数化结构优化与物理仿真，显著提升抗扭与轴压刚度；同时参与舵机驱动控制及 <strong>OptiTrack</strong> 动捕标定与闭环控制实验。',
+        en: 'Conducted parametric structural optimization and physical simulation for tendon-driven continuum soft manipulator joints, alongside actuator control and <strong>OptiTrack</strong> motion-capture calibration.'
       },
       links: []
     }
@@ -1647,8 +1647,8 @@ const DATA = {
         en: 'Team H2ROBOTIC · Genisom Tongchui M1 + AgileX Piper Arm'
       },
       desc: {
-        zh: '作为上科大 H2ROBOTIC 战队成员（穆昊炎、杨乐鑫、黄翊康、曹瑞翔）斩获 <strong>IROS 2026 LRC 全球第 2 名（二等奖）</strong>。基于<strong>智身科技 铜锤 M1</strong> 完成强化学习步态仿真训练与复杂赛场自主导航工程落地，并自主设计加工 <strong>AgileX Piper 机械臂</strong>转接结构，完成供电与通信电路拓扑集成、调试及遥操作功能。',
-        en: 'As a member of Team H2ROBOTIC (ShanghaiTech), won <strong>2nd Place (Second Prize) at IROS 2026 LRC</strong>. Conducted RL locomotion policy training and real-world autonomous navigation on the <strong>Genisom Tongchui M1</strong> quadruped, and engineered the mechanical mount, power/communication electrical topology, calibration, and teleoperation of an onboard <strong>AgileX Piper</strong> manipulator.'
+        zh: '作为上科大 H2ROBOTIC 战队成员斩获 <strong>IROS 2026 LRC 全球第 2 名（二等奖）</strong>。基于四足机器人平台完成强化学习步态仿真训练与真实赛场自主导航，并完成机载 <strong>Piper 机械臂</strong>的机械转接、电路拓扑集成与遥操作调试。',
+        en: 'As a member of Team H2ROBOTIC (ShanghaiTech), won <strong>2nd Place at IROS 2026 LRC</strong>. Worked on RL locomotion training, real-world autonomous navigation, and mechanical/electrical integration & teleoperation of an onboard <strong>Piper</strong> arm.'
       },
       links: [
         { label: { zh: '上科大中文报道', en: 'ShanghaiTech CN' }, href: 'https://www.shanghaitech.edu.cn/2026/1029/c1001a1128656/page.htm' },
@@ -1667,8 +1667,8 @@ const DATA = {
         en: 'Solo Developer · ROS 2 Humble · Livox Mid-360 · InternVLA-N1'
       },
       desc: {
-        zh: '独立搭建 <strong>RoboMaster S1 底盘 + Livox Mid-360 激光雷达 + G60 GNSS + USB 相机 + Ubuntu 22.04 车载机</strong>真机系统，采用车载端感知控制 + GPU 推理服务器 HTTP 架构复现 <strong>InternVLA-N1</strong>，实现雷达点云深度投影、近障安全急停与自然语言指令端到端执行，基础场景实测成功率约 <strong>80%</strong>。',
-        en: 'Built a real-world ROS 2 Humble VLN robot combining a <strong>RoboMaster S1</strong> chassis, <strong>Livox Mid-360 LiDAR</strong>, G60 GNSS, USB camera, and onboard Ubuntu 22.04 PC with a remote GPU HTTP inference server running <strong>InternVLA-N1</strong>. Implemented LiDAR-to-depth projection and safety stop, reaching ~<strong>80%</strong> task success on basic natural-language navigation.'
+        zh: '基于 <strong>ROS 2 Humble</strong> 独立搭建带激光雷达、GNSS 与相机的移动机器人真机平台，在真机端复现 <strong>InternVLA-N1</strong> 视觉-语言导航，实现基础自然语言指令导航（成功率约 <strong>80%</strong>）。',
+        en: 'Built a ROS 2 Humble mobile robot platform with LiDAR, GNSS, and camera to deploy <strong>InternVLA-N1</strong> in the real world, achieving ~<strong>80%</strong> success on basic natural-language navigation tasks.'
       },
       links: [
         { label: { zh: 'GitHub 仓库', en: 'GitHub Repo' }, href: 'https://github.com/R1900Cynnnnnnn/robot-vln' }
@@ -1686,12 +1686,10 @@ const DATA = {
         en: 'ShanghaiTech Magician Team · Infantry Mechanical Lead (with Vision & Electronics)'
       },
       desc: {
-        zh: '使用 <strong>SolidWorks</strong> 主导步兵（兼涉英雄）舵轮底盘、侧板及发射机构三维设计、加工跟进与整机装配，深入研究迭代发射机构显著提升小弹丸弹道散布精度；同时参与装甲板视觉识别与自瞄部署调试（C++ / OpenCV / TensorRT-ONNX / 串口通信），并使用<strong>嘉立创 EDA</strong> 完成基础 PCB 绘制与跨模块联调。',
-        en: 'Designed and assembled swerve-drive chassis, structural plates, and launching mechanisms for Infantry (and Hero) robots in <strong>SolidWorks</strong>, significantly tightening projectile dispersion. Also contributed to armor auto-aim vision integration (C++ / OpenCV / TensorRT-ONNX / serial) and basic PCB design in <strong>EasyEDA</strong>.'
+        zh: '连续两届作为步兵结构主力（兼涉英雄），主导舵轮底盘、整机结构与发射机构设计与迭代，有效提升弹丸散布精度；同时参与视觉自瞄联调与基础 PCB 设计。',
+        en: 'Served as Infantry mechanical lead (also contributing to Hero) across two seasons, designing swerve-drive chassis and launching mechanisms with improved precision, alongside vision integration and basic PCB design.'
       },
-      links: [
-        { label: { zh: '自瞄代码库', en: 'Auto-Aim Repo' }, href: 'https://github.com/R1900Cynnnnnnn/SHtech_auto_aim_ylx' }
-      ]
+      links: []
     }
   ],
 
