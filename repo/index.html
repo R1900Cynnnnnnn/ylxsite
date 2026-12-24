@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>仓库 · Repo</title>
+<meta name="description" content="科研与工程中自制的在线工具、参数化工作台与交互原型" />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+<style>
+  :root{
+    --bg:#0b0b12; --panel:#15151f; --line:#22222f; --line2:#26263a;
+    --text:#e7e7ee; --muted:#8a8a9e; --soft:#cfcfe0; --accent:#2dd4bf;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+
+  /* header（与主站一致） */
+  header{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:blur(14px);background:rgba(11,11,18,.6);
+    border-bottom:1px solid var(--line);
+  }
+  header .wrap{height:60px;display:flex;align-items:center;justify-content:space-between}
+  .brand{font-weight:600;letter-spacing:.2px;color:var(--text)}
+  .brand:hover{text-decoration:none;color:var(--accent)}
+  nav{display:flex;align-items:center;gap:22px;font-size:14px}
+  nav a{color:var(--muted)}
+  nav a:hover{color:var(--text);text-decoration:none}
+  .langbtn{
+    border:1px solid var(--line2);background:transparent;color:var(--soft);
+    border-radius:8px;padding:5px 11px;font-size:13px;cursor:pointer;font-family:inherit;
+    transition:.2s;
+  }
+  .langbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* hero */
+  .hero{padding:64px 0 40px}
+  .hero h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:0 0 14px;font-weight:700;letter-spacing:-.5px}
+  .hero h1 .dot{color:var(--accent)}
+  .hero p{color:var(--soft);max-width:54ch;margin:0}
+
+  /* tool cards */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:8px 0 56px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  .gcard{
+    position:relative;display:flex;flex-direction:column;gap:8px;
+    padding:22px;border-radius:16px;min-height:150px;
+    background:var(--panel);border:1px solid var(--line2);
+    transition:.2s;overflow:hidden;
+  }
+  a.gcard:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-2px)}
+  .gcard .icon{
+    width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-size:22px;background:#1d1d2b;border:1px solid var(--line2);
+  }
+  .gcard .title{font-weight:600;font-size:1.06rem;color:var(--text)}
+  .gcard .desc{font-size:14px;color:var(--soft);line-height:1.6}
+  .gcard .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+  .gcard .tag{font-size:12px;color:var(--muted);background:#1d1d2b;border:1px solid var(--line2);border-radius:999px;padding:2px 10px}
+  .gcard .play{
+    position:absolute;right:18px;top:18px;font-size:12.5px;color:var(--accent);
+    border:1px solid var(--line2);border-radius:999px;padding:3px 12px;transition:.2s;
+  }
+  a.gcard:hover .play{border-color:var(--accent)}
+  .gcard.soon{opacity:.55;border-style:dashed}
+  .gcard.soon .play{color:var(--muted)}
+
+  footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  .reveal{opacity:0;transform:translateY(14px);transition:.6s ease}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">← <span id="brandText">个人主页</span></a>
+      <nav>
+        <a href="../justforfun/" id="navFun">好玩角落</a>
+        <button class="langbtn" id="langBtn">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1 class="reveal"><span id="heroTitle">仓库</span><span class="dot">.</span></h1>
+      <p class="reveal" id="heroDesc"></p>
+    </section>
+    <div class="grid" id="item-list"></div>
+  </main>
+
+  <footer>
+    <div class="wrap" id="footText"></div>
+  </footer>
+
+<script>
+/* ============================================================
+   仓库清单 —— 以后新增工具/工作台/原型，只需在 ITEMS 里加一项
+   href 为相对 repo/ 的路径
+   ============================================================ */
+const ITEMS = [
+  {
+    icon: '🦾',
+    title: { zh: 'S2 连续体关节参数化工作台', en: 'S2 Continuum Joint Studio' },
+    desc:  { zh: '刚柔耦合连续体机械臂实时参数化设计与力学映射：在线调节 Rw / Wall / H_gap / R_col，实时查看刚度灵敏度曲线与 FDM 安全护栏，一键导出 3D STL 与 SolidWorks 方程式。',
+             en: 'Real-time parametric CAD & mechanics studio for S2-Final continuum joints: tune Rw / Wall / H_gap / R_col, inspect live stiffness sensitivity curves & FDM guardrails, and export binary STL & SolidWorks equations.' },
+    tags:  { zh: ['#连续体机器人', '#参数化CAD', '#力学映射'], en: ['#continuum-robot', '#parametric-cad', '#mechanics'] },
+    href:  's2-studio/',
+  },
+  {
+    icon: '📦',
+    title: { zh: '持续收录中', en: 'More on the way' },
+    desc:  { zh: '更多科研仿真小工具、硬件计算器与交互原型正在整理上架……', en: 'More research tools, hardware calculators, and interactive prototypes coming soon…' },
+    tags:  { zh: ['#待归档'], en: ['#wip'] },
+    href:  null,
+  },
+];
+
+const I18N = {
+  brand: { zh: '个人主页', en: 'Home' },
+  fun:   { zh: '好玩角落', en: 'Just For Fun' },
+  title: { zh: '仓库', en: 'Repo' },
+  desc:  { zh: '收录日常科研与工程中自制的在线工具、参数化工作台与交互原型，随时打开即用。', en: 'A repository of self-built web tools, parametric design studios, and interactive prototypes from my research and engineering work.' },
+  open:  { zh: '打开', en: 'Open' },
+  soon:  { zh: '待定', en: 'Soon' },
+  foot:  { zh: '仓库 · 工具与科研原型', en: 'Repo · Tools & Research Prototypes' },
+};
+
+let lang = localStorage.getItem('ylx_lang') || localStorage.getItem('lang') || 'zh';
+const t = o => o ? (o[lang] ?? o.zh) : '';
+
+function render(){
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.title = lang === 'zh' ? '仓库 · Repo' : 'Repo · Tools & Labs';
+  document.getElementById('brandText').textContent = t(I18N.brand);
+  document.getElementById('navFun').textContent = t(I18N.fun);
+  document.getElementById('heroTitle').textContent = t(I18N.title);
+  document.getElementById('heroDesc').textContent = t(I18N.desc);
+  document.getElementById('footText').textContent = t(I18N.foot);
+  document.getElementById('langBtn').textContent = lang === 'zh' ? 'EN' : '中文';
+
+  const wrap = document.getElementById('item-list');
+  wrap.innerHTML = '';
+  ITEMS.forEach(g => {
+    const node = document.createElement(g.href ? 'a' : 'div');
+    node.className = 'gcard reveal' + (g.href ? '' : ' soon');
+    if (g.href) node.href = g.href;
+
+    const btn = document.createElement('span');
+    btn.className = 'play';
+    btn.textContent = g.href ? t(I18N.open) : t(I18N.soon);
+    node.appendChild(btn);
+
+    const icon = document.createElement('div');
+    icon.className = 'icon';
+    icon.textContent = g.icon;
+    node.appendChild(icon);
+
+    const title = document.createElement('div');
+    title.className = 'title';
+    title.textContent = t(g.title);
+    node.appendChild(title);
+
+    const desc = document.createElement('div');
+    desc.className = 'desc';
+    desc.textContent = t(g.desc);
+    node.appendChild(desc);
+
+    const tags = document.createElement('div');
+    tags.className = 'tags';
+    t(g.tags).forEach(tx => {
+      const s = document.createElement('span');
+      s.className = 'tag';
+      s.textContent = tx;
+      tags.appendChild(s);
+    });
+    node.appendChild(tags);
+
+    wrap.appendChild(node);
+  });
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .08 });
+  document.querySelectorAll('.reveal:not(.in)').forEach(n => io.observe(n));
+}
+
+document.getElementById('langBtn').addEventListener('click', () => {
+  lang = lang === 'zh' ? 'en' : 'zh';
+  localStorage.setItem('ylx_lang', lang);
+  localStorage.setItem('lang', lang);
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

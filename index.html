@@ -1230,6 +1230,7 @@
       <a class="nav-link" href="#projects"><span class="nav-num">03</span><span data-i18n="nav.proj">项目</span></a>
       <a class="nav-link" href="#press"><span class="nav-num">04</span><span data-i18n="nav.press">报道</span></a>
       <a class="nav-link" href="#skills"><span class="nav-num">05</span><span data-i18n="nav.skills">技能</span></a>
+      <a class="nav-link" href="repo/"><span class="nav-num">↗</span><span data-i18n="nav.repo">仓库</span></a>
       <a class="nav-link" href="justforfun/"><span class="nav-num">↗</span><span data-i18n="nav.fun">角落</span></a>
       <select class="skin-select" id="skinSelect" aria-label="Seasonal skin">
         <option value="auto">✦ 自动时令</option>
@@ -1422,6 +1423,7 @@
     <div class="footer-col">
       <div id="footerCopy"></div>
       <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a class="footer-link" href="repo/" id="footerRepo">工具仓库</a>
         <a class="footer-link" href="justforfun/" id="footerFun">Just For Fun</a>
         <a class="footer-link" href="https://github.com/R1900Cynnnnnnn" target="_blank" rel="noopener noreferrer">GitHub</a>
         <button id="footerLangBtn" type="button" style="background:none;border:none;padding:0;font:inherit;cursor:pointer;" class="footer-link">EN</button>
@@ -1531,6 +1533,7 @@ const DATA = {
     'nav.proj': { zh: '项目', en: 'Projects' },
     'nav.press': { zh: '报道', en: 'Press' },
     'nav.skills': { zh: '技能', en: 'Skills' },
+    'nav.repo': { zh: '仓库', en: 'Repo' },
     'nav.fun': { zh: '角落', en: 'Corner' },
     'hero.bioLabel': { zh: '简介', en: 'BIO' },
     'sec.contact': { zh: '联系方式', en: 'Contact' },
@@ -2029,6 +2032,7 @@ function render() {
   document.getElementById('footerCopy').textContent = lang === 'zh'
     ? `© ${year} 杨乐鑫 · 保留所有权利`
     : `© ${year} Lexin Yang · All rights reserved`;
+  document.getElementById('footerRepo').textContent = lang === 'zh' ? '工具仓库' : 'Tool Repo';
   document.getElementById('footerFun').textContent = lang === 'zh' ? '好玩角落' : 'Just For Fun';
 
   const otherLang = lang === 'zh' ? 'EN' : '中文';
