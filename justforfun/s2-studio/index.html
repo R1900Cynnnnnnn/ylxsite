@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>S2-Final 参数化设计与力学映射</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --accent-border: #bfdbfe;
+    --tpu: #d97706;
+    --ok: #15803d;
+    --warn: #b45309;
+    --bad: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Microsoft YaHei", "Segoe UI", -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  /* Minimal Top Bar */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 28px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand h1 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.2px; }
+  .brand span { font-size: 12px; color: var(--muted); }
+  .tabs { display: flex; gap: 4px; height: 100%; align-items: center; }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    height: 54px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  main { max-width: 1360px; margin: 0 auto; padding: 20px 24px 40px; }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+  .layout { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 1020px) { .layout { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+  }
+  .section-title {
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .subtle-note { font-size: 11.5px; color: var(--muted); font-weight: 400; text-transform: none; }
+
+  /* Prominent Editable Parameter Rows */
+  .param-list { display: flex; flex-direction: column; gap: 10px; }
+  .param-item {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: 6px;
+    padding: 9px 11px 7px;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .param-item:hover, .param-item.active-hl {
+    border-color: var(--accent);
+    background: #e0edff;
+  }
+  .param-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .param-name { display: flex; align-items: baseline; gap: 6px; }
+  .param-code {
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .param-desc { font-size: 12px; color: #334155; }
+  .param-input-wrap { display: flex; align-items: center; gap: 4px; }
+  .param-num {
+    width: 68px;
+    padding: 3px 6px;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid #93c5fd;
+    border-radius: 4px;
+    text-align: right;
+  }
+  .param-num:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  .param-unit { font-size: 11px; color: var(--muted); font-family: Consolas, monospace; min-width: 24px; }
+  input[type="range"] {
+    width: 100%;
+    height: 4px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    margin: 2px 0 0;
+  }
+
+  /* Presets & Buttons */
+  .preset-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .chip {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--ink);
+    border-radius: 5px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .chip:hover, .chip.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .btn {
+    background: var(--ink);
+    color: #fff;
+    border: 1px solid var(--ink);
+    border-radius: 5px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: #1e293b; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); }
+  .btn-primary:hover { background: #1e40af; }
+  .btn-outline { background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong); }
+  .btn-outline:hover { border-color: var(--ink); }
+
+  /* Clean Metrics Strip */
+  .param-item.locked {
+    background: #f8fafc;
+    border-style: dashed;
+    border-color: #cbd5e1;
+  }
+  .param-item.locked .param-code,
+  .param-item.locked .param-desc { color: #64748b; }
+  .param-item.locked input[type="range"],
+  .param-item.locked .param-num {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background: #f1f5f9;
+  }
+  .lock-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .mini-btn {
+    padding: 2px 8px;
+    font-size: 11px;
+    border-radius: 4px;
+    border: 1px solid var(--border-strong);
+    background: #ffffff;
+    color: #334155;
+    cursor: pointer;
+    transition: 0.12s;
+  }
+  .mini-btn:hover { border-color: var(--accent); color: var(--accent); background: #eff6ff; }
+  .mini-btn.unlocked { border-color: #f59e0b; color: #b45309; background: #fffbeb; }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 720px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+  .metric {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    background: #fafafa;
+  }
+  .metric .m-lbl { font-size: 11.5px; color: var(--muted); }
+  .metric .m-val { font-size: 22px; font-weight: 700; font-family: Consolas, monospace; color: var(--ink); margin-top: 2px; }
+  .metric .m-sub { font-size: 11.5px; margin-top: 2px; color: var(--muted); }
+  .ok { color: var(--ok) !important; }
+  .warn { color: var(--warn) !important; }
+  .bad { color: var(--bad) !important; }
+
+  .meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 8px 12px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 16px;
+  }
+  .meta-line b { color: var(--ink); font-family: Consolas, monospace; }
+
+  .status-line {
+    margin-top: 12px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    border: 1px solid #bbf7d0;
+    background: #f0fdf4;
+    color: var(--ok);
+  }
+  .status-line.err { border-color: #fecaca; background: #fef2f2; color: var(--bad); }
+
+  /* Inverse Box */
+  .inv-panel {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .inv-inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 10px; }
+  .inv-inputs label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+  .inv-inputs input {
+    width: 100%;
+    padding: 5px 7px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+  }
+
+  /* Canvases & Tables */
+  .viz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  @media (max-width: 820px) { .viz-grid { grid-template-columns: 1fr; } }
+  .viz-box { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: #ffffff; }
+  .viz-head {
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--border);
+    background: #f8fafc;
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  canvas { display: block; width: 100%; height: auto; }
+  select {
+    font-size: 11.5px;
+    padding: 2px 6px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: #fff;
+    color: var(--ink);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { border: 1px solid var(--border); padding: 6px 9px; text-align: left; }
+  th { background: #f8fafc; color: #334155; font-weight: 600; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 3px; font-family: Consolas, monospace; font-size: 12px; color: var(--accent); }
+  pre {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    color: var(--ink);
+    overflow: auto;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>S2-Final 参数化设计工具</h1>
+    <span>PLA Basic + TPU 95A HF · 结构参数 ↔ 力学性能映射</span>
+  </div>
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab('single', this)">单节参数映射</button>
+    <button class="tab-btn" onclick="switchTab('arm', this)">多节变截面整臂</button>
+    <button class="tab-btn" onclick="switchTab('sw', this)">SolidWorks 方程式</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ==================== TAB 1: SINGLE JOINT ==================== -->
+  <section id="tab-single" class="tab-pane active">
+    <div class="layout">
+      <!-- Left: Editable Parameters -->
+      <div class="card">
+        <div class="section-title">
+          <span>可更改结构参数</span>
+          <label class="subtle-note" style="cursor:pointer;">
+            <input type="checkbox" id="snapLoop" checked onchange="syncFromSlider('wall')"> 吸附 0.42mm 线宽
+          </label>
+        </div>
+
+        <div class="preset-row">
+          <button class="chip" onclick="applyPreset('R1')">根部加强 (5圈)</button>
+          <button class="chip" onclick="applyPreset('M2')">中部基准 (4圈)</button>
+          <button class="chip" onclick="applyPreset('T3')">末端高抗扭</button>
+          <button class="chip" onclick="applyPreset('T3L')">超灵巧 (3圈)</button>
+          <button class="chip" onclick="resetAllDefaults()" style="margin-left:auto;border-color:#94a3b8;color:#0f172a;">↺ 恢复默认值</button>
+        </div>
+
+        <div class="param-list">
+          <div class="param-item" onmouseenter="setHL('rw')" onmouseleave="setHL(null)">
+            <div class="param-top">
+              <div class="param-name"><span class="param-code">Rw</span><span class="param-desc">外壳腰部外半径（主控抗扭）</span></div>
+              <div class="param-input-wrap"><input class="param-num" type="number" id="n_rw" min="4.8" max="7.8" step="0.05" value="6.10" onchange="syncFromNum('rw')"><span class="param-unit">mm</span></div>
+            </div>
+            <input type="range" id="s_rw" min="4.80" max="7.80" step="0.05" value="6.10" oninput="syncFromSlider('rw')">
+          </div>
+
+          <div class="param-item" onmouseenter="setHL('wall')" onmouseleave="setHL(null)">
+            <div class="param-top">
+              <div class="param-name"><span class="param-code">Wall</span><span class="param-desc" id="desc_wall">外壳壁厚（4.0 圈）</span></div>
+              <div class="param-input-wrap"><input class="param-num" type="number" id="n_wall" min="1.26" max="2.94" step="0.02" value="1.68" onchange="syncFromNum('wall')"><span class="param-unit">mm</span></div>
+            </div>
+            <input type="range" id="s_wall" min="1.26" max="2.94" step="0.02" value="1.68" oninput="syncFromSlider('wall')">
+          </div>
+
+          <div class="param-item" onmouseenter="setHL('h_gap')" onmouseleave="setHL(null)">
+            <div class="param-top">
+              <div class="param-name"><span class="param-code">H_gap</span><span class="param-desc">中段自由腰隙（主控轴压/弯角）</span></div>
+              <div class="param-input-wrap"><input class="param-num" type="number" id="n_hgap" min="1.6" max="5.4" step="0.05" value="3.00" onchange="syncFromNum('hgap')"><span class="param-unit">mm</span></div>
+            </div>
+            <input type="range" id="s_hgap" min="1.60" max="5.40" step="0.05" value="3.00" oninput="syncFromSlider('hgap')">
+          </div>
+
+          <div class="param-item" onmouseenter="setHL('r_col')" onmouseleave="setHL(null)">
+            <div class="param-top">
+              <div class="param-name"><span class="param-code">R_col</span><span class="param-desc">PLA 箍套外半径（主控抗断）</span></div>
+              <div class="param-input-wrap"><input class="param-num" type="number" id="n_rcol" min="3.1" max="4.1" step="0.02" value="3.56" onchange="syncFromNum('rcol')"><span class="param-unit">mm</span></div>
+            </div>
+            <input type="range" id="s_rcol" min="3.10" max="4.10" step="0.02" value="3.56" oninput="syncFromSlider('rcol')">
+          </div>
+
+          <div style="margin-top:4px;padding-top:10px;border-top:1px dashed var(--border);display:flex;flex-direction:column;gap:8px;">
+            <div style="font-size:11.5px;font-weight:600;color:var(--muted);">固定基准尺寸（只读不可修改）</div>
+
+            <div class="param-item locked" style="padding:7px 11px;" onmouseenter="setHL('r_bore')" onmouseleave="setHL(null)">
+              <div class="param-top" style="margin-bottom:0;">
+                <div class="param-name"><span class="param-code">R_bore</span><span class="param-desc" id="desc_bore">中心直穿线孔半径（Ø2.50，固定）</span></div>
+                <div class="param-input-wrap"><input class="param-num" type="number" id="n_rbore" value="1.25" disabled readonly><span class="param-unit">mm</span></div>
+              </div>
+              <input type="hidden" id="s_rbore" value="1.25">
+            </div>
+
+            <div class="param-item locked" id="wrap_ddisk" style="padding:7px 11px;" onmouseenter="setHL('D_disk')" onmouseleave="setHL(null)">
+              <div class="param-top" style="margin-bottom:0;">
+                <div class="param-name"><span class="param-code">D_disk</span><span class="param-desc">刚性圆盘外径（固定基准）</span></div>
+                <div class="param-input-wrap"><input class="param-num" type="number" id="n_ddisk" value="50" disabled readonly><span class="param-unit">mm</span></div>
+              </div>
+              <input type="hidden" id="s_ddisk" value="50">
+            </div>
+
+            <div class="param-item locked" id="wrap_lfree" style="padding:7px 11px;" onmouseenter="setHL('L_free')" onmouseleave="setHL(null)">
+              <div class="param-top" style="margin-bottom:0;">
+                <div class="param-name"><span class="param-code">L_free</span><span class="param-desc">单节自由净空高度（固定基准）</span></div>
+                <div class="param-input-wrap"><input class="param-num" type="number" id="n_lfree" value="13.00" disabled readonly><span class="param-unit">mm</span></div>
+              </div>
+              <input type="hidden" id="s_lfree" value="13.0">
+            </div>
+          </div>
+        </div>
+
+        <div id="fdmAlert" class="status-line">工艺与力学约束全部通过</div>
+
+        <div class="inv-panel">
+          <div class="section-title" style="margin-bottom:6px;">
+            <span>按性能目标反求参数</span>
+          </div>
+          <div class="inv-inputs">
+            <div><label>目标 Δkb (%)</label><input type="number" id="t_dkb" value="5" step="2"></div>
+            <div><label>目标 kt/kb</label><input type="number" id="t_ratio" value="1.50" step="0.05"></div>
+            <div><label>目标 kz (% B0)</label><input type="number" id="t_kz" value="115" step="5"></div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;" onclick="runInverseSolver()">反求最优结构参数</button>
+          <div id="invMsg" class="subtle-note" style="margin-top:6px;color:var(--ok);"></div>
+        </div>
+      </div>
+
+      <!-- Right: Performance & Blueprint -->
+      <div class="card">
+        <div class="section-title">
+          <span>实时力学性能（对照基准 B0）</span>
+          <button class="btn btn-outline" style="padding:4px 10px;font-size:12px;" onclick="downloadSWEquations('single')">导出 S2_Equations.txt</button>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <div class="m-lbl">弯曲刚度 kb (N·mm/rad)</div>
+            <div class="m-val" id="k_kb">378.3</div>
+            <div class="m-sub" id="k_dkb">-10.1% vs B0</div>
+          </div>
+          <div class="metric">
+            <div class="m-lbl">扭转刚度 kt (N·mm/rad)</div>
+            <div class="m-val" id="k_kt">597.9</div>
+            <div class="m-sub" id="k_dkt">+99.8% vs B0</div>
+          </div>
+          <div class="metric">
+            <div class="m-lbl">弯扭比 kt / kb</div>
+            <div class="m-val" id="k_ratio">1.580</div>
+            <div class="m-sub" id="k_ratio_sub">B0 = 0.711</div>
+          </div>
+          <div class="metric">
+            <div class="m-lbl">轴向抗压 kz (N/mm)</div>
+            <div class="m-val" id="k_kz">70.7</div>
+            <div class="m-sub" id="k_kzp">111.8% B0</div>
+          </div>
+        </div>
+
+        <div class="meta-line">
+          <span>PLA 箍套抗断模量 <b id="k_wpla">30.7 mm³</b>（旧柱 <b id="k_wratio">6.7×</b>）</span>
+          <span>无碰撞单节弯角 <b id="k_theta">24.9°</b></span>
+          <span>外壳贡献比 <b id="k_split">kb 51% / kt 74%</b></span>
+          <span>真实脱粘态预估 <b id="k_unbonded">kb 355 / kt 605</b></span>
+        </div>
+
+        <div id="guardrailBar" style="display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 12px;font-size:11.5px;"></div>
+
+        <div class="viz-grid">
+          <div class="viz-box">
+            <div class="viz-head">
+              <span>1/2 轴向剖面图（悬停左侧参数高亮对应尺寸）</span>
+              <span class="subtle-note">蓝=PLA · 橙=TPU · 红=裸线</span>
+            </div>
+            <canvas id="cvSection" width="460" height="330"></canvas>
+          </div>
+          <div class="viz-box">
+            <div class="viz-head">
+              <span>单参数灵敏度曲线</span>
+              <select id="sweepAxis" onchange="updateSingle()">
+                <option value="rw">横轴：Rw (腰部半径)</option>
+                <option value="wall">横轴：Wall (外壳壁厚)</option>
+                <option value="h_gap">横轴：H_gap (自由腰隙)</option>
+                <option value="r_col">横轴：R_col (箍套半径)</option>
+              </select>
+            </div>
+            <canvas id="cvMap" width="460" height="330"></canvas>
+          </div>
+        </div>
+
+        <div class="section-title" style="margin-bottom:8px;">
+          <span>参数灵敏度矩阵</span>
+          <span class="subtle-note">单个结构参数增加 +10% 时，各项性能的变化率</span>
+        </div>
+        <table id="sensTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: WHOLE ARM ==================== -->
+  <section id="tab-arm" class="tab-pane">
+    <div class="layout">
+      <div class="card">
+        <div class="section-title"><span>整臂外形与节数配置</span></div>
+        <div class="preset-row">
+          <button class="chip active" onclick="setArmProfile('uniform', this)">等径圆柱</button>
+          <button class="chip" onclick="setArmProfile('tentacle', this)">下粗上细触手</button>
+          <button class="chip" onclick="setArmProfile('inverted', this)">上宽下窄倒锥</button>
+          <button class="chip" onclick="setArmProfile('hourglass', this)">两头粗中间细</button>
+        </div>
+
+        <div class="param-list">
+          <div class="param-item">
+            <div class="param-top"><div class="param-name"><span class="param-code">N_total</span><span class="param-desc">整臂总节数</span></div><div class="param-input-wrap"><input class="param-num" type="number" id="an_ntot" min="3" max="36" step="1" value="8" onchange="syncArmNum('ntot')"><span class="param-unit">节</span></div></div>
+            <input type="range" id="a_ntot" min="3" max="36" step="1" value="8" oninput="syncArmSlider('ntot')">
+          </div>
+          <div class="param-item">
+            <div class="param-top"><div class="param-name"><span class="param-code">D_base</span><span class="param-desc">根部圆盘直径</span></div><div class="param-input-wrap"><input class="param-num" type="number" id="an_dbase" min="30" max="72" step="1" value="50" onchange="syncArmNum('dbase')"><span class="param-unit">mm</span></div></div>
+            <input type="range" id="a_dbase" min="30" max="72" step="1" value="50" oninput="syncArmSlider('dbase')">
+          </div>
+          <div class="param-item">
+            <div class="param-top"><div class="param-name"><span class="param-code">D_mid</span><span class="param-desc">中段圆盘直径</span></div><div class="param-input-wrap"><input class="param-num" type="number" id="an_dmid" min="28" max="72" step="1" value="50" onchange="syncArmNum('dmid')"><span class="param-unit">mm</span></div></div>
+            <input type="range" id="a_dmid" min="28" max="72" step="1" value="50" oninput="syncArmSlider('dmid')">
+          </div>
+          <div class="param-item">
+            <div class="param-top"><div class="param-name"><span class="param-code">D_tip</span><span class="param-desc">末端圆盘直径</span></div><div class="param-input-wrap"><input class="param-num" type="number" id="an_dtip" min="28" max="72" step="1" value="50" onchange="syncArmNum('dtip')"><span class="param-unit">mm</span></div></div>
+            <input type="range" id="a_dtip" min="28" max="72" step="1" value="50" oninput="syncArmSlider('dtip')">
+          </div>
+          <div class="param-item">
+            <div class="param-top"><div class="param-name"><span class="param-code">Grad</span><span class="param-desc">根→端刚度梯度</span></div><div class="param-input-wrap"><input class="param-num" type="number" id="an_grad" min="-15" max="30" step="1" value="12" onchange="syncArmNum('grad')"><span class="param-unit">%</span></div></div>
+            <input type="range" id="a_grad" min="-15" max="30" step="1" value="12" oninput="syncArmSlider('grad')">
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;">
+          <button class="btn btn-primary" onclick="downloadArmSTL('combined')">导出整臂 3D 模型 (.stl)</button>
+          <button class="btn btn-outline" onclick="downloadArmSTL('split')">分材料导出 PLA+TPU (.stl)</button>
+          <button class="btn btn-outline" onclick="downloadSWEquations('arm')">导出整臂 SW 方程式 (.txt)</button>
+          <button class="btn btn-outline" onclick="downloadArmJSON()">导出整臂参数表 (.json)</button>
+        </div>
+        <div id="armSummary" class="status-line"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>整臂轮廓预览与逐节刚度分布</span></div>
+        <div style="display:grid;grid-template-columns:280px 1fr;gap:14px;">
+          <div class="viz-box">
+            <div class="viz-head"><span>轴向轮廓预览</span></div>
+            <canvas id="cvArm" width="280" height="480"></canvas>
+          </div>
+          <div>
+            <div class="viz-box" style="margin-bottom:12px;">
+              <div class="viz-head"><span>逐节刚度曲线 (kb / kt / kz×5)</span></div>
+              <canvas id="cvArmChart" width="540" height="220"></canvas>
+            </div>
+            <div style="max-height:245px;overflow:auto;border:1px solid var(--border);border-radius:6px;">
+              <table id="armTable"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: SOLIDWORKS EQUATIONS ==================== -->
+  <section id="tab-sw" class="tab-pane">
+    <div class="card">
+      <div class="section-title">
+        <span>SolidWorks 全局方程式联动与参数说明</span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-outline" id="btnCopyEq" onclick="copySWEquations()">一键复制方程式</button>
+          <button class="btn btn-primary" onclick="downloadSWEquations('single')">下载 S2_Equations.txt</button>
+        </div>
+      </div>
+      <p style="margin:0 0 10px;color:#334155;">
+        配套零件 <code>S2_Unified_MultiBody_FullyDefined.SLDPRT</code>（10/10 全黑完全定义、花瓣 0.000mm 零缝隙、全 6 对实体 0.000000 mm³ 绝对零干涉）已将以下全局变量直接绑定到三维特征尺寸。
+      </p>
+      <div style="background:#f8fafc;border:1px solid var(--border);border-radius:6px;padding:10px 12px;margin-bottom:14px;font-size:12px;color:#334155;">
+        <b>外部文件批量联动（无需手改每一项）：</b>
+        ① 点击右上角「下载 S2_Equations.txt」保存到固定路径 →
+        ② 在 SolidWorks 中打开 <code>工具 → 方程式</code> → 点击左下角 <b>「链接到外部文件」</b> 并勾选 <b>「自动重建」</b> →
+        ③ 以后每次在网页调好参数覆盖同名 <code>.txt</code>，回 SolidWorks 按 <code>Ctrl+Q</code> 即可整件自动更新。
+      </div>
+      <table>
+        <thead>
+          <tr><th>SolidWorks 全局变量</th><th>含义</th><th>建议范围</th><th>对力学性能的主导影响</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>"Rw"</code></td><td>外壳腰部外半径</td><td>4.80 ~ 7.80 mm</td><td>最有效提升抗扭 <code>kt</code> 与弯扭比 <code>kt/kb</code></td></tr>
+          <tr><td><code>"Wall"</code></td><td>外壳壁厚</td><td>1.26 / 1.68 / 2.10 mm</td><td>按 0.42 mm 喷嘴整数圈步进，同步改变三项刚度</td></tr>
+          <tr><td><code>"H_gap"</code></td><td>中段自由腰隙</td><td>1.60 ~ 5.40 mm</td><td>最灵敏调节轴压 <code>kz</code>、弯曲 <code>kb</code> 与单节最大弯角</td></tr>
+          <tr><td><code>"R_col"</code></td><td>PLA 箍套外半径</td><td>3.10 ~ 3.56 mm</td><td>主控抗断截面模量 <code>W_pla</code> 与轴压刚度</td></tr>
+          <tr><td><code>"R_bore"</code></td><td>中心直接穿线孔半径</td><td>1.10 ~ 1.50 mm</td><td>默认 1.25 mm (Ø2.50)，直接穿 Ø1.5 mm 凯夫拉绳不插特氟龙管</td></tr>
+          <tr><td><code>"D_disk"</code></td><td>刚性圆盘外径</td><td>30 ~ 70 mm</td><td>整臂变截面缩放（<code>kb, kt ∝ s⁴</code>，<code>kz ∝ s²</code>）</td></tr>
+        </tbody>
+      </table>
+      <div class="section-title" style="margin-top:18px;margin-bottom:6px;"><span>当前参数对应的 S2_Equations.txt</span></div>
+      <pre id="eqPreview"></pre>
+    </div>
+  </section>
+</main>
+
+<script>
+const B0 = { kb: 420.63, kt: 299.20, kz: 63.26, ratio: 0.711 };
+let hlParam = null;
+
+function computeS2Mechanics(p) {
+  const L = p.L_free;
+  const sc = p.D_disk / 50.0;
+  const R_end = 11.0 * sc;
+  const rw = p.rw, wall = p.wall, h_gap = p.h_gap;
+  const r_bore = p.r_bore;
+  const r_sh = p.r_shaft;
+  const r_col = p.r_col;
+  const r_wpad = Math.max(r_sh + 0.25, r_col - 0.12);
+  const r_kiss = 5.46 * sc;
+
+  const E_tpu = 7.4, G_tpu = 2.55, E_pla = 2400.0, G_pla = 888.0;
+  const c_b_sh = 0.344, c_b_core = 0.920;
+  const c_t_sh = 0.853, c_t_core = 1.134;
+  const c_z_sh = 0.261, c_z_core = 0.840;
+
+  const N = 160, dz = L / N;
+  const tanK = Math.tan(38.5 * Math.PI / 180.0);
+  const z_col_b = 0.5 * L - 0.5 * h_gap;
+  const bell_h = 1.10 * (L / 13.0);
+
+  let inv_kb_sh = 0, inv_kt_sh = 0, inv_kz_sh = 0;
+  let inv_kb_co = 0, inv_kt_co = 0, inv_kz_co = 0;
+
+  const S_conf = Math.max(0.1, (r_wpad - r_bore) / (2.0 * Math.max(0.7, h_gap)));
+  const E_conf_z = E_tpu * (1.0 + 0.85 * S_conf * S_conf);
+  const E_conf_b = E_tpu * (1.0 + 0.35 * S_conf * S_conf);
+
+  for (let i = 0; i < N; i++) {
+    const z = (i + 0.5) * dz;
+    const q = Math.abs(z - 0.5 * L) / (0.5 * L);
+    const s = q * q * (3.0 - 2.0 * q);
+    const dro_dz = (R_end - rw) * (6.0 * q * (1.0 - q)) / (0.5 * L);
+    const cos_a = 1.0 / Math.sqrt(1.0 + dro_dz * dro_dz);
+    const dz_end = Math.min(z, L - z), z_sym = dz_end;
+
+    const ro = rw + (R_end - rw) * s;
+    const ri = Math.max(r_bore + 0.3, Math.min(ro - wall, r_kiss + tanK * dz_end));
+    const A_sh = Math.PI * Math.max(0.2, ro * ro - ri * ri);
+    const I_sh = 0.25 * Math.PI * Math.max(0.2, Math.pow(ro, 4) - Math.pow(ri, 4));
+    inv_kb_sh += dz / (E_tpu * I_sh * cos_a * cos_a);
+    inv_kt_sh += dz / (G_tpu * 2.0 * I_sh * cos_a);
+    inv_kz_sh += dz / (E_tpu * A_sh * cos_a * cos_a * cos_a);
+
+    const in_pla = z_sym <= z_col_b;
+    const t_bell = Math.max(0, Math.min(1, (z_sym - (z_col_b - bell_h)) / bell_h));
+    const r_pla_in = r_sh + 0.34 * t_bell * t_bell;
+    const z_cone_end = 2.85 * (L / 13.0);
+    let r_pla_out = r_col;
+    if (z_sym < z_cone_end) r_pla_out = 5.56 * sc + (r_col - 5.56 * sc) * (z_sym / z_cone_end);
+    else if (z_sym > z_col_b - 0.35) r_pla_out = r_col - 0.14 * ((z_sym - (z_col_b - 0.35)) / 0.35);
+
+    let r_tpu_c = r_wpad;
+    if (z_sym < z_col_b - bell_h) r_tpu_c = r_sh;
+    else if (z_sym < z_col_b) r_tpu_c = r_sh + 0.34 * t_bell * t_bell;
+    else if (z_sym < z_col_b + 0.35) r_tpu_c = (r_sh + 0.34) + (r_wpad - (r_sh + 0.34)) * ((z_sym - z_col_b) / 0.35);
+
+    const I_tc = 0.25 * Math.PI * Math.max(0.05, Math.pow(r_tpu_c, 4) - Math.pow(r_bore, 4));
+    const A_tc = Math.PI * Math.max(0.05, r_tpu_c * r_tpu_c - r_bore * r_bore);
+    const I_pc = in_pla ? 0.25 * Math.PI * Math.max(0, Math.pow(r_pla_out, 4) - Math.pow(r_pla_in, 4)) : 0;
+    const A_pc = in_pla ? Math.PI * Math.max(0, r_pla_out * r_pla_out - r_pla_in * r_pla_in) : 0;
+
+    inv_kb_co += dz / (E_conf_b * I_tc + E_pla * I_pc);
+    inv_kt_co += dz / (G_tpu * 2.0 * I_tc + G_pla * 2.0 * I_pc);
+    inv_kz_co += dz / (E_conf_z * A_tc + E_pla * A_pc);
+  }
+
+  const kb_sh = c_b_sh / inv_kb_sh, kb_co = c_b_core / inv_kb_co;
+  const kt_sh = c_t_sh / inv_kt_sh, kt_co = c_t_core / inv_kt_co;
+  const kz_sh = c_z_sh / inv_kz_sh, kz_co = c_z_core / inv_kz_co;
+  const kb = kb_sh + kb_co, kt = kt_sh + kt_co, kz = kz_sh + kz_co;
+  const w_pla = Math.PI * Math.max(0.1, Math.pow(r_col, 4) - Math.pow(r_sh, 4)) / (4.0 * r_col);
+  const theta_max = Math.asin(Math.min(0.95, (0.5 * h_gap) / Math.max(1.0, r_col))) * 180.0 / Math.PI;
+  return {
+    kb, kt, kz, ratio: kt / kb,
+    dkb: (kb / B0.kb - 1.0) * 100.0,
+    dkt: (kt / B0.kt - 1.0) * 100.0,
+    kzp: (kz / B0.kz) * 100.0,
+    kb_sh, kb_co, kt_sh, kt_co, kz_sh, kz_co,
+    w_pla, theta_max, r_sh, r_bore, r_wpad
+  };
+}
+
+function syncFromSlider(k) {
+  let v = parseFloat(document.getElementById("s_" + k).value);
+  if (k === "wall" && document.getElementById("snapLoop").checked) {
+    v = Math.max(1.26, Math.min(2.94, Math.round(v / 0.42) * 0.42));
+    document.getElementById("s_wall").value = v.toFixed(2);
+  }
+  document.getElementById("n_" + k).value = (k === "ddisk") ? v.toFixed(0) : v.toFixed(2);
+  updateSingle();
+}
+const LOCKED_DEFAULTS = { ddisk: 50, lfree: 13.0 };
+const paramLocked = { ddisk: true, lfree: true };
+
+function setParamLockState(k, locked) {
+  paramLocked[k] = locked;
+  const wrap = document.getElementById("wrap_" + k);
+  const s = document.getElementById("s_" + k);
+  const n = document.getElementById("n_" + k);
+  const btn = document.getElementById("btn_lock_" + k);
+  s.disabled = locked;
+  n.disabled = locked;
+  wrap.classList.toggle("locked", locked);
+  if (locked) {
+    btn.textContent = "🔒 已锁定 · 取消锁定";
+    btn.classList.remove("unlocked");
+  } else {
+    btn.textContent = "🔓 已解锁 · 重新锁定";
+    btn.classList.add("unlocked");
+  }
+}
+
+function toggleParamLock(k) {
+  setParamLockState(k, !paramLocked[k]);
+}
+
+function resetLockedParam(k) {
+  const v = LOCKED_DEFAULTS[k];
+  document.getElementById("s_" + k).value = v;
+  document.getElementById("n_" + k).value = (k === "ddisk") ? v.toFixed(0) : v.toFixed(2);
+  setParamLockState(k, true);
+  updateSingle();
+}
+
+function resetAllDefaults() {
+  applyPreset('M2');
+  setParamLockState('ddisk', true);
+  setParamLockState('lfree', true);
+}
+
+function syncFromNum(k) {
+  let v = parseFloat(document.getElementById("n_" + k).value);
+  if (isNaN(v)) return;
+  const s = document.getElementById("s_" + k);
+  v = Math.max(parseFloat(s.min), Math.min(parseFloat(s.max), v));
+  if (k === "wall" && document.getElementById("snapLoop").checked) {
+    v = Math.max(1.26, Math.min(2.94, Math.round(v / 0.42) * 0.42));
+  }
+  s.value = v;
+  document.getElementById("n_" + k).value = (k === "ddisk") ? v.toFixed(0) : v.toFixed(2);
+  updateSingle();
+}
+function setHL(key) { hlParam = key; drawSingleSection(getSingleParams(), computeS2Mechanics(getSingleParams())); }
+
+function getSingleParams() {
+  const r_bore = parseFloat(document.getElementById("s_rbore").value);
+  return {
+    rw: parseFloat(document.getElementById("s_rw").value),
+    wall: parseFloat(document.getElementById("s_wall").value),
+    h_gap: parseFloat(document.getElementById("s_hgap").value),
+    r_col: parseFloat(document.getElementById("s_rcol").value),
+    D_disk: parseFloat(document.getElementById("s_ddisk").value),
+    L_free: parseFloat(document.getElementById("s_lfree").value),
+    r_bore: +r_bore.toFixed(2),
+    r_shaft: +(r_bore + 0.90).toFixed(2)
+  };
+}
+
+function applyPreset(name) {
+  const map = {
+    R1:  { rw: 6.10, wall: 2.10, hgap: 2.50, rcol: 3.56, rbore: 1.25, ddisk: 50, lfree: 13 },
+    M2:  { rw: 6.10, wall: 1.68, hgap: 3.00, rcol: 3.56, rbore: 1.25, ddisk: 50, lfree: 13 },
+    T3:  { rw: 6.30, wall: 1.68, hgap: 3.60, rcol: 3.48, rbore: 1.25, ddisk: 50, lfree: 13 },
+    T3L: { rw: 5.90, wall: 1.26, hgap: 4.00, rcol: 3.40, rbore: 1.25, ddisk: 50, lfree: 13 }
+  };
+  const pr = map[name];
+  for (const [k, v] of Object.entries(pr)) {
+    document.getElementById("s_" + k).value = v;
+    document.getElementById("n_" + k).value = (k === "ddisk") ? v.toFixed(0) : v.toFixed(2);
+  }
+  updateSingle();
+}
+
+function updateSingle() {
+  const p = getSingleParams();
+  const r = computeS2Mechanics(p);
+  const loops = (p.wall / 0.42).toFixed(1);
+  document.getElementById("desc_wall").textContent = `外壳壁厚（${loops} 圈）`;
+  document.getElementById("desc_bore").textContent = `中心直穿线孔半径（Ø${(2*p.r_bore).toFixed(2)}）`;
+
+  document.getElementById("k_kb").textContent = r.kb.toFixed(1);
+  const dkbEl = document.getElementById("k_dkb");
+  dkbEl.textContent = `${r.dkb >= 0 ? "+" : ""}${r.dkb.toFixed(1)}% vs B0`;
+  dkbEl.className = "m-sub " + (r.dkb < -15 ? "bad" : (r.dkb <= 15 ? "ok" : "warn"));
+
+  document.getElementById("k_kt").textContent = r.kt.toFixed(1);
+  const dktEl = document.getElementById("k_dkt");
+  dktEl.textContent = `+${r.dkt.toFixed(1)}% vs B0`;
+  dktEl.className = "m-sub " + (r.dkt >= 85 ? "ok" : "warn");
+
+  document.getElementById("k_ratio").textContent = r.ratio.toFixed(3);
+  document.getElementById("k_ratio_sub").textContent = `B0 = 0.711 (${(r.ratio / B0.ratio).toFixed(2)}×)`;
+
+  document.getElementById("k_kz").textContent = r.kz.toFixed(1);
+  const kzEl = document.getElementById("k_kzp");
+  kzEl.textContent = `${r.kzp.toFixed(1)}% B0`;
+  kzEl.className = "m-sub " + (r.kzp >= 105 ? "ok" : "warn");
+
+  document.getElementById("k_wpla").textContent = r.w_pla.toFixed(1) + " mm³";
+  document.getElementById("k_wratio").textContent = (r.w_pla / 4.58).toFixed(1) + "×";
+  document.getElementById("k_theta").textContent = r.theta_max.toFixed(1) + "°";
+  document.getElementById("k_split").textContent = `kb ${(r.kb_sh/r.kb*100).toFixed(0)}% / kt ${(r.kt_sh/r.kt*100).toFixed(0)}%`;
+  const kbUnb = r.kb * 0.72, ktUnb = r.kt * 0.87;
+  document.getElementById("k_unbonded").textContent = `kb ${kbUnb.toFixed(0)} / kt ${ktUnb.toFixed(0)} (比 ${(ktUnb/kbUnb).toFixed(2)})`;
+
+  const sc = p.D_disk / 50.0;
+  const airGap = (p.rw - p.wall) - p.r_col;
+  const coreWall = r.r_sh - p.r_bore;
+  const colWall = p.r_col - r.r_sh;
+  const checks = [
+    { ok: p.wall >= 1.26, txt: `外壳 ${loops} 圈 (${p.wall.toFixed(2)}mm)` },
+    { ok: airGap >= 0.45, txt: `腔体净空 ${airGap.toFixed(2)}mm` },
+    { ok: colWall >= 0.86, txt: `PLA箍壁 ${colWall.toFixed(2)}mm` },
+    { ok: coreWall >= 0.86, txt: `TPU芯壁 ${coreWall.toFixed(2)}mm` },
+    { ok: r.dkb >= -15, txt: `刚度下限 ${r.dkb >= -15 ? "达标" : "偏软"}` }
+  ];
+  document.getElementById("guardrailBar").innerHTML = checks.map(c =>
+    `<span style="padding:2px 8px;border-radius:4px;border:1px solid ${c.ok ? "#bbf7d0" : "#fecaca"};background:${c.ok ? "#f0fdf4" : "#fef2f2"};color:${c.ok ? "#15803d" : "#b91c1c"};font-weight:600;">${c.ok ? "✓" : "✕"} ${c.txt}</span>`
+  ).join("");
+  const warns = [];
+  if (p.wall < 1.26) warns.push("外壳壁厚小于 3 圈 (1.26 mm)");
+  if (p.r_col - r.r_sh < 0.86) warns.push("PLA 箍套壁厚小于 2 圈 (0.86 mm)");
+  if (p.r_col > 3.58 * sc) warns.push(`R_col 逼近花瓣根 (${(3.62*sc).toFixed(2)} mm)`);
+  if (airGap < 0.45) warns.push(`腰部空气间隙仅 ${airGap.toFixed(2)} mm`);
+  if (r.dkb < -15) warns.push(`弯曲刚度 ${r.dkb.toFixed(1)}% 低于 -15% 下限`);
+
+  const ab = document.getElementById("fdmAlert");
+  if (!warns.length) {
+    ab.className = "status-line";
+    ab.textContent = `全部约束通过 · 空气间隙 ${airGap.toFixed(2)} mm · PLA 箍套壁厚 ${(p.r_col - r.r_sh).toFixed(2)} mm`;
+  } else {
+    ab.className = "status-line err";
+    ab.textContent = "约束提示：" + warns.join("；");
+  }
+
+  drawSingleSection(p, r);
+  drawMappingChart(p);
+  updateSensitivityTable(p, r);
+  updateEquationsPreview(p);
+}
+
+function runInverseSolver() {
+  const t_dkb = parseFloat(document.getElementById("t_dkb").value);
+  const t_ratio = parseFloat(document.getElementById("t_ratio").value);
+  const t_kzp = parseFloat(document.getElementById("t_kz").value);
+  const baseP = getSingleParams();
+  const snap = document.getElementById("snapLoop").checked;
+  const wallGrid = snap ? [1.26, 1.68, 2.10, 2.52] : [1.30, 1.55, 1.80, 2.10, 2.45];
+
+  let best = null, bestLoss = 1e18;
+  for (const w of wallGrid) {
+    for (let rw = 5.0; rw <= 7.4; rw += 0.25) {
+      for (let hg = 1.8; hg <= 4.8; hg += 0.30) {
+        for (let rc = 3.20; rc <= 3.58; rc += 0.10) {
+          if ((rw - w) - rc < 0.45) continue;
+          const cand = { ...baseP, rw, wall: w, h_gap: hg, r_col: rc };
+          const r = computeS2Mechanics(cand);
+          const loss = Math.pow((r.dkb - t_dkb) / 8.0, 2) + Math.pow((r.ratio - t_ratio) / 0.12, 2) + Math.pow((r.kzp - t_kzp) / 15.0, 2);
+          if (loss < bestLoss) { bestLoss = loss; best = cand; }
+        }
+      }
+    }
+  }
+  for (const step of [0.08, 0.02]) {
+    let improved = true;
+    while (improved) {
+      improved = false;
+      for (const key of ["rw", "h_gap", "r_col"]) {
+        for (const dir of [-1, 1]) {
+          const cand = { ...best, [key]: +(best[key] + dir * step).toFixed(3) };
+          if (cand.rw < 4.8 || cand.rw > 7.8 || cand.h_gap < 1.6 || cand.h_gap > 5.4 || cand.r_col < 3.15 || cand.r_col > 3.58) continue;
+          if ((cand.rw - cand.wall) - cand.r_col < 0.45) continue;
+          const r = computeS2Mechanics(cand);
+          const loss = Math.pow((r.dkb - t_dkb) / 8.0, 2) + Math.pow((r.ratio - t_ratio) / 0.12, 2) + Math.pow((r.kzp - t_kzp) / 15.0, 2);
+          if (loss < bestLoss - 1e-6) { bestLoss = loss; best = cand; improved = true; }
+        }
+      }
+    }
+  }
+  if (best) {
+    [["rw", best.rw], ["wall", best.wall], ["hgap", best.h_gap], ["rcol", best.r_col]].forEach(([k, v]) => {
+      document.getElementById("s_" + k).value = v.toFixed(2);
+      document.getElementById("n_" + k).value = v.toFixed(2);
+    });
+    updateSingle();
+    const r = computeS2Mechanics(best);
+    document.getElementById("invMsg").textContent =
+      `已求解：Rw=${best.rw.toFixed(2)}, Wall=${best.wall.toFixed(2)}, H_gap=${best.h_gap.toFixed(2)}, R_col=${best.r_col.toFixed(2)}（达成 Δkb=${r.dkb>=0?"+":""}${r.dkb.toFixed(1)}%, kt/kb=${r.ratio.toFixed(2)}, kz=${r.kzp.toFixed(0)}%）`;
+  }
+}
+
+function drawSingleSection(p, r) {
+  const cv = document.getElementById("cvSection");
+  const ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+
+  const H_tot = p.L_free + 6.0;
+  const scPx = Math.min((W - 76) / (p.D_disk * 1.05), (H - 58) / (H_tot * 1.15));
+  const cx = W / 2, cy = H / 2 + 4;
+  const X = (mm) => cx + mm * scPx;
+  const Y = (z) => cy + (0.5 * H_tot - z) * scPx;
+
+  const sc = p.D_disk / 50.0, R_disk = 0.5 * p.D_disk, R_end = 11.0 * sc, R_kiss = 5.56 * sc;
+  const z_col_b = 3.0 + 0.5 * p.L_free - 0.5 * p.h_gap, z_col_t = H_tot - z_col_b;
+
+  // Centerline
+  ctx.strokeStyle = "#cbd5e1"; ctx.setLineDash([6, 4]); ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(cx, 12); ctx.lineTo(cx, H - 12); ctx.stroke(); ctx.setLineDash([]);
+
+  // PLA disks
+  ctx.fillStyle = "#2563eb";
+  ctx.fillRect(X(-R_disk), Y(3.0), 2 * R_disk * scPx, 3.0 * scPx);
+  ctx.fillRect(X(-R_disk), Y(H_tot), 2 * R_disk * scPx, 3.0 * scPx);
+
+  const tanK = Math.tan(38.5 * Math.PI / 180.0);
+  for (const sgn of [-1, 1]) {
+    // Outer TPU shell
+    ctx.beginPath();
+    for (let i = 0; i <= 40; i++) {
+      const z = 3.0 + p.L_free * i / 40;
+      const q = Math.abs(z - 0.5 * H_tot) / (0.5 * p.L_free), s = q * q * (3 - 2 * q);
+      const ro = p.rw + (R_end - p.rw) * s;
+      if (i === 0) ctx.moveTo(X(sgn * ro), Y(z)); else ctx.lineTo(X(sgn * ro), Y(z));
+    }
+    for (let i = 40; i >= 0; i--) {
+      const z = 3.0 + p.L_free * i / 40;
+      const q = Math.abs(z - 0.5 * H_tot) / (0.5 * p.L_free), s = q * q * (3 - 2 * q);
+      const ro = p.rw + (R_end - p.rw) * s;
+      const dz = Math.min(z - 3.0, (H_tot - 3.0) - z);
+      const ri = Math.min(ro - p.wall, R_kiss + tanK * dz);
+      ctx.lineTo(X(sgn * ri), Y(z));
+    }
+    ctx.closePath();
+    ctx.fillStyle = "#f59e0b"; ctx.fill();
+    ctx.strokeStyle = "#b45309"; ctx.lineWidth = 1; ctx.stroke();
+
+    // PLA collets
+    ctx.fillStyle = "#60a5fa";
+    ctx.beginPath();
+    ctx.moveTo(X(sgn * r.r_sh), Y(3.0)); ctx.lineTo(X(sgn * 5.56 * sc), Y(3.0));
+    ctx.lineTo(X(sgn * p.r_col), Y(3.0 + 2.85 * p.L_free / 13.0)); ctx.lineTo(X(sgn * p.r_col), Y(z_col_b));
+    ctx.lineTo(X(sgn * (r.r_sh + 0.34)), Y(z_col_b)); ctx.lineTo(X(sgn * r.r_sh), Y(z_col_b - 1.1));
+    ctx.closePath(); ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(X(sgn * r.r_sh), Y(H_tot - 3.0)); ctx.lineTo(X(sgn * 5.56 * sc), Y(H_tot - 3.0));
+    ctx.lineTo(X(sgn * p.r_col), Y(H_tot - 3.0 - 2.85 * p.L_free / 13.0)); ctx.lineTo(X(sgn * p.r_col), Y(z_col_t));
+    ctx.lineTo(X(sgn * (r.r_sh + 0.34)), Y(z_col_t)); ctx.lineTo(X(sgn * r.r_sh), Y(z_col_t + 1.1));
+    ctx.closePath(); ctx.fill();
+
+    // Central TPU mushroom core
+    ctx.fillStyle = "#ea580c";
+    ctx.beginPath();
+    ctx.moveTo(X(sgn * r.r_bore), Y(0)); ctx.lineTo(X(sgn * 3.36 * sc), Y(0)); ctx.lineTo(X(sgn * 3.36 * sc), Y(0.38));
+    ctx.lineTo(X(sgn * r.r_sh), Y(1.65)); ctx.lineTo(X(sgn * r.r_sh), Y(z_col_b - 1.1));
+    ctx.lineTo(X(sgn * r.r_wpad), Y(z_col_b + 0.25)); ctx.lineTo(X(sgn * r.r_wpad), Y(z_col_t - 0.25));
+    ctx.lineTo(X(sgn * r.r_sh), Y(z_col_t + 1.1)); ctx.lineTo(X(sgn * r.r_sh), Y(H_tot - 1.65));
+    ctx.lineTo(X(sgn * 3.36 * sc), Y(H_tot - 0.38)); ctx.lineTo(X(sgn * 3.36 * sc), Y(H_tot));
+    ctx.lineTo(X(sgn * r.r_bore), Y(H_tot)); ctx.closePath(); ctx.fill();
+  }
+
+  // Bore + bare red Kevlar tendon (NO PTFE tube!)
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(X(-r.r_bore), Y(H_tot), 2 * r.r_bore * scPx, H_tot * scPx);
+  ctx.fillStyle = "#dc2626";
+  ctx.fillRect(X(-0.55), Y(H_tot + 2.2), 1.10 * scPx, (H_tot + 4.4) * scPx);
+
+  // Interactive CAD Dimension Callout Lines (highlighted when hovering parameter!)
+  const drawDim = (key, x1, y1, x2, y2, text, tx, ty) => {
+    const active = (hlParam === key);
+    ctx.strokeStyle = active ? "#dc2626" : "#475569";
+    ctx.fillStyle = active ? "#dc2626" : "#334155";
+    ctx.lineWidth = active ? 2.0 : 1.0;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.font = (active ? "bold 12px" : "11px") + " Consolas";
+    ctx.fillText(text, tx, ty);
+  };
+  drawDim("rw", X(0), Y(0.5 * H_tot), X(p.rw), Y(0.5 * H_tot), `Rw=${p.rw.toFixed(2)}`, X(p.rw) + 6, Y(0.5 * H_tot) + 4);
+  drawDim("wall", X(p.rw - p.wall), Y(0.5 * H_tot + 1.2), X(p.rw), Y(0.5 * H_tot + 1.2), `Wall=${p.wall.toFixed(2)}`, X(p.rw) + 6, Y(0.5 * H_tot + 2.4));
+  drawDim("h_gap", X(-p.r_col - 1.2), Y(z_col_b), X(-p.r_col - 1.2), Y(z_col_t), `H_gap=${p.h_gap.toFixed(2)}`, 10, Y(0.5 * H_tot) + 4);
+  drawDim("r_col", X(0), Y(z_col_b - 0.5), X(p.r_col), Y(z_col_b - 0.5), `R_col=${p.r_col.toFixed(2)}`, X(p.r_col) + 6, Y(z_col_b - 0.5) + 4);
+  drawDim("r_bore", X(-r.r_bore), Y(H_tot) - 8, X(r.r_bore), Y(H_tot) - 8, `Ø${(2*r.r_bore).toFixed(2)}`, cx + 10, Y(H_tot) - 10);
+}
+
+function drawMappingChart(p) {
+  const cv = document.getElementById("cvMap");
+  const ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+
+  const axis = document.getElementById("sweepAxis").value;
+  const ranges = { rw: [4.8, 7.6], wall: [1.26, 2.80], h_gap: [1.6, 5.2], r_col: [3.10, 3.85] };
+  const [xMin, xMax] = ranges[axis];
+  const pts = [];
+  for (let i = 0; i <= 40; i++) {
+    const xv = xMin + (xMax - xMin) * i / 40;
+    const r = computeS2Mechanics({ ...p, [axis]: xv });
+    pts.push({ x: xv, kb: r.kb, kt: r.kt, kz: r.kz * 6.0 });
+  }
+  const yMax = Math.max(...pts.map(o => Math.max(o.kb, o.kt, o.kz))) * 1.12;
+  const pad = { l: 44, r: 16, t: 28, b: 30 };
+  const px = (x) => pad.l + (x - xMin) / (xMax - xMin) * (W - pad.l - pad.r);
+  const py = (y) => H - pad.b - (y / yMax) * (H - pad.t - pad.b);
+
+  ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1;
+  for (let g = 0; g <= 4; g++) {
+    const yy = pad.t + g * (H - pad.t - pad.b) / 4;
+    ctx.beginPath(); ctx.moveTo(pad.l, yy); ctx.lineTo(W - pad.r, yy); ctx.stroke();
+  }
+  const drawCurve = (key, color) => {
+    ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = 2.0;
+    pts.forEach((pt, idx) => { if (idx === 0) ctx.moveTo(px(pt.x), py(pt[key])); else ctx.lineTo(px(pt.x), py(pt[key])); });
+    ctx.stroke();
+  };
+  drawCurve("kt", "#1d4ed8");
+  drawCurve("kb", "#d97706");
+  drawCurve("kz", "#15803d");
+
+  const cx = px(p[axis]);
+  ctx.strokeStyle = "#0f172a"; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(cx, pad.t); ctx.lineTo(cx, H - pad.b); ctx.stroke(); ctx.setLineDash([]);
+
+  ctx.font = "11px Consolas";
+  ctx.fillStyle = "#64748b";
+  ctx.fillText(xMin.toFixed(1), pad.l, H - 10);
+  ctx.fillText(xMax.toFixed(1), W - pad.r - 24, H - 10);
+  ctx.fillStyle = "#1d4ed8"; ctx.fillText("— kt 抗扭", pad.l, 16);
+  ctx.fillStyle = "#d97706"; ctx.fillText("— kb 抗弯", pad.l + 82, 16);
+  ctx.fillStyle = "#15803d"; ctx.fillText("— kz×6 轴压", pad.l + 164, 16);
+}
+
+function updateSensitivityTable(p, r0) {
+  const vars = [["Rw (腰部外径)", "rw"], ["Wall (外壳壁厚)", "wall"], ["H_gap (自由腰隙)", "h_gap"], ["R_col (PLA箍套)", "r_col"], ["L_free (节间净空)", "L_free"]];
+  let html = "<thead><tr><th>结构参数 (+10%)</th><th>弯曲 kb</th><th>抗扭 kt</th><th>弯扭比 kt/kb</th><th>轴压 kz</th></tr></thead><tbody>";
+  for (const [label, key] of vars) {
+    const r2 = computeS2Mechanics({ ...p, [key]: p[key] * 1.10 });
+    const fmt = (v) => `${v >= 0 ? "+" : ""}${v.toFixed(1)}%`;
+    html += `<tr><td>${label}</td><td>${fmt((r2.kb/r0.kb-1)*100)}</td><td>${fmt((r2.kt/r0.kt-1)*100)}</td><td>${fmt((r2.ratio/r0.ratio-1)*100)}</td><td>${fmt((r2.kz/r0.kz-1)*100)}</td></tr>`;
+  }
+  document.getElementById("sensTable").innerHTML = html + "</tbody>";
+}
+
+// ==================== TAB 2: WHOLE ARM ====================
+function syncArmSlider(k) {
+  const v = document.getElementById("a_" + k).value;
+  document.getElementById("an_" + k).value = v;
+  updateArm();
+}
+function syncArmNum(k) {
+  const s = document.getElementById("a_" + k);
+  let v = parseFloat(document.getElementById("an_" + k).value);
+  if (isNaN(v)) return;
+  v = Math.max(parseFloat(s.min), Math.min(parseFloat(s.max), v));
+  s.value = v; document.getElementById("an_" + k).value = v;
+  updateArm();
+}
+function setArmProfile(mode, btn) {
+  document.querySelectorAll("#tab-arm .chip").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  const cfg = { uniform: [50,50,50,12], tentacle: [62,46,30,16], inverted: [40,48,60,8], hourglass: [56,38,56,10] }[mode];
+  [["dbase",cfg[0]], ["dmid",cfg[1]], ["dtip",cfg[2]], ["grad",cfg[3]]].forEach(([k,v]) => {
+    document.getElementById("a_"+k).value = v; document.getElementById("an_"+k).value = v;
+  });
+  updateArm();
+}
+
+let lastArmJoints = [];
+function updateArm() {
+  const N = parseInt(document.getElementById("a_ntot").value);
+  const Db = parseFloat(document.getElementById("a_dbase").value);
+  const Dm = parseFloat(document.getElementById("a_dmid").value);
+  const Dt = parseFloat(document.getElementById("a_dtip").value);
+  const grad = parseFloat(document.getElementById("a_grad").value);
+  const sp = getSingleParams();
+
+  const joints = [];
+  for (let j = 0; j < N; j++) {
+    const u = N > 1 ? j / (N - 1) : 0;
+    const D = 2 * (u - 0.5) * (u - 1) * Db - 4 * u * (u - 1) * Dm + 2 * u * (u - 0.5) * Dt;
+    const sc = D / 50.0;
+    const gNorm = (0.5 - u) * (grad / 15.0);
+    const r_bore_j = sp.r_bore, r_shaft_j = +(sp.r_bore + 0.90).toFixed(2);
+    const wall = +Math.max(1.26, Math.round((1.68 * Math.pow(sc, 0.7) + 0.25 * gNorm) / 0.42) * 0.42).toFixed(2);
+    const h_gap = +Math.max(2.0, Math.min(4.6, 3.00 - 0.50 * gNorm)).toFixed(2);
+    const r_col = +Math.max(r_shaft_j + 0.88, Math.min(3.56 * Math.max(0.82, sc), 3.56 * sc + 0.08 * gNorm)).toFixed(2);
+    const rw = +Math.max(r_col + wall + 0.50, 6.10 * sc).toFixed(2);
+    const p = { D_disk: +D.toFixed(1), L_free: sp.L_free, rw, wall, h_gap, r_col, r_bore: r_bore_j, r_shaft: r_shaft_j };
+    joints.push({ idx: j + 1, ...p, ...computeS2Mechanics(p) });
+  }
+  lastArmJoints = joints;
+  const pitch = sp.L_free + 3.0;
+  document.getElementById("armSummary").textContent =
+    `共 ${N} 节（${N+1} 个圆盘），总高 ${(N * pitch + 3).toFixed(0)} mm · 中孔 Ø${(2*sp.r_bore).toFixed(2)} · 根部 kb=${joints[0].kb.toFixed(0)} → 末端 kb=${joints[N-1].kb.toFixed(0)}`;
+
+  drawArmPreview(joints);
+  drawArmChart(joints);
+  let tb = "<thead><tr><th>节</th><th>盘径</th><th>Rw</th><th>Wall</th><th>H_gap</th><th>R_col</th><th>kb</th><th>kt</th><th>kz</th></tr></thead><tbody>";
+  joints.forEach(j => tb += `<tr><td>#${j.idx}</td><td>${j.D_disk}</td><td>${j.rw}</td><td>${j.wall}</td><td>${j.h_gap}</td><td>${j.r_col}</td><td>${j.kb.toFixed(0)}</td><td>${j.kt.toFixed(0)}</td><td>${j.kz.toFixed(0)}</td></tr>`);
+  document.getElementById("armTable").innerHTML = tb + "</tbody>";
+}
+
+function drawArmPreview(joints) {
+  const cv = document.getElementById("cvArm"), ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+  const N = joints.length, pitch = joints[0].L_free + 3.0, H_tot = N * pitch + 3.0;
+  const maxD = Math.max(...joints.map(j => j.D_disk));
+  const sc = Math.min((W - 36) / (maxD * 1.15), (H - 32) / H_tot);
+  const cx = W / 2, y0 = H - 16;
+  const X = (mm) => cx + mm * sc, Y = (z) => y0 - z * sc;
+
+  for (let i = 0; i < N; i++) {
+    const j = joints[i], z0 = i * pitch, Rd = 0.5 * j.D_disk, Rend = 11.0 * (j.D_disk / 50.0);
+    ctx.fillStyle = "#f59e0b";
+    ctx.beginPath();
+    ctx.moveTo(X(-Rend), Y(z0 + 3)); ctx.quadraticCurveTo(X(-j.rw), Y(z0 + 3 + 0.5 * j.L_free), X(-Rend), Y(z0 + pitch));
+    ctx.lineTo(X(Rend), Y(z0 + pitch)); ctx.quadraticCurveTo(X(j.rw), Y(z0 + 3 + 0.5 * j.L_free), X(Rend), Y(z0 + 3));
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#1d4ed8";
+    ctx.fillRect(X(-Rd), Y(z0 + 3), 2 * Rd * sc, 3 * sc);
+  }
+  const topJ = joints[N - 1];
+  ctx.fillStyle = "#1d4ed8"; ctx.fillRect(X(-0.5 * topJ.D_disk), Y(H_tot), topJ.D_disk * sc, 3 * sc);
+  ctx.fillStyle = "#dc2626"; ctx.fillRect(X(-0.4), Y(H_tot + 3), 0.8 * sc, (H_tot + 6) * sc);
+}
+
+function drawArmChart(joints) {
+  const cv = document.getElementById("cvArmChart"), ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+  const pad = { l: 42, r: 14, t: 24, b: 26 }, N = joints.length;
+  const yMax = Math.max(...joints.map(j => Math.max(j.kb, j.kt, j.kz * 5))) * 1.15;
+  const px = (i) => pad.l + (N > 1 ? i / (N - 1) : 0.5) * (W - pad.l - pad.r);
+  const py = (v) => H - pad.b - (v / yMax) * (H - pad.t - pad.b);
+  const line = (fn, col) => {
+    ctx.beginPath(); ctx.strokeStyle = col; ctx.lineWidth = 2.0;
+    joints.forEach((j, i) => { if (i === 0) ctx.moveTo(px(i), py(fn(j))); else ctx.lineTo(px(i), py(fn(j))); });
+    ctx.stroke();
+  };
+  line(j => j.kt, "#1d4ed8"); line(j => j.kb, "#d97706"); line(j => j.kz * 5, "#15803d");
+  ctx.font = "11px Consolas";
+  ctx.fillStyle = "#1d4ed8"; ctx.fillText("— kt", pad.l, 15);
+  ctx.fillStyle = "#d97706"; ctx.fillText("— kb", pad.l + 55, 15);
+  ctx.fillStyle = "#15803d"; ctx.fillText("— kz×5", pad.l + 110, 15);
+  ctx.fillStyle = "#64748b"; ctx.fillText("#1(根)", pad.l, H - 8); ctx.fillText(`#${N}(端)`, W - 52, H - 8);
+}
+
+function buildSWEquationsText(p) {
+  return [
+    `"Rw"= ${p.rw.toFixed(2)}mm`,
+    `"Wall"= ${p.wall.toFixed(2)}mm`,
+    `"H_gap"= ${p.h_gap.toFixed(2)}mm`,
+    `"R_col"= ${p.r_col.toFixed(2)}mm`
+  ].join("\n");
+}
+function buildArmSWEquationsText(joints) {
+  if (!joints.length) return buildSWEquationsText(getSingleParams());
+  const j0 = joints[0];
+  const lines = [
+    `' === RIMLAB S2-Best Whole-Arm SolidWorks Equations (${joints.length} Joints / ${joints.length + 1} Disks) ===`,
+    `"N_joints"= ${joints.length}`,
+    `"H_disk"= 3.00mm`,
+    `"L_free"= ${j0.L_free.toFixed(2)}mm`,
+    `"Pitch"= "L_free" + "H_disk"`,
+    `"R_bore"= ${j0.r_bore.toFixed(2)}mm`,
+    `"R_shaft"= ${j0.r_shaft.toFixed(2)}mm`,
+    `"R_head"= 3.36mm`,
+    `' --- Base Joint #1 (compatible with S2_Unified_MultiBody_FullyDefined.SLDPRT) ---`,
+    `"D_disk"= ${j0.D_disk.toFixed(2)}mm`,
+    `"Rw"= ${j0.rw.toFixed(2)}mm`,
+    `"Wall"= ${j0.wall.toFixed(2)}mm`,
+    `"H_gap"= ${j0.h_gap.toFixed(2)}mm`,
+    `"R_col"= ${j0.r_col.toFixed(2)}mm`,
+    `"Y_col_tip"= "H_disk" + ("L_free" - "H_gap") / 2`,
+    `' --- Per-Joint Taper & Stiffness Schedule ---`
+  ];
+  joints.forEach(j => {
+    lines.push(`"D_disk_${j.idx}"= ${j.D_disk.toFixed(2)}mm`);
+    lines.push(`"Rw_${j.idx}"= ${j.rw.toFixed(2)}mm`);
+    lines.push(`"Wall_${j.idx}"= ${j.wall.toFixed(2)}mm`);
+    lines.push(`"H_gap_${j.idx}"= ${j.h_gap.toFixed(2)}mm`);
+    lines.push(`"R_col_${j.idx}"= ${j.r_col.toFixed(2)}mm`);
+  });
+  return lines.join("\n");
+}
+
+function updateEquationsPreview(p) { document.getElementById("eqPreview").textContent = buildSWEquationsText(p); }
+function triggerDownload(name, data, mime = "text/plain;charset=utf-8") {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([data], { type: mime }));
+  a.download = name; a.click();
+}
+function downloadSWEquations(mode) {
+  if (mode === "arm" && lastArmJoints.length) {
+    triggerDownload(`S2_WholeArm_${lastArmJoints.length}J_Equations.txt`, buildArmSWEquationsText(lastArmJoints));
+  } else {
+    triggerDownload("S2_SingleJoint_Equations.txt", buildSWEquationsText(getSingleParams()));
+  }
+}
+function copySWEquations() {
+  const txt = buildSWEquationsText(getSingleParams());
+  const btn = document.getElementById("btnCopyEq");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => {
+      if (btn) { btn.textContent = "已复制 ✓"; setTimeout(() => { btn.textContent = "一键复制方程式"; }, 1800); }
+    });
+  } else {
+    const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); document.body.removeChild(ta);
+    if (btn) { btn.textContent = "已复制 ✓"; setTimeout(() => { btn.textContent = "一键复制方程式"; }, 1800); }
+  }
+}
+function downloadArmJSON() { triggerDownload(`S2_WholeArm_${lastArmJoints.length}J_Spec.json`, JSON.stringify({ joints: lastArmJoints }, null, 2)); }
+
+// Pure JS Watertight Binary STL Generator for Whole-Arm Export (PLA Disks+Collets & TPU Shells+Core)
+function addRevolveAnnulusTris(tris, profile, nSeg = 48) {
+  // profile: array of [r, z] forming a closed CCW loop in RZ plane (r >= 0)
+  const m = profile.length;
+  for (let s = 0; s < nSeg; s++) {
+    const a0 = (s / nSeg) * 2 * Math.PI, a1 = ((s + 1) / nSeg) * 2 * Math.PI;
+    const c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+    for (let i = 0; i < m; i++) {
+      const [r0, z0] = profile[i], [r1, z1] = profile[(i + 1) % m];
+      const p00 = [r0 * c0, r0 * s0, z0], p01 = [r0 * c1, r0 * s1, z0];
+      const p10 = [r1 * c0, r1 * s0, z1], p11 = [r1 * c1, r1 * s1, z1];
+      if (r0 > 1e-4 || r1 > 1e-4) {
+        tris.push([p00, p10, p11]);
+        tris.push([p00, p11, p01]);
+      }
+    }
+  }
+}
+
+function encodeBinarySTL(tris) {
+  const buf = new ArrayBuffer(84 + tris.length * 50);
+  const dv = new DataView(buf);
+  dv.setUint32(80, tris.length, true);
+  let off = 84;
+  for (let i = 0; i < tris.length; i++) {
+    const [a, b, c] = tris[i];
+    const ux = b[0]-a[0], uy = b[1]-a[1], uz = b[2]-a[2];
+    const vx = c[0]-a[0], vy = c[1]-a[1], vz = c[2]-a[2];
+    let nx = uy*vz - uz*vy, ny = uz*vx - ux*vz, nz = ux*vy - uy*vx;
+    const nl = Math.hypot(nx, ny, nz) || 1;
+    dv.setFloat32(off, nx/nl, true); dv.setFloat32(off+4, ny/nl, true); dv.setFloat32(off+8, nz/nl, true);
+    dv.setFloat32(off+12, a[0], true); dv.setFloat32(off+16, a[1], true); dv.setFloat32(off+20, a[2], true);
+    dv.setFloat32(off+24, b[0], true); dv.setFloat32(off+28, b[1], true); dv.setFloat32(off+32, b[2], true);
+    dv.setFloat32(off+36, c[0], true); dv.setFloat32(off+40, c[1], true); dv.setFloat32(off+44, c[2], true);
+    dv.setUint16(off+48, 0, true);
+    off += 50;
+  }
+  return buf;
+}
+
+function downloadArmSTL(mode) {
+  if (!lastArmJoints.length) updateArm();
+  const joints = lastArmJoints, N = joints.length;
+  const L = joints[0].L_free, pitch = L + 3.0;
+  const plaTris = [], tpuTris = [];
+
+  for (let i = 0; i <= N; i++) {
+    const j = joints[Math.min(i, N - 1)], z0 = i * pitch;
+    const Rd = 0.5 * j.D_disk, rb = j.r_shaft;
+    // PLA Disk ring (r_shaft -> Rd, z0 -> z0 + 3.0)
+    addRevolveAnnulusTris(plaTris, [[rb, z0], [Rd, z0], [Rd, z0 + 3.0], [rb, z0 + 3.0]], 56);
+  }
+  for (let i = 0; i < N; i++) {
+    const j = joints[i], z0 = i * pitch, sc = j.D_disk / 50.0;
+    const Rend = 11.0 * sc, rKiss = 5.56 * sc;
+    const z_col_b = z0 + 3.0 + 0.5 * (L - j.h_gap);
+    const z_col_t = z0 + 3.0 + 0.5 * (L + j.h_gap);
+    // Bottom & Top PLA Collets
+    addRevolveAnnulusTris(plaTris, [[j.r_shaft, z0 + 3.0], [5.56 * sc, z0 + 3.0], [j.r_col, z0 + 5.85], [j.r_col, z_col_b], [j.r_shaft, z_col_b]], 48);
+    addRevolveAnnulusTris(plaTris, [[j.r_shaft, z_col_t], [j.r_col, z_col_t], [j.r_col, z0 + pitch - 2.85], [5.56 * sc, z0 + pitch], [j.r_shaft, z0 + pitch]], 48);
+
+    // Outer TPU Kissing-Cone Hourglass Shell (cubic spline profile)
+    const shProf = [];
+    const nSteps = 20;
+    for (let k = 0; k <= nSteps; k++) {
+      const z = z0 + 3.0 + (k / nSteps) * L;
+      const q = Math.abs(z - (z0 + 3.0 + 0.5 * L)) / (0.5 * L);
+      const s = q * q * (3 - 2 * q);
+      shProf.push([j.rw + (Rend - j.rw) * s, z]);
+    }
+    for (let k = nSteps; k >= 0; k--) {
+      const z = z0 + 3.0 + (k / nSteps) * L;
+      const q = Math.abs(z - (z0 + 3.0 + 0.5 * L)) / (0.5 * L);
+      const s = q * q * (3 - 2 * q);
+      const ro = j.rw + (Rend - j.rw) * s;
+      const dz_e = Math.min(z - (z0 + 3.0), (z0 + pitch) - z);
+      const ri = Math.max(j.r_bore + 0.5, Math.min(ro - j.wall, rKiss + Math.tan(38.5 * Math.PI / 180) * dz_e));
+      shProf.push([ri, z]);
+    }
+    addRevolveAnnulusTris(tpuTris, shProf, 48);
+  }
+  // Continuous hollow TPU Central Core from Z = 0 to Z = N * pitch + 3.0
+  const H_tot = N * pitch + 3.0, j0 = joints[0];
+  addRevolveAnnulusTris(tpuTris, [[j0.r_bore, 0], [j0.r_shaft, 0], [j0.r_shaft, H_tot], [j0.r_bore, H_tot]], 48);
+
+  if (mode === "split") {
+    triggerDownload(`S2_WholeArm_${N}J_PLA.stl`, encodeBinarySTL(plaTris), "application/octet-stream");
+    setTimeout(() => triggerDownload(`S2_WholeArm_${N}J_TPU.stl`, encodeBinarySTL(tpuTris), "application/octet-stream"), 250);
+  } else {
+    triggerDownload(`S2_WholeArm_${N}J_Combined.stl`, encodeBinarySTL(plaTris.concat(tpuTris)), "application/octet-stream");
+  }
+}
+function switchTab(id, btn) {
+  document.querySelectorAll(".tab-pane").forEach(e => e.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(e => e.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  btn.classList.add("active");
+  if (id === "arm") updateArm();
+}
+
+updateSingle();
+updateArm();
+</script>
+</body>
+</html>
