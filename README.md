@@ -17,6 +17,8 @@ ylxsite/
 ├── README.md                   本文件
 ├── justforfun/                 「Just For Fun」角落 https://r1900ylx.xyz/justforfun/
 │   ├── index.html              角落首页（游戏卡片集中在文件内的 GAMES 数组里）
+│   ├── shanghaitech-3d/        上海科技大学张江校区 3D 数字校园（Three.js WebGL2）
+│   ├── 2048/                   Three.js 清新 2048
 │   ├── jelly-tetris/           软体俄罗斯方块
 │   └── wwwtodo/                WWWtodo 番茄钟（番茄钟 + 每日计划 + 日记）
 ├── assets/                     站点图标与 logo
