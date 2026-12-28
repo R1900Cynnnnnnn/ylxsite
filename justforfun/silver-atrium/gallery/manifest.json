@@ -1,0 +1,44 @@
+{
+  "film": {
+    "src": "./video/silver-atrium-dream.mp4",
+    "caption": "SILVER ATRIUM"
+  },
+  "stills": [
+    {
+      "id": "01-grand-silver-atrium",
+      "index": "I",
+      "src": "./gallery/01-grand-silver-atrium.png",
+      "caption": "SILVER ATRIUM"
+    },
+    {
+      "id": "02-sun-split-escalators",
+      "index": "II",
+      "src": "./gallery/02-sun-split-escalators.png",
+      "caption": "60° SUNLIGHT"
+    },
+    {
+      "id": "03-polished-vintage-train",
+      "index": "III",
+      "src": "./gallery/03-polished-vintage-train.png",
+      "caption": "CHROME EXPRESS"
+    },
+    {
+      "id": "04-folded-corner-cafe",
+      "index": "IV",
+      "src": "./gallery/04-folded-corner-cafe.png",
+      "caption": "FOLDED BAR"
+    },
+    {
+      "id": "05-couple-layered-drinks",
+      "index": "V",
+      "src": "./gallery/05-couple-layered-drinks.png",
+      "caption": "LAYERED GLASS"
+    },
+    {
+      "id": "06-wandering-soul-perspective",
+      "index": "VI",
+      "src": "./gallery/06-wandering-soul-perspective.png",
+      "caption": "DRIFTING SOUL"
+    }
+  ]
+}
