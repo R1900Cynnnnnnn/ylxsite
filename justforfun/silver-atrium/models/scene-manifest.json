@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-26T15:01:22.866Z",
+  "models": [
+    {
+      "key": "atrium-shell",
+      "url": "./models/atrium-shell.glb",
+      "sizeBytes": 2033820,
+      "dynamicNodes": [
+        "ElevatorCab",
+        "ElevatorCounterweight",
+        "EscalatorStepPrototype",
+        "EscalatorStepRiser"
+      ]
+    },
+    {
+      "key": "central-garden",
+      "url": "./models/central-garden.glb",
+      "sizeBytes": 3591496,
+      "dynamicNodes": [
+        "Foliage_Sway_Tree_0",
+        "Foliage_Sway_Tree_1",
+        "Foliage_Sway_Tree_2",
+        "Foliage_Sway_Tree_3",
+        "Foliage_Sway_EastGarden",
+        "Foliage_Sway_WestGarden"
+      ]
+    },
+    {
+      "key": "vintage-train",
+      "url": "./models/vintage-train.glb",
+      "sizeBytes": 2952716,
+      "dynamicNodes": []
+    },
+    {
+      "key": "folded-cafe",
+      "url": "./models/folded-cafe.glb",
+      "sizeBytes": 3331448,
+      "dynamicNodes": [
+        "Anchor_EspressoSteam",
+        "Anchor_Barista1",
+        "Anchor_Barista2",
+        "Anchor_Barista3",
+        "Anchor_Patron_0",
+        "Anchor_Patron_1",
+        "Anchor_Patron_2",
+        "Anchor_Patron_3",
+        "Anchor_Patron_4",
+        "Anchor_Patron_5",
+        "Anchor_Patron_6",
+        "Anchor_Patron_7",
+        "Anchor_Patron_8"
+      ]
+    },
+    {
+      "key": "hero-couple-drinks",
+      "url": "./models/hero-couple-drinks.glb",
+      "sizeBytes": 3046812,
+      "dynamicNodes": [
+        "Anchor_CoupleDreamer",
+        "Anchor_CoupleBoyfriend",
+        "Anchor_MangoDrink",
+        "Anchor_StrawberryDrink",
+        "Anchor_StrawberryBubbles",
+        "MangoGlassShell",
+        "StrawberryGlassShell"
+      ]
+    },
+    {
+      "key": "characters",
+      "url": "./models/characters.glb",
+      "sizeBytes": 2326788,
+      "dynamicNodes": [
+        "Barista",
+        "Patron",
+        "Commuter",
+        "ElevatorRider"
+      ]
+    }
+  ],
+  "lightmaps": {
+    "AtriumFloor_Static": {
+      "url": "./models/lightmaps/atrium_floor.ktx2",
+      "intensity": 3.3618
+    },
+    "AtriumMezz_Static": {
+      "url": "./models/lightmaps/atrium_mezz.ktx2",
+      "intensity": 3.0426
+    },
+    "AtriumStructure_Static": {
+      "url": "./models/lightmaps/atrium_structure.ktx2",
+      "intensity": 3.1186
+    },
+    "SkylightBlade60": {
+      "url": "./models/lightmaps/atrium_structure.ktx2",
+      "intensity": 3.1186
+    },
+    "ElevMullion": {
+      "url": "./models/lightmaps/atrium_structure.ktx2",
+      "intensity": 3.1186
+    },
+    "AtriumEscalators_Static": {
+      "url": "./models/lightmaps/atrium_escalators.ktx2",
+      "intensity": 2.462
+    },
+    "CentralGarden_Static": {
+      "url": "./models/lightmaps/central_garden.ktx2",
+      "intensity": 2.5563
+    },
+    "TrainHull": {
+      "url": "./models/lightmaps/vintage_train.ktx2",
+      "intensity": 3.5544
+    },
+    "VintageTrain_Static": {
+      "url": "./models/lightmaps/vintage_train.ktx2",
+      "intensity": 3.5544
+    },
+    "FoldedCafe_Static": {
+      "url": "./models/lightmaps/folded_cafe.ktx2",
+      "intensity": 3.7803
+    }
+  },
+  "dynamicNodes": [
+    "Anchor_Barista1",
+    "Anchor_Barista2",
+    "Anchor_Barista3",
+    "Anchor_CoupleBoyfriend",
+    "Anchor_CoupleDreamer",
+    "Anchor_EspressoSteam",
+    "Anchor_MangoDrink",
+    "Anchor_Patron_0",
+    "Anchor_Patron_1",
+    "Anchor_Patron_2",
+    "Anchor_Patron_3",
+    "Anchor_Patron_4",
+    "Anchor_Patron_5",
+    "Anchor_Patron_6",
+    "Anchor_Patron_7",
+    "Anchor_Patron_8",
+    "Anchor_StrawberryBubbles",
+    "Anchor_StrawberryDrink",
+    "Barista",
+    "Commuter",
+    "ElevatorCab",
+    "ElevatorCounterweight",
+    "ElevatorRider",
+    "EscalatorStepPrototype",
+    "EscalatorStepRiser",
+    "Foliage_Sway_EastGarden",
+    "Foliage_Sway_Tree_0",
+    "Foliage_Sway_Tree_1",
+    "Foliage_Sway_Tree_2",
+    "Foliage_Sway_Tree_3",
+    "Foliage_Sway_WestGarden",
+    "MangoGlassShell",
+    "Patron",
+    "StrawberryGlassShell"
+  ]
+}

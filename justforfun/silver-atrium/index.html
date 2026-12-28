@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Silver Atrium</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23eef2f6'/%3E%3Cpolygon points='16,4.5 27.5,16 16,27.5 4.5,16' fill='none' stroke='%23232e3c' stroke-width='1.4'/%3E%3Cline x1='10.5' y1='25.5' x2='21.5' y2='6.5' stroke='%23c8a458' stroke-width='1.35'/%3E%3C/svg%3E"
+    />
+    <style>
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #eef2f6;
+        font-family: "Inter", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #1f262e;
+        user-select: none;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #dream-canvas-root {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        cursor: grab;
+      }
+
+      #dream-canvas-root.is-locked,
+      #dream-canvas-root.is-dragging {
+        cursor: grabbing;
+      }
+
+      #dream-canvas-root.is-virtual-look {
+        cursor: crosshair;
+      }
+
+      #dream-canvas-root canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        outline: none;
+      }
+
+      /* Luminous silent entry veil with whisper-minimal 1px architectural silver progress hairline */
+      #dream-veil {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f4f6f9;
+        pointer-events: none;
+        z-index: 40;
+        opacity: 1;
+        transition: opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      #dream-veil.is-dissolved {
+        opacity: 0;
+      }
+
+      .veil-hairline-track {
+        position: relative;
+        width: min(210px, 34vw);
+        height: 1px;
+        background: rgba(34, 45, 58, 0.11);
+        overflow: hidden;
+        transition: opacity 0.65s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      #dream-veil.is-dissolved .veil-hairline-track {
+        opacity: 0;
+        transform: scaleX(1.08);
+      }
+
+      #dream-veil-bar {
+        width: 100%;
+        height: 100%;
+        transform-origin: left center;
+        transform: scaleX(0.05);
+        background: linear-gradient(
+          90deg,
+          rgba(54, 68, 86, 0.38) 0%,
+          rgba(38, 50, 66, 0.72) 68%,
+          rgba(196, 162, 92, 0.85) 100%
+        );
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+      }
+
+      #dream-veil-bar::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(255, 250, 236, 0.75) 50%,
+          transparent 100%
+        );
+        animation: veilShimmer 1.6s ease-in-out infinite;
+      }
+
+      @keyframes veilShimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+      }
+
+      /* Whisper-thin center hairline dot */
+      #dream-reticle {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        width: 3px;
+        height: 3px;
+        margin-left: -1.5px;
+        margin-top: -1.5px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.72);
+        box-shadow: 0 0 0 0.5px rgba(35, 45, 58, 0.28);
+        pointer-events: none;
+        z-index: 12;
+        opacity: 0.55;
+        transition: opacity 0.5s ease, transform 0.5s ease;
+      }
+
+      #dream-reticle.is-virtual-look {
+        opacity: 0.86;
+        background: rgba(255, 246, 218, 0.92);
+        box-shadow:
+          0 0 0 0.5px rgba(35, 45, 58, 0.38),
+          0 0 0 5px rgba(255, 255, 255, 0.0),
+          0 0 0 5.8px rgba(42, 54, 70, 0.34);
+      }
+
+      #dream-reticle.is-hidden {
+        opacity: 0 !important;
+        pointer-events: none;
+        transform: scale(0.4);
+        transition: none;
+      }
+
+      /* Discreet top-right architectural hairline glyphs (zero text clutter) */
+      #dream-corner-glyphs {
+        position: fixed;
+        top: 20px;
+        right: 22px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 25;
+      }
+
+      .glyph-btn {
+        width: 32px;
+        height: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(246, 248, 251, 0.42);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 0.5px solid rgba(35, 46, 60, 0.16);
+        border-radius: 50%;
+        color: rgba(30, 38, 48, 0.68);
+        cursor: pointer;
+        transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, opacity 0.4s ease;
+        outline: none;
+      }
+
+      .glyph-btn:hover {
+        background: rgba(255, 255, 255, 0.78);
+        color: rgba(20, 26, 34, 0.95);
+        border-color: rgba(35, 46, 60, 0.34);
+      }
+
+      .glyph-btn svg {
+        width: 14px;
+        height: 14px;
+        stroke: currentColor;
+        stroke-width: 1.25;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .glyph-btn.is-muted svg .wave-arc {
+        opacity: 0.18;
+      }
+
+      .glyph-btn--quality {
+        position: relative;
+      }
+
+      .glyph-btn--quality svg {
+        width: 17px;
+        height: 17px;
+        opacity: 0.36;
+      }
+
+      .glyph-btn--quality .quality-badge {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 9px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        line-height: 1;
+        pointer-events: none;
+      }
+
+      /* Single-line bottom edge key whisper that fades permanently on first movement */
+      #dream-key-whisper {
+        position: fixed;
+        left: 50%;
+        bottom: 22px;
+        transform: translateX(-50%);
+        font-size: 10px;
+        font-weight: 400;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: rgba(34, 43, 54, 0.46);
+        white-space: nowrap;
+        pointer-events: none;
+        z-index: 15;
+        opacity: 1;
+        transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      #dream-key-whisper.is-faded {
+        opacity: 0;
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-DgHifczt.js"></script>
+  </head>
+  <body>
+    <div id="dream-canvas-root"></div>
+    <div id="dream-reticle" aria-hidden="true"></div>
+
+    <div id="dream-corner-glyphs">
+      <button id="btn-audio" class="glyph-btn" type="button" aria-label="Toggle Sound (M)" title="Sound (M)">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M2.5 6.2H4.8L8.2 3.4V12.6L4.8 9.8H2.5Z" />
+          <path class="wave-arc" d="M10.6 5.6C11.5 6.8 11.5 9.2 10.6 10.4" />
+          <path class="wave-arc" d="M12.6 3.9C14.1 6.1 14.1 9.9 12.6 12.1" />
+        </svg>
+      </button>
+      <button id="btn-quality" class="glyph-btn glyph-btn--quality" type="button" aria-label="Quality: Auto" title="Quality: Auto">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <polygon points="8,1.8 14.2,8 8,14.2 1.8,8" />
+        </svg>
+        <span class="quality-badge" aria-hidden="true">A</span>
+      </button>
+      <button id="btn-gallery" class="glyph-btn" type="button" aria-label="Dream Archive (G)" title="Gallery (G)">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <rect x="2.2" y="2.8" width="11.6" height="10.4" rx="1.2" />
+          <circle cx="5.7" cy="6.2" r="1.0" />
+          <path d="M2.6 11.2L6.3 8.1L9.2 10.5L11.3 8.9L13.5 11.2" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="dream-key-whisper" aria-hidden="true">
+      DRAG LOOK &nbsp;&middot;&nbsp; WASD &nbsp;&middot;&nbsp; Q/E TURN &nbsp;&middot;&nbsp; TAB &nbsp;&middot;&nbsp; 1&ndash;7 &nbsp;&middot;&nbsp; G &nbsp;&middot;&nbsp; M
+    </div>
+
+    <div id="dream-veil" aria-hidden="true">
+      <div class="veil-hairline-track">
+        <div id="dream-veil-bar"></div>
+      </div>
+    </div>
+
+  </body>
+</html>
